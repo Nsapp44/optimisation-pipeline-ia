@@ -1,12 +1,10 @@
 ---
 name: design-critique
-description: Get structured design feedback on usability, hierarchy, and consistency. Trigger with "review this design", "critique this mockup", "what do you think of this screen?", or when sharing a Figma link or screenshot for feedback at any stage from exploration to final polish.
+description: "Donner un avis structuré (hiérarchie, usabilité, cohérence) sur une maquette d'écran ou une interface ; à utiliser pour « critique cette maquette », « avis sur l'écran »."
 argument-hint: "<Figma URL, screenshot, or description>"
 ---
 
 # /design-critique
-
-> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
 
 Get structured design feedback across multiple dimensions.
 

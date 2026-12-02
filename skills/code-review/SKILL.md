@@ -1,12 +1,10 @@
 ---
 name: code-review
-description: Review code changes for security, performance, and correctness. Trigger with a PR URL or diff, "review this before I merge", "is this code safe?", or when checking a change for N+1 queries, injection risks, missing edge cases, or error handling gaps.
+description: "Relire des modifications de code (sécurité, performance, justesse) avant merge ou mise en ligne ; à utiliser pour « relis ce code », « revue de code », « c'est sûr ? »."
 argument-hint: "<PR URL, diff, or file path>"
 ---
 
 # /code-review
-
-> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
 
 Review code changes with a structured lens on security, performance, correctness, and maintainability.
 

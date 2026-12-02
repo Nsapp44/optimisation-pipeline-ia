@@ -1,12 +1,10 @@
 ---
 name: research-synthesis
-description: Synthesize user research into themes, insights, and recommendations. Use when you have interview transcripts, survey results, usability test notes, support tickets, or NPS responses that need to be distilled into patterns, user segments, and prioritized next steps.
+description: "Synthétiser des retours (entretiens, sondages, tickets, avis) en thèmes et priorités ; à utiliser pour « synthèse des retours », « verbatims »."
 argument-hint: "<research data, transcripts, or survey results>"
 ---
 
 # /research-synthesis
-
-> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
 
 Synthesize user research data into actionable insights. See the **user-research** skill for research methods, interview guides, and analysis frameworks.
 

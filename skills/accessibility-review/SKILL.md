@@ -1,14 +1,12 @@
 ---
 name: accessibility-review
-description: Run a WCAG 2.1 AA accessibility audit on a design or page. Trigger with "audit accessibility", "check a11y", "is this accessible?", or when reviewing a design for color contrast, keyboard navigation, touch target size, or screen reader behavior before handoff.
+description: "Auditer l'accessibilité WCAG 2.2 AA d'un écran ou d'une page (contraste, clavier, cibles tactiles, lecteur d'écran) ; à utiliser pour « accessibilité », « contraste », « c'est accessible ? »."
 argument-hint: "<Figma URL, URL, or description>"
 ---
 
 # /accessibility-review
 
-> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
-
-Audit a design or page for WCAG 2.1 AA accessibility compliance.
+Audit a design or page for WCAG 2.2 AA accessibility compliance.
 
 ## Usage
 
@@ -18,7 +16,7 @@ Audit a design or page for WCAG 2.1 AA accessibility compliance.
 
 Audit for accessibility: @$1
 
-## WCAG 2.1 AA Quick Reference
+## WCAG 2.2 AA Quick Reference
 
 ### Perceivable
 - **1.1.1** Non-text content has alt text
@@ -30,7 +28,7 @@ Audit for accessibility: @$1
 - **2.1.1** All functionality available via keyboard
 - **2.4.3** Logical focus order
 - **2.4.7** Visible focus indicator
-- **2.5.5** Touch target >= 44x44 CSS pixels
+- **2.5.8** Target size (minimum) >= 24x24 CSS pixels (AA, WCAG 2.2). 44x44 px = critère 2.5.5 (AAA) : recommandé pour le tactile, pas exigé en AA
 
 ### Understandable
 - **3.2.1** Predictable on focus (no unexpected changes)
@@ -63,7 +61,7 @@ Audit for accessibility: @$1
 
 ```markdown
 ## Accessibility Audit: [Design/Page Name]
-**Standard:** WCAG 2.1 AA | **Date:** [Date]
+**Standard:** WCAG 2.2 AA | **Date:** [Date]
 
 ### Summary
 **Issues found:** [X] | **Critical:** [X] | **Major:** [X] | **Minor:** [X]

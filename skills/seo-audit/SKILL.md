@@ -1,5 +1,6 @@
 ---
-description: Run a comprehensive SEO audit on a website or codebase. Use when the user asks to "audit SEO", "check my site's SEO", "find SEO issues", "SEO health check", "technical SEO review", "site audit", or wants to identify SEO problems on their website.
+name: seo-audit
+description: "Faire un audit SEO / référencement complet d'un site (indexation, contenu, technique, mots-clés) et prioriser les corrections ; à utiliser pour « audit SEO », « état du référencement ». Détail technique : technical-seo."
 ---
 
 # SEO Audit

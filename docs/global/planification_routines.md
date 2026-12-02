@@ -5,7 +5,7 @@ Sorti du CLAUDE.md le 24/10/2026 (texte original, mot pour mot ; sauvegarde comp
 - **Planifier / relancer un travail (tests, builds, commandes) = Planificateur de tâches Windows via PowerShell**
   (`schtasks` / `Register-ScheduledTask`, script `.ps1` plutôt que commande inline), car les routines de l'appli
   bloquent sur les autorisations. **Exception (décidée 17/10/2026) : les rendez-vous réguliers de veille ou de point
-  (mensuel, hebdo : point un projet vidéo, point mensuel pipeline) = routine Claude**, visible dans « Scheduled » ; lecture et
+  (mensuel, hebdo : point Projet-E, point mensuel pipeline) = routine Claude**, visible dans « Scheduled » ; lecture et
   rapport seulement, aucune action risquée. Pas de skip des permissions ; dire à l'utilisateur ce que la tâche lance.
   **Routine Claude (vérifié 20/10)** : chaque run = une vraie session locale, dans le dossier du projet où la routine a été créée
   (le créer depuis la conversation du projet concerné), listée dans « Tâches planifiées », archivable ; pas de réglage de dossier ni

@@ -1,12 +1,10 @@
 ---
 name: debug
-description: Structured debugging session — reproduce, isolate, diagnose, and fix. Trigger with an error message or stack trace, "this works in staging but not prod", "something broke after the deploy", or when behavior diverges from expected and the cause isn't obvious.
+description: "Diagnostiquer et corriger un bug à partir d'un message d'erreur ou d'un comportement anormal ; à utiliser pour « bug », « erreur », « ça plante », « ça marchait avant »."
 argument-hint: "<error message or problem description>"
 ---
 
 # /debug
-
-> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
 
 Run a structured debugging session to find and fix issues systematically.
 

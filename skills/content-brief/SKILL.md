@@ -1,5 +1,6 @@
 ---
-description: Generate a detailed content brief for a specific article or page. Use when the user asks to "create a content brief", "write a brief", "article outline", "blog brief", "writing brief", "content outline", or wants a structured plan before writing content.
+name: content-brief
+description: "Rédiger un brief détaillé pour un article ou une page (plan, mots-clés, consignes au rédacteur) ; à utiliser pour « brief d'article », « plan d'article »."
 ---
 
 # Content Brief Generator

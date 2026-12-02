@@ -1,6 +1,6 @@
 ---
 name: gsap-utils
-description: Official GSAP skill for gsap.utils — clamp, mapRange, normalize, interpolate, random, snap, toArray, wrap, pipe. Use when the user asks about gsap.utils, clamp, mapRange, random, snap, toArray, wrap, or helper utilities in GSAP.
+description: "Utiliser les helpers gsap.utils (clamp, mapRange, snap, wrap, random, toArray) dans du code d'animation GSAP."
 license: MIT
 ---
 

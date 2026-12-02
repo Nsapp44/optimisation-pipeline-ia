@@ -1,6 +1,6 @@
 ---
 name: system-design
-description: Design systems, services, and architectures. Trigger with "design a system for", "how should we architect", "system design for", "what's the right architecture for", or when the user needs help with API design, data modeling, or service boundaries.
+description: "Concevoir l'architecture d'un système ou d'un service (API, modèle de données, découpage) avant de coder ; à utiliser pour « comment architecturer », « conception du système »."
 ---
 
 # System Design

@@ -1,12 +1,10 @@
 ---
 name: incident-response
-description: Run an incident response workflow — triage, communicate, and write postmortem. Trigger with "we have an incident", "production is down", an alert that needs severity assessment, a status update mid-incident, or when writing a blameless postmortem after resolution.
+description: "Gérer un incident en production (triage, communication, post-mortem) ; à utiliser pour « le site est en panne », « incident », « post-mortem »."
 argument-hint: "<incident description or alert>"
 ---
 
 # /incident-response
-
-> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
 
 Manage an incident from detection through postmortem.
 

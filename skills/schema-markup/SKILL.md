@@ -1,5 +1,6 @@
 ---
-description: Generate JSON-LD structured data / schema markup for web pages. Use when the user asks to "add schema", "generate JSON-LD", "structured data", "schema markup", "rich snippets", "add schema.org", or wants to improve how their pages appear in search results.
+name: schema-markup
+description: "Générer ou corriger un balisage JSON-LD (schema.org) pour les résultats enrichis Google ; à utiliser pour « données structurées », « JSON-LD », « balisage »."
 ---
 
 # Schema Markup Generator

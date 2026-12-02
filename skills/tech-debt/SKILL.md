@@ -1,6 +1,6 @@
 ---
 name: tech-debt
-description: Identify, categorize, and prioritize technical debt. Trigger with "tech debt", "technical debt audit", "what should we refactor", "code health", or when the user asks about code quality, refactoring priorities, or maintenance backlog.
+description: "Repérer, classer et prioriser la dette technique d'un projet ; à utiliser pour « dette technique », « qu'est-ce qu'il faut refactorer »."
 ---
 
 # Tech Debt Management

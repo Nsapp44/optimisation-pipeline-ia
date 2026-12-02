@@ -1,5 +1,6 @@
 ---
-description: Find and fix broken links on a website or in a codebase. Use when the user asks to "check broken links", "find dead links", "fix 404s", "link checker", "broken link audit", "find dead URLs", or wants to identify and repair links that lead to non-existent pages.
+name: broken-links
+description: "Trouver et corriger les liens cassés ou les 404 d'un site ou d'un dépôt (SEO) ; à utiliser pour « liens cassés », « 404 », « vérifie les liens »."
 ---
 
 # Broken Link Checker

@@ -1,6 +1,6 @@
 ---
 name: gsap-plugins
-description: Official GSAP skill for GSAP plugins — registration, ScrollToPlugin, ScrollSmoother, Flip, Draggable, Inertia, Observer, SplitText, ScrambleText, SVG and physics plugins, CustomEase, EasePack, CustomWiggle, CustomBounce, GSDevTools. Use when the user asks about a GSAP plugin, scroll-to, flip animations, draggable, SVG drawing, or plugin registration.
+description: "Utiliser un plugin GSAP (Flip, Draggable, DrawSVG, MorphSVG, SplitText, ScrollToPlugin, ScrollSmoother, CustomEase) : enregistrement et usage ; à utiliser pour « glisser-déposer », « tracé SVG », « transition de mise en page »."
 license: MIT
 ---
 

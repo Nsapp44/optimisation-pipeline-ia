@@ -1,6 +1,6 @@
 # Captures d'écrans Qt (PySide6) : hors écran, mode sombre, mesures
 
-Méthode issue de la maquette Cotatio (10/2026) : `capture.py` (25 états à 1920 × 1200) et `diff_sombre.py` (7 sur 7 IDENTIQUE attendu). Ces scripts d'exemple ne sont plus à l'emplacement d'origine (ancien chemin ~/... introuvable) : les recréer dans le projet sur ce modèle.
+Méthode issue de la maquette Projet-C (10/2026) : `capture.py` (25 états à 1920 × 1200) et `diff_sombre.py` (7 sur 7 IDENTIQUE attendu). Ces scripts d'exemple ne sont plus à l'emplacement d'origine (ancien chemin <ancien-chemin> introuvable) : les recréer dans le projet sur ce modèle.
 
 ## 1. Rendre l'appli pilotable par état
 

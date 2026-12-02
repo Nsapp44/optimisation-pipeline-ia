@@ -1,6 +1,6 @@
 ---
 name: user-research
-description: Plan, conduct, and synthesize user research. Trigger with "user research plan", "interview guide", "usability test", "survey design", "research questions", or when the user needs help with any aspect of understanding their users through research.
+description: "Préparer une étude utilisateurs (guide d'entretien, test d'utilisabilité, questionnaire) ; à utiliser pour « entretiens utilisateurs », « test utilisateur », « sondage »."
 ---
 
 # User Research

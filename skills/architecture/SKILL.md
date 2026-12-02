@@ -1,12 +1,10 @@
 ---
 name: architecture
-description: Create or evaluate an architecture decision record (ADR). Use when choosing between technologies (e.g., Kafka vs SQS), documenting a design decision with trade-offs and consequences, reviewing a system design proposal, or designing a new component from requirements and constraints.
+description: "Rédiger un ADR (décision d'architecture avec compromis) ou évaluer une conception ; à utiliser pour « choisir entre X et Y », « décision d'architecture »."
 argument-hint: "<decision or system to design>"
 ---
 
 # /architecture
-
-> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
 
 Create an Architecture Decision Record (ADR) or evaluate a system design.
 

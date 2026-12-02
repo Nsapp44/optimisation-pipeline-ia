@@ -14,7 +14,7 @@ Règles de la maison (14/11/2026) :
 - **Explique ton travail** : ton rapport dit, pour chaque fichier créé, en une ligne : ce qu'il contient, pourquoi il est séparé, quand l'agent le lit (ex. « SKILL.md 2 Ko = règles + table ; references/tolerie.md 4 Ko = procédure pliage, lue seulement si la tâche touche la tôlerie »), avec la taille de chacun.
 - **Séparer les sujets** : une référence par sujet distinct (ex. SolidWorks : pièce normale ≠ tôlerie ; Blender : modélisation ≠ lumière ≠ matières), jamais de règle mélangée.
 - **Modélisation (SolidWorks, Fusion, Blender) = Opus** (agents `modeleur-*`, `architecte`) ; les agents Sonnet de rendu/vidéo ne modélisent pas : le dire dans le skill.
-- **Fichiers en LF**, jamais CRLF ; vérifier (`tr -cd '\r' < f | wc -c` = 0). Sauvegarde du skill existant avant de le scinder (`docs/`), jamais de restauration en bloc.
+- **Fichiers en LF**, jamais CRLF ; vérifier (`tr -cd '\r' < f | wc -c` = 0). Sauvegarde du skill existant avant de le scinder (`<dossier-outils>\docs\`), jamais de restauration en bloc.
 - **Brancher** : ajouter le skill (nom) à la ligne « Skills (règle dure) » des agents concernés ; le précharger (`skills:`) seulement si l'agent en a besoin à CHAQUE tâche.
 - **Tester** : `claude -p --model sonnet --agent <nom> --output-format stream-json --verbose "<consigne sans indice>" > out.json` puis `grep -o '"name":"Skill","input":{[^}]*}' out.json` ; le skill doit être appelé sans indice. Sinon, durcir la description.
 - **Registre** : une ligne dans `docs/registre-config.md` (date | quoi | pourquoi | mesure | retour arrière).

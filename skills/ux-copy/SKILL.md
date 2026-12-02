@@ -1,12 +1,10 @@
 ---
 name: ux-copy
-description: Write or review UX copy — microcopy, error messages, empty states, CTAs. Trigger with "write copy for", "what should this button say?", "review this error message", or when naming a CTA, wording a confirmation dialog, filling an empty state, or writing onboarding text.
+description: "Écrire ou relire les textes d'interface (boutons, messages d'erreur, états vides, confirmations) ; à utiliser pour « quel texte pour ce bouton », « relis ce message d'erreur », « libellé »."
 argument-hint: "<context or copy to review>"
 ---
 
 # /ux-copy
-
-> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
 
 Write or review UX copy for any interface context.
 

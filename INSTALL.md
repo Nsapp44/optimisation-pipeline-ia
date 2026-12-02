@@ -11,9 +11,9 @@ Notation: `REPO` = the current working directory (this clone). `CFG` = the Claud
 
 ## What this repository installs
 
-- `agents/*.md`: sub-agent definitions (architecte, chasseur-erreurs, chercheur-web, executant, executant-ui, lecteur, securite-web, seo, testeur).
-- `skills/*/`: skills (blender-anim-web, menage-claude-md, motion-tiktok, passation, verif-pixel, verif-responsive-web, web-design-guidelines).
-- `hooks/*.py`: six small Python hooks (below).
+- `agents/*.md`: sub-agent definitions (apprentissage, architecte, chasseur-erreurs, chef-de-produit, chercheur-web, executant, executant-ui, fabricant-skills, lecteur, rangeur, securite-web, seo, testeur, vectoriseur-svg, veilleur).
+- `skills/*/`: 49 skills (design, engineering, SEO, GSAP, passation, publier-repo, menage-claude-md, verif-ecran, qt-ui-design, installateur-msi, maquette-canevas, and the optional Codex ones codex-gpt / prompts-chatgpt-images).
+- `hooks/*.py`: eight small Python hooks (below).
 - `claude/settings.modele.json`: a settings template that registers the hooks, plus some PROPOSED preferences.
 - `claude/CLAUDE.md`: an optional global instruction file (written by the repository author; the texts are partly in French).
 
@@ -21,12 +21,15 @@ Notation: `REPO` = the current working directory (this clone). `CFG` = the Claud
 
 - `claude_md_taille` (UserPromptSubmit): warns Claude when the project's `CLAUDE.md` (in the current directory, or `.claude/CLAUDE.md`) is larger than 15 KB, and asks it to run the `menage-claude-md` skill at the end of the current task.
 - `suivi_taille` (UserPromptSubmit): warns once per conversation when the project's `SUIVI.md` (or `docs/SUIVI.md`) is larger than 8 KB.
-- `pause_longue` (UserPromptSubmit): after a pause of more than 1 hour in a conversation with more than ~80k tokens of context, the prompt cache is lost; the hook blocks the first message you type and asks you to confirm (sending the message again lets it through). Automated/scheduled messages, /compact, /clear and "passation" messages are never blocked.
 - `boucle_compact` (UserPromptSubmit): detects compaction loops (two compactions less than 15 minutes apart) and tells Claude to write the handoff notes and continue in a clean conversation (skill `passation`). It never blocks your message.
 - `protege_fichiers` (PreToolUse on Write/Edit/MultiEdit/Bash): denies writing to `.env` files (`.env.example`/`.sample`/`.template` are allowed) and asks for confirmation before a recursive delete (`rm -r`, `Remove-Item -Recurse`, `rmdir /s`, `del /s`, `git clean -f`).
 - `conso_5h` (status line, optional): shows 5-hour / 7-day usage and context percentage in the status bar (only Pro/Max plans send rate-limit data); it also writes `CFG/bureau_conso.json`. No network access.
 
-Note: `pause_longue` and `boucle_compact` write a small state JSON file next to the hook (`CFG/hooks/*_etat.json`); `suivi_taille` writes a flag file in the temp directory.
+- `anciennes_a_supprimer` (UserPromptSubmit): reminds Claude to delete the old conversations listed in the "Conversations a supprimer" section of the folder's `SUIVI.md`; silent when the section is empty.
+- `rangement_fille` (SessionStart): tidies a handover ("passation") child session, only when a recent witness file written by the parent exists; otherwise silent.
+- `memoire_methodes` (PreCompact): adds an instruction so that the exact scripts and commands of the job survive the compaction summary.
+
+Note: `boucle_compact` writes a small state JSON file next to the hook (`CFG/hooks/*_etat.json`); `suivi_taille` writes a flag file in the temp directory.
 
 ## Step 0 - Safety rules (read before doing anything)
 
@@ -72,7 +75,7 @@ Target file: `CFG/settings.json`.
 2. READ it fully and parse it as JSON. If it does not parse (comments, trailing commas...), stop and ask the user; do not try to rewrite it blindly.
 3. Read `REPO/claude/settings.modele.json`.
 4. MERGE, never replace:
-   - Hooks. Take the entries of `hooks.UserPromptSubmit` (claude_md_taille, suivi_taille, pause_longue, boucle_compact) and `hooks.PreToolUse` (protege_fichiers, matcher `Write|Edit|MultiEdit|Bash`) from the template. In each command, replace `<python>` by the absolute Python path found in step 1 and `<home>/.claude` by the real config path. Add them to the user's existing arrays (append a new group object, or append to the group with the same matcher). Do NOT add an entry whose command (same script name) is already registered. Keep every existing hook, group and permission of the user untouched.
+   - Hooks. Take the entries of `hooks.UserPromptSubmit` (claude_md_taille, suivi_taille, boucle_compact, anciennes_a_supprimer), `hooks.SessionStart` (rangement_fille), `hooks.PreCompact` (memoire_methodes) and `hooks.PreToolUse` (protege_fichiers, matcher `Write|Edit|MultiEdit|Bash`) from the template. In each command, replace `<python>` by the absolute Python path found in step 1 and `<home>/.claude` by the real config path. Add them to the user's existing arrays (append a new group object, or append to the group with the same matcher). Do NOT add an entry whose command (same script name) is already registered. Keep every existing hook, group and permission of the user untouched.
    - Only register hooks whose script was actually copied (or kept) in step 3.
    - `statusLine` (conso_5h): ask the user whether they want it. Only if yes AND they do not already have a `statusLine`, add it (with `<python>`/`<home>` replaced). If they already have one, leave theirs and tell them.
    - Proposals. The template also contains `model`, `advisorModel`, `autoCompactWindow`, `workflowSizeGuideline`, `modelSettings`, `env` and `permissions.deny`. These are the author's PERSONAL preferences, not requirements. Show them to the user one by one with a one-line explanation (e.g. `permissions.deny` forbids the tools CronCreate, CronDelete, CronList, RemoteTrigger, PushNotification, NotebookEdit, EnterWorktree, ExitWorktree and the sub-agents general-purpose, claude and Plan; `model: sonnet` and `advisorModel: fable` select models; `autoCompactWindow: 160000` compacts the context at 160k tokens; `env` disables the 1M context and caps Bash output). Apply ONLY the ones the user accepts, and never overwrite a key the user already has with a different value without showing the diff and getting agreement. For `permissions.deny`, merge into the existing array without duplicates. Note that `advisorModel` may not exist on the user's plan or version; if unsure, recommend skipping it.
@@ -91,7 +94,7 @@ Target file: `CFG/settings.json`.
 1. For each installed hook, run it with a minimal input and check the exit code is 0, for example:
    - macOS/Linux: `echo '{}' | "<python>" "CFG/hooks/<hook>.py"; echo "exit=$?"`
    - PowerShell: `'{}' | & "<python>" "CFG\hooks\<hook>.py"; "exit=$LASTEXITCODE"`
-   Do this for claude_md_taille, suivi_taille, pause_longue, boucle_compact, protege_fichiers and (if installed) conso_5h. Expected: exit code 0 and usually no output (conso_5h prints an empty line). Report any non-zero code with its error text.
+   Do this for claude_md_taille, suivi_taille, boucle_compact, anciennes_a_supprimer, rangement_fille, memoire_methodes, protege_fichiers and (if installed) conso_5h. Expected: exit code 0 and usually no output (conso_5h prints an empty line). Report any non-zero code with its error text.
 2. List the installed agents (`CFG/agents/*.md`) and skills (`CFG/skills/*/SKILL.md`) and compare with the lists above.
 3. Re-parse `CFG/settings.json` one last time.
 
@@ -118,6 +121,6 @@ If you (the user) prefer to do it by hand, or the agent cannot:
 
 1. Quit Claude Code.
 2. Restore the backup: copy the contents of `CFG/backup-<date>/` back over `CFG` (this restores your previous `settings.json`, `CLAUDE.md` and any replaced file).
-3. Delete what was added: the agent files, skill folders and hook scripts listed in this repository from `CFG/agents`, `CFG/skills`, `CFG/hooks` (only those you did not have before), and the state files `CFG/hooks/boucle_compact_etat.json`, `CFG/hooks/pause_longue_etat.json`, `CFG/bureau_conso.json` if present.
+3. Delete what was added: the agent files, skill folders and hook scripts listed in this repository from `CFG/agents`, `CFG/skills`, `CFG/hooks` (only those you did not have before), and the state files `CFG/hooks/boucle_compact_etat.json`, `CFG/bureau_conso.json` if present.
 4. If you did not back up settings.json for some reason, remove by hand the hook entries pointing to the six scripts, and the `statusLine` if it points to `conso_5h.py`.
 5. Restart Claude Code.

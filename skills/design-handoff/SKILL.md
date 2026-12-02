@@ -1,12 +1,10 @@
 ---
 name: design-handoff
-description: Generate developer handoff specs from a design. Use when a design is ready for engineering and needs a spec sheet covering layout, design tokens, component props, interaction states, responsive breakpoints, edge cases, and animation details.
+description: "Produire la fiche développeur d'une maquette validée (dimensions, tokens, états, animations) avant le code ; à utiliser pour « fiche pour le dev », « specs », « prêt à coder »."
 argument-hint: "<Figma URL or design description>"
 ---
 
 # /design-handoff
-
-> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
 
 Generate comprehensive developer handoff documentation from a design.
 

@@ -8,11 +8,11 @@ description: "Préparer et publier un dépôt GitHub public (README, anonymisati
 Deux flux : **A. créer** le dépôt (README, docs, anonymisation), **B. publier** (scan anti-fuite avant tout push). Un dépôt existant à mettre à jour = B seulement.
 
 ## A. Créer un beau dépôt public
-Référence pour le ton et la structure : le dépôt `publication/repo` (Optimisation Pipeline IA).
+Références pour le ton et la structure : `<depot-public>` (Optimisation Pipeline IA) et https://github.com/Nsapp44/projet-exemple (la copie locale `projet-exemple-public` n'existe plus ; projet source : `<dossier-projet> entreprise`).
 
 **1. État des lieux** : licence du projet et de tout code repris (upstream, bibliothèques) écrite dans le README avec l'auteur d'origine ; dire à l'utilisateur si l'usage commercial est permis ; absente ou douteuse = ne pas copier, prévenir. Chercher des dépôts similaires pour s'en inspirer ; texte repris seulement sous licence permissive.
 
-**2. Anonymiser** (dans une COPIE de publication, jamais dans la source) : noms réels, prénoms (de personnes ET de personnages), chemins (`~`), e-mails, noms de projets privés, hashs de branches privées → génériques. Ajouter chaque nouveau nom privé à `mots-interdits.txt` (§B). Corriger aussi la source locale, sinon la prochaine synchronisation remet le nom.
+**2. Anonymiser** (dans une COPIE de publication, jamais dans la source) : noms réels, prénoms (de personnes ET de personnages), chemins absolus personnels, e-mails, noms de projets privés, hashs de branches privées → génériques. Ajouter chaque nouveau nom privé à `mots-interdits.txt` (§B). Corriger aussi la source locale, sinon la prochaine synchronisation remet le nom.
 
 **3. Contenu**
 - **README.md** (base Best-README-Template, Unlicense ; contrôle final avec readme-checklist, CC0) : 1) titre + accroche d'une phrase + badges utiles ; 2) **Aperçu** : 2-4 captures sur DONNÉES FICTIVES (fausses conversations, faux prénoms), jamais de vraies données ; 3) démarrage rapide (3-5 commandes copiables, testées) ; 4) comment ça marche (schéma court) ; 5) tableau « Je veux changer… → où » ; 6) FAQ / dépannage (vrais pièges rencontrés) ; 7) confidentialité (ce qui reste en local, ce qui sort) ; 8) licence + crédits.
@@ -32,4 +32,4 @@ Référence pour le ton et la structure : le dépôt `publication/repo` (Optimis
 7. Secrets : si `gitleaks` est installé, `gitleaks git` et `gitleaks dir` en complément (MIT).
 8. Après push : relire le README rendu sur GitHub (images, liens, schéma). Push normal seulement ; jamais `--force` sans « ok » explicite.
 
-Piège : un `grep -i` sur un mot court matche dans d'autres mots (ex. « adaptation ») ; vérifier la diff avant de conclure à une fuite.
+Piège : un mot interdit court peut matcher un mot courant (faux positif) ; vérifier la diff avant de conclure à une fuite.

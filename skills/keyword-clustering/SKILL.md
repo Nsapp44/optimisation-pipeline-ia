@@ -1,5 +1,6 @@
 ---
-description: Cluster and organize keywords into topical groups for SEO. Use when the user asks to "cluster keywords", "group keywords", "organize keywords", "keyword mapping", "topic clusters", "keyword grouping", or has a list of keywords they want structured into a content plan.
+name: keyword-clustering
+description: "Regrouper une liste de mots-clés en clusters thématiques rattachés à des pages (SEO) ; à utiliser pour « regroupe ces mots-clés », « cluster »."
 ---
 
 # Keyword Clustering

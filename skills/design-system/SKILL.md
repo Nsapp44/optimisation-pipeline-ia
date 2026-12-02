@@ -1,12 +1,10 @@
 ---
 name: design-system
-description: Audit, document, or extend your design system. Use when checking for naming inconsistencies or hardcoded values across components, writing documentation for a component's variants, states, and accessibility notes, or designing a new pattern that fits the existing system.
+description: "Auditer, documenter ou étendre le système de design (charte graphique, composants, couleurs, variables) ; à utiliser pour « charte graphique », « cohérence des composants »."
 argument-hint: "[audit | document | extend] <component or system>"
 ---
 
 # /design-system
-
-> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
 
 Manage your design system — audit for consistency, document components, or design new patterns.
 

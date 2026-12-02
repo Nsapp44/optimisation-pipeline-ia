@@ -1,5 +1,6 @@
 ---
-description: Translate and localize website content for international SEO. Use when the user asks to "translate content", "localize my site", "multilingual SEO", "translate to [language]", "international SEO", "hreflang", "multi-language website", or wants to expand content to new languages and markets.
+name: content-translation
+description: "Traduire et adapter un site ou un texte dans une autre langue (localisation, hreflang, SEO multilingue) ; à utiliser pour « traduis le site », « version anglaise »."
 ---
 
 # Content Translation & Multilingual SEO
@@ -134,7 +135,7 @@ When translating content:
 [Generated hreflang link tags]
 
 ### Localization Notes
-- [Cultural adaptations made]
+- [Cultural adprojet-ans made]
 - [Terms kept untranslated and why]
 - [Market-specific adjustments]
 ```

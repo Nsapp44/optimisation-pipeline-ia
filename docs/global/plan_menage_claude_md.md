@@ -35,7 +35,7 @@ Principe : rien n'est supprimé ; tout détail sorti part dans `~/.claude/docs/`
 | - Interdit de contourner | GARDER ENTIER (« 3 fois sur 3 » → docs possible) | |
 | État des lieux (1,5 Ko) | GARDER, compacter les 2 premiers points en 1 | ~1,2 Ko |
 | Maquette / interfaces (3,3 Ko) | Garder barrière Opus ultracode, « ressembler à la maquette », thème sombre ; points maquette réguliers + méthode captures → `docs/maquette_ui.md` | ~2,0 Ko |
-| Vidéo / motion (0,9 Ko) | 2 lignes ; détails un projet vidéo → `docs/video_motion.md` | ~0,35 Ko |
+| Vidéo / motion (0,9 Ko) | 2 lignes ; détails Projet-N/Projet-E → `docs/video_motion.md` | ~0,35 Ko |
 | Produit physique (0,3 Ko) | Garder tel quel (déjà un renvoi) | 0,27 Ko |
 | Codex / OpenAI (1,2 Ko) | 2 lignes ; historique tags, fin novembre → `docs/codex_illustrations.md` ; « Échelle d'un bug » = redite des déclencheurs, à retirer de là | ~0,4 Ko |
 | Skills (1,0 Ko) | Garder 3 lignes (registre-config, proposer un skill, leçons) | ~0,7 Ko |
@@ -51,7 +51,7 @@ Nouveaux fichiers docs/ : `agents_delegation.md`, `planification_routines.md`, `
 - `- Pas d'agent de surveillance ni de Monitor ligne à ligne : un seul réveil à la fin. Détail : ~/.claude/docs/planification_routines.md.`
 - `- Mesures de coût fixe, frontières de compaction, fonctionnement du hook de pause : ~/.claude/docs/contexte_cache.md.`
 - `- Points maquette réguliers, méthode de capture avant « fini », format du rapport côte à côte : ~/.claude/docs/maquette_ui.md (+ skill captures-qt).`
-- `- Vidéo/motion et modélisation 3D = Opus via architecte (jamais Sonnet pour modéliser) ; vidéos d'applis un projet vidéo = Sonnet medium. Détail : ~/.claude/docs/video_motion.md.`
+- `- Vidéo/motion et modélisation 3D = Opus via architecte (jamais Sonnet pour modéliser) ; vidéos d'applis Projet-E = Sonnet medium. Détail : ~/.claude/docs/video_motion.md.`
 - `- Codex/OpenAI arrêté : aucun appel. Illustrations : GPT seulement à la demande de l'utilisateur ; avant de dessiner moi-même, proposer GPT en une ligne. Détail : ~/.claude/docs/codex_illustrations.md.`
 
 ## 3. Taille estimée

@@ -31,7 +31,7 @@ Install: copy this file to the root of your project (or to `~/.codex/AGENTS.md` 
 - First mockup or major redesign of a screen: do it with the strongest model at high effort. A weaker model must not
   start it: it writes the brief in the state file and stops. If a mockup was made on a weaker model anyway, say so at
   the top of the report and propose a stronger-model pass before coding.
-- Visual work (mockups, UI, CSS) defaults to the strongest Claude model at max effort: it is cheaper in quota and reliable. Codex only takes it when the user explicitly asks, and then through `cx.sh visuel` (top model, high effort, write access), never the cheap `executant` and never the read-only `architecte`.
+- Visual work (mockups, UI, CSS) defaults to the strongest Claude model (medium effort + ultracode, never max): it is cheaper in quota and reliable. Codex only takes it when the user explicitly asks, and then through `cx.sh visuel` (top model, high effort, write access), never the cheap `executant` and never the read-only `architecte`.
 - Light change on a validated mockup: the mid model does it, then the hard role (`architecte`) reviews the captures.
   The report always shows: before/after captures side by side, one line per change, the reviewer's verdict (2-3 lines),
   remaining gaps. Without these, it is not "done".
@@ -59,3 +59,14 @@ Only if `codex` is installed, logged in and has quota; otherwise use the Claude-
 3. The brief must give the direct test command; say "adapt existing tests that the plan contradicts to the new
    contract, without weakening them, and list them"; say "an answer without any modified file is a failure".
 4. Hard multi-file bug hunts: `cx.sh enqueteur`, then one Claude verification.
+
+## Optional Codex: Claude-only mode / Claude + Codex mode
+Codex is an OPTION. No step of this pipeline may depend on it.
+- **Claude-only mode (default)**: everything runs with Claude Code and its sub-agents (`agents/`). Images and other Codex-only recipes are skipped or done by Claude; say so in the report.
+- **Claude + Codex mode**: only when Codex is connected AND the user asks for it (or a skill explicitly says "if Codex is available"). Then use `codex/cx.sh <role> "<brief>" <dir>` and have Claude verify once.
+- **Check if Codex is connected** (any failure = Claude-only mode, never an error):
+  1. `command -v codex` (Windows: `Get-Command codex`) finds the executable;
+  2. `codex login status` says you are logged in;
+  3. `bash codex/cx.sh lecteur "reply OK" .` answers (a quota or login error = not usable now).
+- Codex missing, logged out or out of quota: tell the user in one line, then continue in Claude-only mode. Never silently switch a Codex-only job (images) to something else without saying so.
+- Details: `docs/CODEX_OPTIONNEL.md`.
