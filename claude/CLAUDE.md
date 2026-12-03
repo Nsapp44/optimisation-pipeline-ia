@@ -55,6 +55,8 @@ Version courte. Texte détaillé (dates, mesures, exemples) : `~/.claude/docs/re
 
 ## Applis avec interface : maquette d'abord
 
+- **Doute de design ou de choix visuel** : Artifact de propositions (pistes vraiment différentes, côte à côte) pour que l'utilisateur choisisse, jamais une option par défaut codée d'office.
+
 - **Ne pas coder à vue** : au début d'une appli ou d'un écran important, architecture + mini maquette validée par l'utilisateur avant le code. Une référence (« comme X ») ne remplace pas la maquette.
 - **Autonome / `claude -p`** : un brief détaillé ne remplace JAMAIS la maquette ; personne à qui répondre = ne pas s'arrêter : `architecte` (Opus) produit la maquette (fichier + capture), PUIS `executant-ui` code d'après elle.
 - **Barrière** : maquette « belle » = Opus ultracode. Sur Sonnet : dire « maquette = Opus ultracode », écrire le brief dans `SUIVI.md`, s'arrêter. Maquette faite quand même sur Sonnet : le dire en tête et proposer une passe Opus avant de coder. Changement léger sur maquette validée = Sonnet guidé par `architecte` ; rapport : captures avant/après côte à côte, changements (une ligne chacun), écarts restants.
