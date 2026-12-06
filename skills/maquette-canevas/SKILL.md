@@ -13,6 +13,12 @@ But : valider **avant le code** des écrans cliquables que l'utilisateur parcour
 - Rapport : captures avant/après côte à côte, liste des changements (une ligne chacun), verdict d'`architecte` (2-3 lignes), écarts restants. Sans cela, pas « fait ».
 - Pas de code d'interface tant que l'utilisateur n'a pas validé la maquette et répondu aux questions.
 
+## 0 bis. Dégrossissage par esquisses (validé par l'utilisateur 05/12, À TESTER)
+- Début de maquette (boîtes, emplacements, espacements du site) : d'abord des pré-formes floues, de petits dessins, plusieurs pistes côte à côte avec un élément par défaut pour comparer ; l'utilisateur choisit une piste.
+- Puis plusieurs propositions dans la piste choisie (plus de propositions à chaque tour) ; il en choisit une ; on la prend, on l'améliore, elle est finie.
+- Avant d'esquisser : regarder l'existant (mouvements, boutons, mises en page), licence vérifiée ; licence limitée = idée seulement, pas de copie.
+- Essai : l'utilisateur n'est pas sûr que ça convienne partout ; s'il rejette ou si ça ralentit, retirer ce paragraphe.
+
 ## 1. Sources
 - **Un générateur Python par planche** : `v9_X.py` écrit `project/v9_X.dc.html` (`python v9_X.py`, dans `maquette/`).
 - **Un socle commun** (`v9_common.py` + `common.py`) : jetons de couleur, cadre d'écran (`page_v9` : écran 1280 px ; `board_v9` : planche libre), bandeaux, en-tête, onglets, helpers `btn(label, icon, primary, href, onclick)` et `ic(name)` (SVG). Ne jamais recopier un style d'une planche à l'autre.
