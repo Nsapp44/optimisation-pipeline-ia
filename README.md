@@ -156,6 +156,7 @@ Licences and origins of the copied skills: [`skills/ORIGINE_plugins_anthropic.md
 | Hook | Event | Job |
 |---|---|---|
 | `boucle_compact` | UserPromptSubmit | Detects a compaction loop, asks for a clean handover |
+| `journal_messages` | UserPromptSubmit + SessionStart(compact) | Logs every user message verbatim to disk (zero tokens) and replays the last 40 after a compaction, so no request is lost |
 | `claude_md_taille` | UserPromptSubmit | Warns when a project `CLAUDE.md` is too big |
 | `suivi_taille` | UserPromptSubmit | Warns once per conversation when `SUIVI.md` is too big |
 | `protege_fichiers` | PreToolUse | Refuses `.env` writes, asks before recursive deletes |

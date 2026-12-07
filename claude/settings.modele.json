@@ -17,6 +17,7 @@
       { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/claude_md_taille.py\"", "timeout": 5 },
       { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/suivi_taille.py\"", "timeout": 5 },
       { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/boucle_compact.py\"", "timeout": 5 },
+      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/journal_messages.py\"", "timeout": 5 },
       { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/anciennes_a_supprimer.py\"", "timeout": 5 } ] } ],
     "SessionStart": [ { "hooks": [
       { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/rangement_fille.py\"", "timeout": 5 } ] } ],
