@@ -8,7 +8,10 @@
     "claude-sonnet-5-5": { "effortLevel": "medium" }
   },
   "env": { "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1", "BASH_MAX_OUTPUT_LENGTH": "15000" },
-  "permissions": { "deny": ["CronCreate","CronDelete","CronList","RemoteTrigger","PushNotification",
+  "permissions": {
+    "allow": ["Bash(git add:*)","Bash(git commit:*)","Bash(git push sauvegarde:*)"],
+    "ask": ["Bash(git push prod:*)","Bash(git push origin:*)","Bash(git push --force:*)","Bash(git push -f:*)"],
+    "deny": ["CronCreate","CronDelete","CronList","RemoteTrigger","PushNotification",
     "NotebookEdit","EnterWorktree","ExitWorktree",
     "Agent(general-purpose)","Agent(claude)","Agent(Plan)"] },
   "statusLine": { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/conso_5h.py\"" },
