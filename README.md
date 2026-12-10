@@ -4,24 +4,38 @@
 
 <br>
 
+# Optimisation Pipeline IA
+
+**A Claude Code setup that delegates to cheap sub-agents, guards your git history, and measures every claim it makes.**
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e.svg)](LICENSE)
 ![Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-8b5cf6)
 ![Codex optional](https://img.shields.io/badge/Codex-optional-fb923c)
 ![No JS, no build](https://img.shields.io/badge/install-copy%20files-0ea5e9)
+![git-propre tests](https://img.shields.io/badge/git--propre-18%20tests-22c55e)
 
 **[Install](#install-in-30-seconds)** ·
+**[Cleanup tip](#delete-a-conversation-without-leaving-a-stray-worktree)** ·
+**[Workflow](#from-mockup-to-merge)** ·
 **[Claude vs Claude + Codex](#claude-alone-or-with-codex)** ·
-**[How it works](#how-it-works)** ·
 **[Savings](#measured-savings)** ·
 **[Contents](#whats-inside)** ·
 **[Limits](#honest-limits)**
 
 </div>
 
-A Claude Code setup that **delegates** reading, writing and testing to cheap sub-agents, **saves tokens** with a handful of guard-rail hooks, and **measures** every claim it makes. It works with Claude Code alone. If you also have Codex, it uses it for images and modelling when you ask; if not, it simply goes without.
+It **delegates** reading, writing and testing to cheap sub-agents, **saves tokens** with guard-rail hooks, keeps **one git worktree per project** and merges only when you say OK, and **measures** its own claims. It works with Claude Code alone. If you also have Codex, it uses it for images and modelling when you ask; if not, it goes without.
+
+> [!TIP]
+> ### Delete a conversation without leaving a stray worktree
+> Say: **"range et nettoie, dis-moi quand c'est supprimable"** ("tidy up and clean up, tell me when it is safe to delete").
+> - The session tidies, commits, merges the project worktree into `master` only with your OK, removes the worktree, and ends with **"supprimable : oui"** or the exact list of what is left.
+> - Saying only **"range et nettoie"** is ambiguous (it can also mean "I am changing phase"). The session then asks one question: **keep the worktree for another phase**, or **delete the conversation (full cleanup)**.
+> - When you say "thanks, it's done", the session reminds you of this sentence in one line.
+> - A plain folder **without git** is tidied, then declared deletable. The folder itself is **never deleted**.
 
 <div align="center">
-<img src="assets/stats.svg" alt="What is inside: 15 agents, 49 skills, 8 hooks, 30 second install" width="100%">
+<img src="assets/stats.svg" alt="What is inside: agents, skills, hooks, 30 second install" width="100%">
 </div>
 
 ## Install in 30 seconds
@@ -37,6 +51,84 @@ Claude checks your setup, backs up your `~/.claude`, copies agents, skills and h
 
 > [!NOTE]
 > The procedure is written for Claude Code to execute and has not been run end to end on a clean profile. Try it on a throwaway profile first.
+> The hooks added most recently (`etat_git`, `rappel_valide`, `fini_sans_rapport`, `git_fin_tour`, `garde_worktree`, `rappel_parallele`) are copied into `hooks/` but are **not yet in `claude/settings.modele.json`**: register them by hand (events in the [hooks table](#hooks-hooks)).
+
+## From mockup to merge
+
+How a piece of work travels, from the idea to your `master`. Nothing reaches `master` without your explicit OK.
+
+```mermaid
+flowchart LR
+    A[Request] --> B[Queue in SUIVI.md]
+    B --> C{UI work?}
+    C -- yes --> D[Mockup<br/>validated by you]
+    D --> E[Code from the<br/>validated file]
+    C -- no --> E
+    E --> F[Commits on the<br/>project worktree]
+    F --> G[rangeur + git-propre<br/>check]
+    G --> H{Your OK?}
+    H -- no --> F
+    H -- yes --> I[Merge into<br/>local master + tag]
+    I --> J[Private backup push<br/>Project-Dev]
+    I -. only on 'push to prod' .-> K[prod remote]
+```
+
+| Step | Rule |
+|---|---|
+| **Queue** | Every request is numbered in `SUIVI.md` before it is handled. A burst of messages loses nothing. |
+| **Mockup first** | For a new screen or app, no code before a mockup you validated. The code must *look like* it. |
+| **Worktree per project** | One persistent worktree per project (not per conversation). The next session resumes the same worktree. Commits happen as you go, nothing is left uncommitted. |
+| **Merge on your OK only** | `master` (local) is touched only after your explicit OK, followed by a `validated: ...` commit and a `valide-YYYY-MM-DD-<subject>` tag. No OK: work continues on the worktree. |
+| **Private backup** | A private GitHub repo `<Project>-Dev` is **proposed by pop-up** at the start of a project (you can say "stay local") and pushed at each commit once you accept. Visibility is checked private before each push. |
+| **`prod` remote** | Pushed **only** when you say "push to prod". Never anything else. |
+
+<details>
+<summary><b>The "validated, then ported" gate</b></summary>
+
+Born from a site that was coded far from its mockup:
+
+1. Your OK triggers `rangeur` **in the same turn**: a line in `DERNIERE_VERSION.md` (exact file, your sentence, date) and a local commit. A visual decision without your quote is forbidden, even by an agent.
+2. The code is written from the validated **file**, never from a summary.
+3. "Keep the back end of X" means keep routes, data and API. The front end is **rebuilt** from the mockup, never the old template patched page by page.
+4. Every page of the inventory gets a real capture at 1440 and 375 px, compared with the mockup, before it is ticked.
+5. The production build is tested **served over http** with its interactions, not only from source.
+6. Versions are kept as a **sliding pair** (current + previous); older ones go to `_archive/`.
+
+</details>
+
+## The `git-propre` skill
+
+At the end of every task, and before any handover, the main thread runs `git-propre` right after `rangeur`. A script then **reports** (it changes nothing) exactly what is left behind. A non-zero exit code blocks the handover.
+
+| Mode | When | What counts |
+|---|---|---|
+| **Strict** | The folder is entirely yours | Anything uncommitted, any branch not merged, any worktree left over |
+| **Files** | A shared folder, other sessions work in it | Only the files **this session** wrote. Branch ahead of `master` is information ("waiting for your OK"). Everything else is listed as "not mine", never red |
+
+- Own commits only: files added one by one, never `git add -A` in a shared folder.
+- Merge only with your OK, with a shared-files check against the other project branches first (overlap = a pop-up). Conflict: `merge --abort`, pop-up, branch kept.
+- No `worktree remove` or `branch -d` without a validated merge; never `-D`, never `--force`.
+- **18 tests** replay every case on throwaway repositories: [`tests_git_propre.sh`](skills/git-propre/tests_git_propre.sh).
+
+```bash
+bash skills/git-propre/tests_git_propre.sh
+```
+
+Files: [`SKILL.md`](skills/git-propre/SKILL.md), [`git_propre.py`](skills/git-propre/git_propre.py).
+
+## Where am I? (recap block)
+
+At the end of each task, and when you write and something changed, the session prints a short block, **never twice the same in a row**:
+
+```
+Où on en est
+✅ add the export button
+🔄 fix the login redirect
+⬜ write the changelog
+❓ keep the old logo? (waiting for you)
+```
+
+It keeps the open items plus the last two done ones; anything you have already seen and answered is dropped. Between two micro-tasks: silence.
 
 ## Claude alone or with Codex
 
@@ -54,7 +146,7 @@ Codex is **optional**. Nothing breaks without it. Details: [`docs/CODEX_OPTIONNE
 
 OpenAI quota is billed separately and is not counted in the Claude figures above.
 
-## How it works
+## How delegation works
 
 <div align="center">
 <img src="assets/flow.svg" alt="Delegation flow. The Claude main thread designs and decides, then sends one deliverable each to lecteur (reads, Haiku), testeur (tests, Haiku), executant (writes code, Sonnet) and architecte (hard problems, Opus), plus an optional dashed Codex branch. Everything goes through one verification, then done with proof." width="100%">
@@ -65,6 +157,7 @@ The main thread never does the heavy reading or writing itself. It designs, hand
 - **One deliverable per agent.** An agent never waits more than 5 minutes (the agent prompt cache lasts 5 minutes).
 - **No workaround to turn a test green.** A contradiction stays red and goes to `architecte` or to you.
 - **A Codex result is never accepted as is.**
+- **Independent requests run in parallel** (up to 3 agents by default); a reminder hook nudges when the queue holds two or more independent items.
 - **One shared rules file:** [`AGENTS.md`](AGENTS.md), imported by `CLAUDE.md`, so Claude Code and Codex follow the same rules. At most 3 Codex calls in parallel.
 
 ## Measured savings
@@ -106,11 +199,10 @@ An agent is not free: it recreates ~20-30 k of cache at start-up, so it pays off
 
 ## Runs without you
 
-- **Sessions that create their own sessions.** The `passation` skill checks that `SUIVI.md` is clean, **commits locally first**, opens a fresh session with "read `SUIVI.md` and continue at the exact next step", then offers to delete the old one. Needs the desktop app's session tools ([`skills/passation`](skills/passation/SKILL.md)).
-- **Request queue.** Every request is written to a numbered list in `SUIVI.md` before it is handled, so a burst of messages loses nothing.
+- **Sessions that create their own sessions.** The `passation` skill checks that `SUIVI.md` is clean, **commits locally first**, opens a fresh session in the **same project worktree** with "read `SUIVI.md` and continue at the exact next step", then offers to delete the old one. Needs the desktop app's session tools ([`skills/passation`](skills/passation/SKILL.md)).
 - **`SUIVI.md` = current state only.** Rewritten, never appended: decisions, what failed, exact next step.
 - **Blocked? Keep going.** The question goes in "Questions en attente", the safest reversible option is taken, and everything is asked in one pop-up when you are back.
-- **Guard rails.** Hooks cap `SUIVI.md` and `CLAUDE.md` size, break compaction loops, and protect `.env` files and recursive deletes. Pushing stays on your explicit order.
+- **Guard rails.** Hooks cap `SUIVI.md` and `CLAUDE.md` size, break compaction loops, protect `.env` files and recursive deletes, and refuse to lose work left in an unmerged worktree. Pushing stays on your explicit order.
 
 Rules in full: [`claude/CLAUDE.md`](claude/CLAUDE.md).
 
@@ -129,17 +221,18 @@ Agents, skills and hooks are written in French; Claude reads them fine.
 | `executant-ui` | Writes web / Qt interface code, design skills preloaded | Sonnet |
 | `chasseur-erreurs`, `securite-web`, `seo` | On request: silent errors, secrets and XSS, technical SEO (read-only) | Sonnet |
 | `architecte` | The hard-problem agent: stuck test, tempting workaround, contradictions | Opus |
+| `rangeur` | Records validated work: version line, local commit, tag, tidy-up mode | Sonnet |
 
-The folder also holds helpers for product work, skill authoring, tidying and research ([`agents/`](agents/)).
+The folder also holds helpers for product work, skill authoring and research ([`agents/`](agents/)).
 
 ### Skills (`skills/`)
 
 <details>
-<summary><b>49 skills, grouped</b></summary>
+<summary><b>Skills, grouped</b></summary>
 
 | Group | Examples |
 |---|---|
-| Session | `passation`, `menage-claude-md`, `publier-repo` |
+| Session and git | `passation`, **`git-propre`**, `menage-claude-md`, `publier-repo` |
 | Codex (optional) | `codex-gpt`, `prompts-chatgpt-images` |
 | Design and UX | `web-design-guidelines`, `design-critique`, `design-system`, `design-handoff`, `ux-copy`, `accessibility-review`, `qt-ui-design`, `verif-ecran` |
 | Motion | `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-performance`, `gsap-react`, `gsap-plugins`, `blender-anim-web` |
@@ -162,6 +255,12 @@ Licences and origins of the copied skills: [`skills/ORIGINE_plugins_anthropic.md
 | `protege_fichiers` | PreToolUse | Refuses `.env` writes, asks before recursive deletes |
 | `conso_5h` | Status line | Writes 5-hour / 7-day usage to a JSON file |
 | `anciennes_a_supprimer`, `memoire_methodes`, `rangement_fille` | UserPromptSubmit, PreCompact, SessionStart | Reminders and handover housekeeping (silent when there is nothing to do) |
+| **`etat_git`** | SessionStart | Injects a short git state: branch, worktree, uncommitted files, whether it is online |
+| **`rappel_valide`** | UserPromptSubmit | When you validate a deliverable, reminds the session to call `rangeur` in the same turn |
+| **`fini_sans_rapport`** | Stop | Blocks a "done" on an interface task that has no comparison proof (report or diff image) |
+| **`git_fin_tour`** | Stop | Lists the files this session modified and did not commit (one non-blocking reminder) |
+| **`garde_worktree`** | PreToolUse | Refuses to delete a worktree or branch that still holds unmerged work |
+| **`rappel_parallele`** | PreToolUse (Agent) | Non-blocking: nudges to launch independent queue items in parallel |
 
 ## Honest limits
 
@@ -173,6 +272,7 @@ Licences and origins of the copied skills: [`skills/ORIGINE_plugins_anthropic.md
 > - Token figures come from one author's machine and plan; yours will differ.
 > - `passation` relies on the desktop app's session tools. Elsewhere, use the manual steps.
 > - Model names, sandbox flags and the shell wording in `cx.sh` are specific to one Windows machine and one account at one point in time.
+> - The git workflow (worktrees, `<Project>-Dev` backup, tags) is tuned to one person's habits; read [`claude/CLAUDE.md`](claude/CLAUDE.md) and trim what you do not want.
 
 ## Repository map
 
