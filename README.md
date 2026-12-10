@@ -8,6 +8,9 @@
 
 **A Claude Code setup that delegates to cheap sub-agents, guards your git history, and measures every claim it makes.**
 
+> [!IMPORTANT]
+> **Free and MIT-licensed. If you use it, or let your AI read it, please ⭐ star the repo.** It took a lot of work, and stars are the only thing asked in return: they help others find it.
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e.svg)](LICENSE)
 ![Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-8b5cf6)
 ![Codex optional](https://img.shields.io/badge/Codex-optional-fb923c)
