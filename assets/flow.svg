@@ -1,34 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
 <title id="t">Delegation flow</title>
 <desc id="d">The main Claude thread designs and decides. It sends bounded tasks to four sub-agents: lecteur reads (Haiku), testeur runs tests (Haiku), executant writes code (Sonnet), architecte solves hard problems (Opus). An optional Codex branch handles images and bounded code. All results go through one verification by the main thread, then done.</desc>
-<style>
-.p{offset-rotate:0deg;opacity:0;animation:go 5s linear infinite}
-.o1{offset-path:path("M260 250 C340 250 340 84 420 84")}
-.o2{offset-path:path("M260 250 C340 250 340 164 420 164")}
-.o3{offset-path:path("M260 250 C340 250 340 244 420 244")}
-.o4{offset-path:path("M260 250 C340 250 340 324 420 324")}
-.o5{offset-path:path("M260 250 C340 250 340 424 420 424")}
-.r1{offset-path:path("M680 84 C740 84 740 250 800 250")}
-.r2{offset-path:path("M680 164 C740 164 740 250 800 250")}
-.r3{offset-path:path("M680 244 C740 244 740 250 800 250")}
-.r4{offset-path:path("M680 324 C740 324 740 250 800 250")}
-.r5{offset-path:path("M680 424 C740 424 740 250 800 250")}
-.v{offset-path:path("M970 250 L1060 250")}
-.d1{animation-delay:0s}.d2{animation-delay:.5s}.d3{animation-delay:1s}.d4{animation-delay:1.5s}.d5{animation-delay:2s}
-.e1{animation-delay:2.2s}.e2{animation-delay:2.7s}.e3{animation-delay:3.2s}.e4{animation-delay:3.7s}.e5{animation-delay:4.2s}
-.dash{stroke-dasharray:5 9;animation:fl 2s linear infinite}
-.ring{transform-box:fill-box;transform-origin:center;animation:ring 3s ease-out infinite}
-@keyframes go{0%{offset-distance:0%;opacity:0}8%{opacity:1}42%{opacity:1}50%{offset-distance:100%;opacity:0}100%{offset-distance:100%;opacity:0}}
-@keyframes fl{to{stroke-dashoffset:-28}}
-@keyframes ring{0%{transform:scale(.9);opacity:.7}100%{transform:scale(1.5);opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.p{opacity:0}}
-</style>
+<style>@media (prefers-reduced-motion:reduce){.mv{display:none}}</style>
 <rect width="1200" height="500" rx="20" fill="#0d1117"/>
 <rect x="1" y="1" width="1198" height="498" rx="19" fill="none" stroke="#30363d" stroke-width="2"/>
 
-<text x="40" y="44" font-size="14" font-weight="600" letter-spacing="2" fill="#22d3ee">1 · DESIGN</text>
-<text x="420" y="44" font-size="14" font-weight="600" letter-spacing="2" fill="#a78bfa">2 · DELEGATE (one deliverable each)</text>
-<text x="800" y="44" font-size="14" font-weight="600" letter-spacing="2" fill="#34d399">3 · VERIFY ONCE</text>
+<text x="40" y="44" font-size="16" font-weight="600" letter-spacing="2" fill="#22d3ee">1 · DESIGN</text>
+<text x="420" y="44" font-size="16" font-weight="600" letter-spacing="2" fill="#a78bfa">2 · DELEGATE (one deliverable each)</text>
+<text x="800" y="44" font-size="16" font-weight="600" letter-spacing="2" fill="#34d399">3 · VERIFY ONCE</text>
 
 <g fill="none" stroke="#6e7681" stroke-width="2">
 <path d="M260 250 C340 250 340 84 420 84"/><path d="M260 250 C340 250 340 164 420 164"/><path d="M260 250 L420 244"/><path d="M260 250 C340 250 340 324 420 324"/>
@@ -36,35 +15,43 @@
 <path d="M970 250 L1060 250"/>
 </g>
 <g fill="none" stroke="#fb923c" stroke-width="2">
-<path class="dash" d="M260 250 C340 250 340 424 420 424"/><path class="dash" d="M680 424 C740 424 740 250 800 250"/>
+<path stroke-dasharray="5 9" d="M260 250 C340 250 340 424 420 424"><animate attributeName="stroke-dashoffset" from="0" to="-28" dur="2s" repeatCount="indefinite"/></path><path stroke-dasharray="5 9" d="M680 424 C740 424 740 250 800 250"><animate attributeName="stroke-dashoffset" from="0" to="-28" dur="2s" repeatCount="indefinite"/></path>
 </g>
 
 <rect x="30" y="170" width="230" height="160" rx="18" fill="#2e1065" stroke="#8b5cf6" stroke-width="2"/>
 <text x="145" y="226" font-size="22" font-weight="700" text-anchor="middle" fill="#ffffff">Main thread</text>
 <text x="145" y="254" font-size="16" text-anchor="middle" fill="#ddd6fe">Claude Code (Sonnet)</text>
-<text x="145" y="284" font-size="14" text-anchor="middle" fill="#c4b5fd">designs · decides · verifies</text>
+<text x="145" y="284" font-size="16" text-anchor="middle" fill="#c4b5fd">designs · decides · verifies</text>
 
 <g font-size="19" font-weight="700" fill="#ffffff">
-<rect x="420" y="52" width="260" height="64" rx="14" fill="#0e3a47" stroke="#22d3ee" stroke-width="1.5"/><text x="438" y="80">lecteur</text><text x="438" y="102" font-size="14" font-weight="400" fill="#a5f3fc">reads &amp; explores · Haiku</text>
-<rect x="420" y="132" width="260" height="64" rx="14" fill="#0e3a47" stroke="#22d3ee" stroke-width="1.5"/><text x="438" y="160">testeur</text><text x="438" y="182" font-size="14" font-weight="400" fill="#a5f3fc">runs tests &amp; builds · Haiku</text>
-<rect x="420" y="212" width="260" height="64" rx="14" fill="#2b1d5c" stroke="#a78bfa" stroke-width="1.5"/><text x="438" y="240">executant</text><text x="438" y="262" font-size="14" font-weight="400" fill="#ddd6fe">writes designed code · Sonnet</text>
-<rect x="420" y="292" width="260" height="64" rx="14" fill="#4a1d0a" stroke="#fb923c" stroke-width="1.5"/><text x="438" y="320">architecte</text><text x="438" y="342" font-size="14" font-weight="400" fill="#fed7aa">stuck or contradictory · Opus</text>
-<rect x="420" y="392" width="260" height="64" rx="14" fill="#0d1117" stroke="#fb923c" stroke-width="1.5" stroke-dasharray="6 5"/><text x="438" y="420">Codex</text><text x="438" y="442" font-size="14" font-weight="400" fill="#fed7aa">optional · images, 3D, bounded code</text>
+<rect x="420" y="52" width="260" height="64" rx="14" fill="#0e3a47" stroke="#22d3ee" stroke-width="1.5"/><text x="438" y="80">lecteur</text><text x="438" y="102" font-size="16" font-weight="400" fill="#a5f3fc">reads &amp; explores · Haiku</text>
+<rect x="420" y="132" width="260" height="64" rx="14" fill="#0e3a47" stroke="#22d3ee" stroke-width="1.5"/><text x="438" y="160">testeur</text><text x="438" y="182" font-size="16" font-weight="400" fill="#a5f3fc">runs tests &amp; builds · Haiku</text>
+<rect x="420" y="212" width="260" height="64" rx="14" fill="#2b1d5c" stroke="#a78bfa" stroke-width="1.5"/><text x="438" y="240">executant</text><text x="438" y="262" font-size="16" font-weight="400" fill="#ddd6fe">writes designed code · Sonnet</text>
+<rect x="420" y="292" width="260" height="64" rx="14" fill="#4a1d0a" stroke="#fb923c" stroke-width="1.5"/><text x="438" y="320">architecte</text><text x="438" y="342" font-size="16" font-weight="400" fill="#fed7aa">stuck or contradictory · Opus</text>
+<rect x="420" y="392" width="260" height="64" rx="14" fill="#0d1117" stroke="#fb923c" stroke-width="1.5" stroke-dasharray="6 5"/><text x="438" y="420">Codex</text><text x="438" y="442" font-size="16" font-weight="400" fill="#fed7aa">optional · images, 3D, bounded code</text>
 </g>
-<text x="300" y="478" font-size="13" fill="#b6c0cc">Dashed = only if Codex is installed, logged in and you ask for it. Otherwise the step is skipped.</text>
+<text x="300" y="478" font-size="16" fill="#b6c0cc">Dashed = only if Codex is installed, logged in and you ask for it. Otherwise the step is skipped.</text>
 
 <rect x="800" y="190" width="170" height="120" rx="18" fill="#052e22" stroke="#34d399" stroke-width="2"/>
 <text x="885" y="238" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">One check</text>
-<text x="885" y="264" font-size="14" text-anchor="middle" fill="#a7f3d0">full tests · read the diff</text>
-<text x="885" y="284" font-size="14" text-anchor="middle" fill="#a7f3d0">no workaround</text>
+<text x="885" y="264" font-size="16" text-anchor="middle" fill="#a7f3d0">full tests · read the diff</text>
+<text x="885" y="284" font-size="16" text-anchor="middle" fill="#a7f3d0">no workaround</text>
 
-<circle class="ring" cx="1110" cy="250" r="44" fill="none" stroke="#34d399" stroke-width="2"/>
+<circle cx="1110" cy="250" r="44" fill="none" stroke="#34d399" stroke-width="2"><animate attributeName="r" from="44" to="66" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.7" to="0" dur="3s" repeatCount="indefinite"/></circle>
 <circle cx="1110" cy="250" r="44" fill="#059669"/>
 <path d="M1090 251 L1105 266 L1132 236" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="1110" y="322" font-size="16" font-weight="600" text-anchor="middle" fill="#a7f3d0">Done, with proof</text>
 
 <g aria-hidden="true">
-<circle class="p o1 d1" r="6" fill="#22d3ee"/><circle class="p o2 d2" r="6" fill="#22d3ee"/><circle class="p o3 d3" r="6" fill="#a78bfa"/><circle class="p o4 d4" r="6" fill="#fb923c"/><circle class="p o5 d5" r="6" fill="#fb923c"/>
-<circle class="p r1 e1" r="6" fill="#34d399"/><circle class="p r2 e2" r="6" fill="#34d399"/><circle class="p r3 e3" r="6" fill="#34d399"/><circle class="p r4 e4" r="6" fill="#34d399"/><circle class="p r5 e5" r="6" fill="#34d399"/>
+<circle class="mv" r="6" fill="#22d3ee" opacity="0"><animateMotion dur="5s" begin="0s" repeatCount="indefinite" path="M260 250 C340 250 340 84 420 84" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="0s" repeatCount="indefinite"/></circle>
+<circle class="mv" r="6" fill="#22d3ee" opacity="0"><animateMotion dur="5s" begin="0.5s" repeatCount="indefinite" path="M260 250 C340 250 340 164 420 164" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="0.5s" repeatCount="indefinite"/></circle>
+<circle class="mv" r="6" fill="#a78bfa" opacity="0"><animateMotion dur="5s" begin="1s" repeatCount="indefinite" path="M260 250 C340 250 340 244 420 244" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="1s" repeatCount="indefinite"/></circle>
+<circle class="mv" r="6" fill="#fb923c" opacity="0"><animateMotion dur="5s" begin="1.5s" repeatCount="indefinite" path="M260 250 C340 250 340 324 420 324" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="1.5s" repeatCount="indefinite"/></circle>
+<circle class="mv" r="6" fill="#fb923c" opacity="0"><animateMotion dur="5s" begin="2s" repeatCount="indefinite" path="M260 250 C340 250 340 424 420 424" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="2s" repeatCount="indefinite"/></circle>
+<circle class="mv" r="6" fill="#34d399" opacity="0"><animateMotion dur="5s" begin="2.2s" repeatCount="indefinite" path="M680 84 C740 84 740 250 800 250" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="2.2s" repeatCount="indefinite"/></circle>
+<circle class="mv" r="6" fill="#34d399" opacity="0"><animateMotion dur="5s" begin="2.7s" repeatCount="indefinite" path="M680 164 C740 164 740 250 800 250" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="2.7s" repeatCount="indefinite"/></circle>
+<circle class="mv" r="6" fill="#34d399" opacity="0"><animateMotion dur="5s" begin="3.2s" repeatCount="indefinite" path="M680 244 C740 244 740 250 800 250" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="3.2s" repeatCount="indefinite"/></circle>
+<circle class="mv" r="6" fill="#34d399" opacity="0"><animateMotion dur="5s" begin="3.7s" repeatCount="indefinite" path="M680 324 C740 324 740 250 800 250" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="3.7s" repeatCount="indefinite"/></circle>
+<circle class="mv" r="6" fill="#34d399" opacity="0"><animateMotion dur="5s" begin="4.2s" repeatCount="indefinite" path="M680 424 C740 424 740 250 800 250" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="4.2s" repeatCount="indefinite"/></circle>
 </g>
 </svg>

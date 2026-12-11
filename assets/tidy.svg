@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" font-family="system-ui, 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Tidy by construction</title>
+<desc id="d">Left: versions are kept as a sliding pair. The current and the previous version stay in the folder, older ones move to the archive folder. Right: SUIVI.md is rewritten clean each time, not appended. A README per folder and a DERNIERE_VERSION.md name the validated file.</desc>
+<style>@media (prefers-reduced-motion:reduce){.mv{display:none}}</style>
+<rect width="1200" height="460" rx="20" fill="#0d1117"/>
+<rect x="1" y="1" width="1198" height="458" rx="19" fill="none" stroke="#30363d" stroke-width="2"/>
+<text x="40" y="52" font-size="22" font-weight="600" letter-spacing="2" fill="#22d3ee">TIDY BY CONSTRUCTION</text>
+
+<text x="40" y="100" font-size="22" font-weight="700" fill="#f0f6fc">Versions: a sliding pair</text>
+<rect x="40" y="120" width="250" height="200" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="56" y="150" font-size="18" fill="#aab4c0">product/</text>
+<rect x="320" y="120" width="250" height="200" rx="14" fill="#161b22" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="336" y="150" font-size="18" fill="#c4b5fd">_archive/</text>
+<g><animateTransform attributeName="transform" type="translate" values="-120 0;0 0;0 0" keyTimes="0;.3;1" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1" keyTimes="0;.3;1" dur="8s" repeatCount="indefinite"/><rect x="56" y="164" width="218" height="42" rx="10" fill="#052e22" stroke="#34d399" stroke-width="2"/><text x="70" y="191" font-size="19" font-weight="700" fill="#a7f3d0">V3  current</text></g>
+<g><rect x="56" y="216" width="218" height="42" rx="10" fill="#0e3a47" stroke="#22d3ee" stroke-width="1.5"/><text x="70" y="243" font-size="19" fill="#a5f3fc">V2  previous (safety)</text></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;330 10;330 10" keyTimes="0;.45;.7;1" dur="8s" repeatCount="indefinite"/><rect x="56" y="268" width="218" height="42" rx="10" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/><text x="70" y="295" font-size="19" fill="#c9d1d9">V1  older</text></g>
+<text x="40" y="352" font-size="19" fill="#c9d1d9">DERNIERE_VERSION.md names the validated file.</text>
+<text x="40" y="380" font-size="19" fill="#c9d1d9">Nothing is archived while it is silent.</text>
+
+<text x="640" y="100" font-size="22" font-weight="700" fill="#f0f6fc">SUIVI.md: rewritten, never stacked</text>
+<rect x="640" y="120" width="250" height="200" rx="14" fill="#161b22" stroke="#6e7681" stroke-width="1.5"/>
+<text x="656" y="150" font-size="18" fill="#aab4c0">before (stacked)</text>
+<g stroke="#6e7681" stroke-width="6" stroke-linecap="round"><path d="M660 175 H850 M660 195 H830 M660 215 H860 M660 235 H800 M660 255 H850 M660 275 H820 M660 295 H860"/></g>
+<rect x="930" y="120" width="230" height="200" rx="14" fill="#161b22" stroke="#34d399" stroke-width="1.5"/>
+<text x="946" y="150" font-size="18" fill="#a7f3d0">now (rewritten)</text>
+<g stroke="#34d399" stroke-width="6" stroke-linecap="round"><path d="M950 175 H1100 M950 195 H1070 M950 215 H1110"/></g>
+<text x="905" y="226" font-size="30" fill="#facc15" text-anchor="middle">&#8594;</text>
+<text x="640" y="352" font-size="19" fill="#c9d1d9">Short file: decisions, what failed, exact next step.</text>
+<text x="640" y="380" font-size="19" fill="#c9d1d9">A hook warns when it grows too big.</text>
+<text x="40" y="430" font-size="19" fill="#aab4c0">Also: a LISEZ-MOI per folder and an INDEX.md at the root, kept by the rangeur agent.</text>
+</svg>

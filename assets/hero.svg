@@ -1,58 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" font-family="system-ui, 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
 <title id="t">Optimisation Pipeline IA</title>
-<desc id="d">Animated banner: a Claude Code main thread hands work to four sub-agents. Highlights: a generic agent costs 5 times more than a reader agent, 4.4 times less reading cost, and Claude cost 0.53 dollars instead of 2.01.</desc>
-<style>
-.orb1{animation:d1 14s ease-in-out infinite alternate}
-.orb2{animation:d2 17s ease-in-out infinite alternate}
-.chip{opacity:0;animation:up .8s ease-out forwards}
-.c1{animation-delay:.3s}.c2{animation-delay:.6s}.c3{animation-delay:.9s}
-.link{stroke-dasharray:6 10;animation:flow 1.6s linear infinite}
-.node{transform-box:fill-box;transform-origin:center;animation:pulse 3.2s ease-in-out infinite}
-.n2{animation-delay:.5s}.n3{animation-delay:1s}.n4{animation-delay:1.5s}
-.core{transform-box:fill-box;transform-origin:center;animation:pulse 4s ease-in-out infinite}
-@keyframes d1{to{transform:translate(120px,40px)}}
-@keyframes d2{to{transform:translate(-140px,-30px)}}
-@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes flow{to{stroke-dashoffset:-32}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}}
-</style>
+<desc id="d">Animated banner: one human plus Claude Code, tidy, traceable, nothing lost. A Claude main thread hands work to read, write, test and think agents. Highlights: a generic agent costs 5 times more than a reader agent, reading costs 4.4 times less, Claude spend 0.53 dollars instead of 2.01.</desc>
+<style>@media (prefers-reduced-motion:reduce){.mv{display:none}}</style>
 <defs>
 <radialGradient id="gv" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.5"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
 <radialGradient id="gc" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#22d3ee" stop-opacity="0.38"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
 <linearGradient id="ttl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient>
-<clipPath id="card"><rect width="1280" height="380" rx="22"/></clipPath>
+<clipPath id="card"><rect width="1280" height="400" rx="22"/></clipPath>
 </defs>
-<rect width="1280" height="380" rx="22" fill="#0d1117"/>
+<rect width="1280" height="400" rx="22" fill="#0d1117"/>
 <g clip-path="url(#card)">
-<circle class="orb1" cx="180" cy="80" r="260" fill="url(#gv)"/>
-<circle class="orb2" cx="1130" cy="300" r="280" fill="url(#gc)"/>
+<circle cx="180" cy="80" r="260" fill="url(#gv)"><animateTransform attributeName="transform" type="translate" values="0 0;120 40;0 0" dur="28s" repeatCount="indefinite"/></circle>
+<circle cx="1130" cy="300" r="280" fill="url(#gc)"><animateTransform attributeName="transform" type="translate" values="0 0;-140 -30;0 0" dur="34s" repeatCount="indefinite"/></circle>
 </g>
-<rect x="1" y="1" width="1278" height="378" rx="21" fill="none" stroke="#30363d" stroke-width="2"/>
+<rect x="1" y="1" width="1278" height="398" rx="21" fill="none" stroke="#30363d" stroke-width="2"/>
 
-<text x="64" y="76" font-size="18" font-weight="600" letter-spacing="3" fill="#22d3ee">CLAUDE CODE PIPELINE</text>
-<text x="64" y="150" font-size="58" font-weight="700" fill="url(#ttl)">Optimisation Pipeline IA</text>
-<text x="64" y="200" font-size="24" fill="#c9d1d9">Delegate. Save tokens. Measure what you claim.</text>
+<text x="64" y="70" font-size="20" font-weight="600" letter-spacing="3" fill="#22d3ee">ONE HUMAN + CLAUDE CODE</text>
+<text x="64" y="144" font-size="58" font-weight="700" fill="url(#ttl)">Optimisation Pipeline IA</text>
+<text x="64" y="194" font-size="28" fill="#e6edf3">Tidy. Traceable. Nothing lost.</text>
+<text x="64" y="228" font-size="22" fill="#aab4c0">Delegate, save tokens, measure what you claim.</text>
 
-<g class="chip c1"><rect x="64" y="248" width="236" height="64" rx="14" fill="#161b22" stroke="#8b5cf6" stroke-width="1.5"/>
-<text x="82" y="278" font-size="26" font-weight="700" fill="#e6edf3">5x</text><text x="82" y="299" font-size="15" fill="#aab4c0">generic agent vs lecteur</text></g>
-<g class="chip c2"><rect x="316" y="248" width="236" height="64" rx="14" fill="#161b22" stroke="#22d3ee" stroke-width="1.5"/>
-<text x="334" y="278" font-size="26" font-weight="700" fill="#e6edf3">4.4x</text><text x="334" y="299" font-size="15" fill="#aab4c0">less cost reading a big file</text></g>
-<g class="chip c3"><rect x="568" y="248" width="260" height="64" rx="14" fill="#161b22" stroke="#34d399" stroke-width="1.5"/>
-<text x="586" y="278" font-size="26" font-weight="700" fill="#e6edf3">0.53 $ vs 2.01 $</text><text x="586" y="299" font-size="15" fill="#aab4c0">Claude spend, same test baseline</text></g>
+<g><rect x="64" y="266" width="236" height="84" rx="14" fill="#161b22" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="82" y="304" font-size="30" font-weight="700" fill="#e6edf3">5x</text><text x="82" y="334" font-size="18" fill="#c9d1d9">generic agent vs lecteur</text></g>
+<g><rect x="316" y="266" width="236" height="84" rx="14" fill="#161b22" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="334" y="304" font-size="30" font-weight="700" fill="#e6edf3">4.4x</text><text x="334" y="334" font-size="18" fill="#c9d1d9">less cost reading a file</text></g>
+<g><rect x="568" y="266" width="280" height="84" rx="14" fill="#161b22" stroke="#34d399" stroke-width="1.5"/>
+<text x="586" y="304" font-size="30" font-weight="700" fill="#e6edf3">0.53 $ vs 2.01 $</text><text x="586" y="334" font-size="18" fill="#c9d1d9">Claude spend, same baseline</text></g>
 
 <g aria-hidden="true">
 <g fill="none" stroke-width="2.5" stroke-linecap="round">
-<path class="link" d="M1010 190 L890 90" stroke="#22d3ee"/>
-<path class="link" d="M1010 190 L1160 80" stroke="#8b5cf6"/>
-<path class="link" d="M1010 190 L1170 290" stroke="#34d399"/>
-<path class="link" d="M1010 190 L880 300" stroke="#fb923c"/>
+<path d="M1050 190 L930 90" stroke="#22d3ee" stroke-dasharray="6 10"><animate attributeName="stroke-dashoffset" from="0" to="-32" dur="1.6s" repeatCount="indefinite"/></path>
+<path d="M1050 190 L1200 80" stroke="#8b5cf6" stroke-dasharray="6 10"><animate attributeName="stroke-dashoffset" from="0" to="-32" dur="1.6s" repeatCount="indefinite"/></path>
+<path d="M1050 190 L1200 300" stroke="#34d399" stroke-dasharray="6 10"><animate attributeName="stroke-dashoffset" from="0" to="-32" dur="1.6s" repeatCount="indefinite"/></path>
+<path d="M1050 190 L920 310" stroke="#fb923c" stroke-dasharray="6 10"><animate attributeName="stroke-dashoffset" from="0" to="-32" dur="1.6s" repeatCount="indefinite"/></path>
 </g>
-<circle class="core" cx="1010" cy="190" r="46" fill="#8b5cf6"/>
-<text x="1010" y="196" font-size="18" font-weight="700" text-anchor="middle" fill="#ffffff">Claude</text>
-<circle class="node" cx="890" cy="90" r="24" fill="#0e7490"/><text x="890" y="95" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">read</text>
-<circle class="node n2" cx="1160" cy="80" r="24" fill="#6d28d9"/><text x="1160" y="85" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">write</text>
-<circle class="node n3" cx="1170" cy="290" r="24" fill="#047857"/><text x="1170" y="295" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">test</text>
-<circle class="node n4" cx="880" cy="300" r="24" fill="#c2410c"/><text x="880" y="305" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">think</text>
+<circle cx="1050" cy="190" r="48" fill="#8b5cf6"><animate attributeName="r" values="48;54;48" dur="4s" repeatCount="indefinite"/></circle>
+<text x="1050" y="197" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">Claude</text>
+<circle cx="930" cy="90" r="28" fill="#0e7490"><animate attributeName="r" values="28;32;28" dur="3.2s" begin="0s" repeatCount="indefinite"/></circle><text x="930" y="96" font-size="16" font-weight="600" text-anchor="middle" fill="#ffffff">read</text>
+<circle cx="1200" cy="80" r="28" fill="#6d28d9"><animate attributeName="r" values="28;32;28" dur="3.2s" begin="0.5s" repeatCount="indefinite"/></circle><text x="1200" y="86" font-size="16" font-weight="600" text-anchor="middle" fill="#ffffff">write</text>
+<circle cx="1200" cy="300" r="28" fill="#047857"><animate attributeName="r" values="28;32;28" dur="3.2s" begin="1s" repeatCount="indefinite"/></circle><text x="1200" y="306" font-size="16" font-weight="600" text-anchor="middle" fill="#ffffff">test</text>
+<circle cx="920" cy="310" r="28" fill="#c2410c"><animate attributeName="r" values="28;32;28" dur="3.2s" begin="1.5s" repeatCount="indefinite"/></circle><text x="920" y="316" font-size="16" font-weight="600" text-anchor="middle" fill="#ffffff">think</text>
 </g>
 </svg>

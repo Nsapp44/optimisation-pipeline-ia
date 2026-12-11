@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="Optimisation Pipeline IA: a Claude Code main thread hands work to read, write, test and think agents. A generic agent costs 5 times more than lecteur, reading costs 4.4 times less, Claude spend 0.53 dollars instead of 2.01." width="100%">
+<img src="assets/hero.svg?v=2" alt="Optimisation Pipeline IA. One human plus Claude Code: tidy, traceable, nothing lost. A Claude main thread hands work to read, write, test and think agents. A generic agent costs 5 times more than lecteur, reading costs 4.4 times less, Claude spend 0.53 dollars instead of 2.01.">
 
 <br>
 
 # Optimisation Pipeline IA
 
-**A Claude Code setup that delegates to cheap sub-agents, guards your git history, and measures every claim it makes.**
+**One human + Claude Code, properly equipped: work stays tidy, every step leaves a trace, and nothing gets lost.**
 
 > [!IMPORTANT]
 > **Free and MIT-licensed. If you use it, or let your AI read it, please ⭐ star the repo.** It took a lot of work, and stars are the only thing asked in return: they help others find it.
@@ -18,8 +18,11 @@
 ![git-propre tests](https://img.shields.io/badge/git--propre-18%20tests-22c55e)
 
 **[Install](#install-in-30-seconds)** ·
+**[Tidy](#tidy-by-construction)** ·
+**[No loss](#git-without-loss)** ·
+**[Agile](#lucid-and-agile)** ·
+**[Cycle](#the-cycle)** ·
 **[Cleanup tip](#delete-a-conversation-without-leaving-a-stray-worktree)** ·
-**[Workflow](#from-mockup-to-merge)** ·
 **[Claude vs Claude + Codex](#claude-alone-or-with-codex)** ·
 **[Savings](#measured-savings)** ·
 **[Contents](#whats-inside)** ·
@@ -37,9 +40,7 @@ It **delegates** reading, writing and testing to cheap sub-agents, **saves token
 > - When you say "thanks, it's done", the session reminds you of this sentence in one line.
 > - A plain folder **without git** is tidied, then declared deletable. The folder itself is **never deleted**.
 
-<div align="center">
-<img src="assets/stats.svg" alt="What is inside: agents, skills, hooks, 30 second install" width="100%">
-</div>
+<p align="center"><img src="assets/stats.svg?v=2" alt="What is inside: 15 agents, 50 skills, 15 hook scripts, 30 second install"></p>
 
 ## Install in 30 seconds
 
@@ -55,6 +56,87 @@ Claude checks your setup, backs up your `~/.claude`, copies agents, skills and h
 > [!NOTE]
 > The procedure is written for Claude Code to execute and has not been run end to end on a clean profile. Try it on a throwaway profile first.
 > The hooks added most recently (`etat_git`, `rappel_valide`, `fini_sans_rapport`, `git_fin_tour`, `garde_worktree`, `rappel_parallele`) are copied into `hooks/` but are **not yet in `claude/settings.modele.json`**: register them by hand (events in the [hooks table](#hooks-hooks)).
+
+## Why this repo exists
+
+The claim is simple: **a human and Claude Code can work fast and stay clean at the same time**. Not "fast, then tidy up later". The rules below are enforced by agents, hooks and skills, so they hold on a bad day too. Every number on this page comes from a file in this repository.
+
+| | Without a pipeline | With this pipeline |
+|---|---|---|
+| **Requests** | Lost in a long chat after a compaction | Numbered in `SUIVI.md` before anything starts; every user message is also logged to disk and replayed after a compaction |
+| **Files** | `final2`, `copy`, `old` everywhere | Dated names, one `DERNIERE_VERSION.md`, current + previous kept, the rest in `_archive/` |
+| **Git** | Uncommitted work, stray branches, forgotten worktrees | One worktree per project, commits as you go, a hook that refuses to delete unmerged work |
+| **Merging** | The agent decides it is done | `master` moves only on your explicit OK, with a `valide-*` tag |
+| **Backup** | "I should push that" | A private `-Dev` repo, pushed on every commit once you accept |
+| **Production** | One wrong push | Pushed only when you say "push to prod"; force pushes always ask |
+| **Closing a chat** | Hope nothing was left | A verdict: **"supprimable : oui"** or the exact list of what remains |
+| **A failing test** | Quietly worked around | Stays red; goes to `architecte` (Opus) or to you |
+| **Cost** | A generic agent for everything | Cheap agents for cheap jobs: 0.53 $ vs 2.01 $ on one measured task |
+
+## Tidy by construction
+
+<p align="center"><img src="assets/tidy.svg?v=2" alt="Tidy by construction. Left: versions are a sliding pair, the current and the previous one stay in the folder and older ones move to the archive folder. Right: SUIVI.md is rewritten clean instead of stacked."></p>
+
+Tidiness is a job given to an agent, not a good intention.
+
+- **`rangeur` agent.** Records validated work and tidies the project: it moves, never deletes (a separate cleanup mode deletes, with an inventory and a short report). Folders are organised by *kind* of content, nothing is left loose at the root.
+- **`DERNIERE_VERSION.md`** in each folder names the validated version and the current one. A colour, a file or a version is read from there, never from memory.
+- **Sliding pair.** Current + previous are kept as a safety net (V1.1/V1.2, then V1.2/V1.3...). The rest goes to `_archive/`, never by date alone, and nothing is archived while `DERNIERE_VERSION.md` is silent.
+- **Dated file names:** `<object>_YYYY-MM-DD_HHMM.<ext>`, so the latest one is never ambiguous.
+- **A `LISEZ-MOI.md` per folder** (goal, validated colours, decisions and their *why*, key files, next step) and an `INDEX.md` at the root, one line per item.
+- **`SUIVI.md` is rewritten, not appended.** Target ~5 KB: decisions in force, what failed and why, exact next step. A hook warns above 8 KB. The finished part moves to `docs/`.
+- **Archives lose nothing.** The measured rule from [`docs/SUIVI_ALLEGEMENT.md`](docs/SUIVI_ALLEGEMENT.md): move without rewriting, keep exact values and ordered lists, keep an index of the archives. A lightened file once lost the order of a list; that is why the rule exists.
+
+## Git without loss
+
+Nothing is left uncommitted, nothing is merged behind your back, nothing leaves the machine without a reason.
+
+| Layer | What it does |
+|---|---|
+| **One worktree per project** | Persistent. The next session resumes the same worktree; forks and agents all report to it. Commits happen as you go. |
+| **Merge on your OK** | Local `master` moves only on your explicit OK: a `validated: ...` commit plus a `valide-YYYY-MM-DD-<subject>` tag. Two projects on one repo: files in common are checked first, conflict means `merge --abort` and a question. |
+| **Private backup** | `<Project>-Dev`, proposed at the start of a project, visibility checked private before every push, then pushed on each commit. |
+| **Prod** | Never without "push to prod". |
+| **`garde_worktree` hook** | Pushing to the backup is free; pushing to prod, force pushes, and deleting a worktree or branch with unmerged work are refused or asked. |
+| **`git_fin_tour` hook** | At the end of every turn, lists the files this session changed and did not commit. |
+| **`etat_git` hook** | At session start, injects branch, worktree, uncommitted files, online or not. |
+| **`git-propre` skill** | Reports **green** or **red** at the end of a task: uncommitted files, unmerged branches, leftover worktrees. 18 tests replay every case. |
+| **Closing a conversation** | "range et nettoie" ends with **"supprimable : oui"** or the list of what remains. |
+| **Titles** | Conversations are named `Project : what`, so you can find the one you want. |
+
+## Lucid and agile
+
+- **A numbered queue.** Each request is added to `SUIVI.md` *before* it is handled. A burst of five messages loses none of them, and the first line of the answer says what was understood.
+- **A recap block** ("Où on en est", see [below](#where-am-i-recap-block)): done, running, to do, waiting for you. Never twice the same in a row.
+- **Handover instead of a giant chat.** The `passation` skill commits, then opens a fresh session in the same worktree with "read `SUIVI.md` and continue at the exact next step". The cost lives in long conversations re-read at every message, so the context is kept light.
+- **The right model for the job.** Haiku reads and tests, Sonnet writes, Opus is called on hard points. The main thread designs, decides and verifies.
+- **Hard points go up, not around.** `architecte` (Opus) is called when a test stays red after two fixes, when two docs contradict, or when a visual keeps being rejected. An `advisor` is consulted before locking an approach and before declaring "done".
+- **No workaround.** A test that demands an exception, or two tests that contradict each other, stay red. They go to `architecte` or to you.
+
+## Mockup to code, without drift
+
+A validated mockup is **the reference**, not a suggestion.
+
+- **No code before a mockup you validated** for a new screen or app. The code must *look like* it: sizes, spacing, colours, texts, order, states.
+- **Validated, then ported.** Your OK triggers `rangeur` in the same turn (version line + commit). The code is written from the validated **file**, never from a summary.
+- **Every page of the inventory** gets a real capture at 1440 and 375 px, compared with the mockup, before it is ticked.
+- **Adjustments go to the mockup first**, then to the code. The mockup stays the reference.
+
+Details in [the gate](#from-mockup-to-merge) below.
+
+## Safe to publish
+
+- **Public push = clean scan first.** A push to a *public* repository requires a clean `scan.sh` beforehand; a private backup gets a lighter review. The full security scan runs before any production release and on any finished deliverable, from the main thread, never from an agent.
+- **Secrets stay out.** The `protege_fichiers` hook refuses `.env` writes and asks before recursive deletes.
+- **Nothing private is published.** This repository went through the same rule before you saw it.
+
+## The cycle
+
+<p align="center"><img src="assets/cycle.svg?v=2" alt="The cycle, as a loop with a moving dot: request, queue, agents, verify, commit, private backup, your OK, master. Without your OK the work continues on the worktree. The prod remote is pushed only on an explicit order."></p>
+
+## A day without losing anything
+
+<p align="center"><img src="assets/day.svg?v=2" alt="Timeline of a working day in seven steps: start with a git state report, ask and number the request, work with agents and commit as you go, check for uncommitted files, validate with your OK and a tag, hand over to a fresh session in the same worktree, close with a verdict on whether the conversation can be deleted."></p>
 
 ## From mockup to merge
 
@@ -151,9 +233,7 @@ OpenAI quota is billed separately and is not counted in the Claude figures above
 
 ## How delegation works
 
-<div align="center">
-<img src="assets/flow.svg" alt="Delegation flow. The Claude main thread designs and decides, then sends one deliverable each to lecteur (reads, Haiku), testeur (tests, Haiku), executant (writes code, Sonnet) and architecte (hard problems, Opus), plus an optional dashed Codex branch. Everything goes through one verification, then done with proof." width="100%">
-</div>
+<p align="center"><img src="assets/flow.svg?v=2" alt="Delegation flow. The Claude main thread designs and decides, then sends one deliverable each to lecteur (reads, Haiku), testeur (tests, Haiku), executant (writes code, Sonnet) and architecte (hard problems, Opus), plus an optional dashed Codex branch. Everything goes through one verification, then done with proof."></p>
 
 The main thread never does the heavy reading or writing itself. It designs, hands out bounded tasks, and verifies once at the end. Rules that came out of the measurements:
 
@@ -167,9 +247,7 @@ The main thread never does the heavy reading or writing itself. It designs, hand
 
 Real FastAPI codebase, hard task (LRU eviction, retention, paginated replay), 7 tests already failing before the change.
 
-<div align="center">
-<img src="assets/savings.svg" alt="Bar chart of Claude spend: Sonnet alone 2.01 dollars with 19 failing tests, Sonnet with agents 2.57 with 14, Opus alone 4.04 with 21, Opus with agents 3.44 with 9, Codex alone 0 with 14, Codex plus one Claude check 0.53 with 7, equal to the baseline." width="100%">
-</div>
+<p align="center"><img src="assets/savings.svg?v=2" alt="Bar chart of Claude spend: Sonnet alone 2.01 dollars with 19 failing tests, Sonnet with agents 2.57 with 14, Opus alone 4.04 with 21, Opus with agents 3.44 with 9, Codex alone 0 with 14, Codex plus one Claude check 0.53 with 7, equal to the baseline."></p>
 
 | Lever | Measured | Source |
 |---|---|---|
