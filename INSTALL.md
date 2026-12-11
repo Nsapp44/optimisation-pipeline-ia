@@ -13,7 +13,7 @@ Notation: `REPO` = the current working directory (this clone). `CFG` = the Claud
 
 - `agents/*.md`: sub-agent definitions (apprentissage, architecte, chasseur-erreurs, chef-de-produit, chercheur-web, executant, executant-ui, fabricant-skills, lecteur, rangeur, securite-web, seo, testeur, vectoriseur-svg, veilleur).
 - `skills/*/`: 50 skills (design, engineering, SEO, GSAP, passation, publier-repo, menage-claude-md, verif-ecran, qt-ui-design, installateur-msi, maquette-canevas, and the optional Codex ones codex-gpt / prompts-chatgpt-images).
-- `hooks/*.py`: 15 small Python hook scripts; the settings template registers the core ones (below), the others are optional.
+- `hooks/*.py`: 16 small Python hook scripts (plus `tests_nuit.sh`, a test script for `nuit_continue`); the settings template registers all of them (below), each one optional.
 - `claude/settings.modele.json`: a settings template that registers the hooks, plus some PROPOSED preferences.
 - `claude/CLAUDE.md`: an optional global instruction file (written by the repository author; the texts are partly in French).
 
@@ -28,6 +28,14 @@ Notation: `REPO` = the current working directory (this clone). `CFG` = the Claud
 - `anciennes_a_supprimer` (UserPromptSubmit): reminds Claude to delete the old conversations listed in the "Conversations a supprimer" section of the folder's `SUIVI.md`; silent when the section is empty.
 - `rangement_fille` (SessionStart): tidies a handover ("passation") child session, only when a recent witness file written by the parent exists; otherwise silent.
 - `memoire_methodes` (PreCompact): adds an instruction so that the exact scripts and commands of the job survive the compaction summary.
+- `nuit_continue` (Stop and UserPromptSubmit, always on): while the request queue in `SUIVI.md` still holds work, it stops Claude from ending a turn on an announcement or "I am waiting". Claude may stop only with a `FIN : <reason>` line (queue empty, background agent running, blocking question, real blocker, quota nearly spent); a pending pop-up question also allows a stop. At most 4 retries per session; the counter resets at each user message. `tests_nuit.sh` replays its cases.
+- `journal_messages` (UserPromptSubmit and SessionStart on compact): logs each user message and replays the last 40 after a compaction.
+- `rappel_valide` (UserPromptSubmit): when you validate a deliverable, reminds the session to call `rangeur` in the same turn.
+- `etat_git` (SessionStart): injects a short git state (branch, worktree, uncommitted files, online or not).
+- `fini_sans_rapport` (Stop): blocks a "done" on an interface task that has no comparison proof.
+- `git_fin_tour` (Stop): lists files modified by the session and not committed (one non-blocking reminder).
+- `garde_worktree` (PreToolUse on Bash/PowerShell and the session/worktree deletion tools): refuses to delete a worktree or branch holding unmerged work; pushes to the `sauvegarde` remote are allowed.
+- `rappel_parallele` (PreToolUse on Agent): non-blocking nudge to launch independent queue items in parallel.
 
 Note: `boucle_compact` writes a small state JSON file next to the hook (`CFG/hooks/*_etat.json`); `suivi_taille` writes a flag file in the temp directory.
 
@@ -75,7 +83,7 @@ Target file: `CFG/settings.json`.
 2. READ it fully and parse it as JSON. If it does not parse (comments, trailing commas...), stop and ask the user; do not try to rewrite it blindly.
 3. Read `REPO/claude/settings.modele.json`.
 4. MERGE, never replace:
-   - Hooks. Take the entries of `hooks.UserPromptSubmit` (claude_md_taille, suivi_taille, boucle_compact, anciennes_a_supprimer), `hooks.SessionStart` (rangement_fille), `hooks.PreCompact` (memoire_methodes) and `hooks.PreToolUse` (protege_fichiers, matcher `Write|Edit|MultiEdit|Bash`) from the template. In each command, replace `<python>` by the absolute Python path found in step 1 and `<home>/.claude` by the real config path. Add them to the user's existing arrays (append a new group object, or append to the group with the same matcher). Do NOT add an entry whose command (same script name) is already registered. Keep every existing hook, group and permission of the user untouched.
+   - Hooks. Take the entries of `hooks.UserPromptSubmit`, `hooks.SessionStart`, `hooks.PreCompact`, `hooks.PreToolUse` (protege_fichiers, garde_worktree, rappel_parallele, each with its own matcher) and `hooks.Stop` (fini_sans_rapport, git_fin_tour, nuit_continue) from the template. In each command, replace `<python>` by the absolute Python path found in step 1 and `<home>/.claude` by the real config path. Add them to the user's existing arrays (append a new group object, or append to the group with the same matcher). Do NOT add an entry whose command (same script name) is already registered. Keep every existing hook, group and permission of the user untouched.
    - Only register hooks whose script was actually copied (or kept) in step 3.
    - `statusLine` (conso_5h): ask the user whether they want it. Only if yes AND they do not already have a `statusLine`, add it (with `<python>`/`<home>` replaced). If they already have one, leave theirs and tell them.
    - Proposals. The template also contains `model`, `advisorModel`, `autoCompactWindow`, `workflowSizeGuideline`, `modelSettings`, `env` and `permissions.deny`. These are the author's PERSONAL preferences, not requirements. Show them to the user one by one with a one-line explanation (e.g. `permissions.deny` forbids the tools CronCreate, CronDelete, CronList, RemoteTrigger, PushNotification, NotebookEdit, EnterWorktree, ExitWorktree and the sub-agents general-purpose, claude and Plan; `model: sonnet` and `advisorModel: fable` select models; `autoCompactWindow: 160000` compacts the context at 160k tokens; `env` disables the 1M context and caps Bash output). Apply ONLY the ones the user accepts, and never overwrite a key the user already has with a different value without showing the diff and getting agreement. For `permissions.deny`, merge into the existing array without duplicates. Note that `advisorModel` may not exist on the user's plan or version; if unsure, recommend skipping it.
@@ -112,7 +120,7 @@ Tell the user:
 If you (the user) prefer to do it by hand, or the agent cannot:
 
 1. Copy `agents/*.md` into `~/.claude/agents/`, `skills/*` into `~/.claude/skills/`, `hooks/*.py` into `~/.claude/hooks/`.
-2. Open `claude/settings.modele.json` and merge its `hooks` block into your `~/.claude/settings.json` by hand (keep your own hooks; add the entries under `UserPromptSubmit` and `PreToolUse`). Replace `<python>` with the absolute path of your Python (e.g. `C:/Python312/python.exe` or `/usr/bin/python3`) and `<home>` with your home directory (forward slashes). The other keys (`model`, `advisorModel`, `modelSettings`, `permissions.deny`, `statusLine`, `env`...) are optional proposals: take only what you want.
+2. Open `claude/settings.modele.json` and merge its `hooks` block into your `~/.claude/settings.json` by hand (keep your own hooks; add the entries under `UserPromptSubmit`, `SessionStart`, `PreCompact`, `PreToolUse` and `Stop`). Replace `<python>` with the absolute path of your Python (e.g. `C:/Python312/python.exe` or `/usr/bin/python3`) and `<home>` with your home directory (forward slashes). The other keys (`model`, `advisorModel`, `modelSettings`, `permissions.deny`, `statusLine`, `env`...) are optional proposals: take only what you want.
 3. Check the JSON is valid (any JSON validator, or `python -c "import json;json.load(open('settings.json'))"`).
 4. Optionally append `claude/CLAUDE.md` to `~/.claude/CLAUDE.md`.
 5. Restart Claude Code.
@@ -121,6 +129,6 @@ If you (the user) prefer to do it by hand, or the agent cannot:
 
 1. Quit Claude Code.
 2. Restore the backup: copy the contents of `CFG/backup-<date>/` back over `CFG` (this restores your previous `settings.json`, `CLAUDE.md` and any replaced file).
-3. Delete what was added: the agent files, skill folders and hook scripts listed in this repository from `CFG/agents`, `CFG/skills`, `CFG/hooks` (only those you did not have before), and the state files `CFG/hooks/boucle_compact_etat.json`, `CFG/bureau_conso.json` if present.
-4. If you did not back up settings.json for some reason, remove by hand the hook entries pointing to the six scripts, and the `statusLine` if it points to `conso_5h.py`.
+3. Delete what was added: the agent files, skill folders and hook scripts listed in this repository from `CFG/agents`, `CFG/skills`, `CFG/hooks` (only those you did not have before), and the state files `CFG/hooks/boucle_compact_etat.json`, `CFG/bureau_conso.json`, `CFG/nuit/` if present.
+4. If you did not back up settings.json for some reason, remove by hand the hook entries pointing to the scripts of this repository, and the `statusLine` if it points to `conso_5h.py`.
 5. Restart Claude Code.

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200" font-family="system-ui, 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t">
-<title id="t">What is inside: 15 agents, 50 skills, 15 hook scripts, 30 second install</title>
+<title id="t">What is inside: 15 agents, 50 skills, 16 hook scripts, 30 second install</title>
 <style>@media (prefers-reduced-motion:reduce){.mv{display:none}}</style>
 <rect width="1200" height="200" rx="20" fill="#0d1117"/>
 <rect x="1" y="1" width="1198" height="198" rx="19" fill="none" stroke="#30363d" stroke-width="2"/>
@@ -10,7 +10,7 @@
 <text x="339" y="88" font-size="54" font-weight="700" fill="#f0f6fc">50</text><text x="339" y="120" font-size="22" font-weight="600" fill="#a78bfa">skills</text><text x="339" y="146" font-size="18" fill="#c9d1d9">know-how on demand</text>
 <rect x="339" y="158" width="217" height="4" rx="2" fill="#a78bfa"><animate attributeName="width" from="0" to="217" dur="1.2s" fill="freeze"/></rect></g>
 <g><rect x="600" y="24" width="265" height="152" rx="16" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-<text x="624" y="88" font-size="54" font-weight="700" fill="#f0f6fc">15</text><text x="624" y="120" font-size="22" font-weight="600" fill="#fb923c">hook scripts</text><text x="624" y="146" font-size="18" fill="#c9d1d9">guard rails, automatic</text>
+<text x="624" y="88" font-size="54" font-weight="700" fill="#f0f6fc">16</text><text x="624" y="120" font-size="22" font-weight="600" fill="#fb923c">hook scripts</text><text x="624" y="146" font-size="18" fill="#c9d1d9">guard rails, automatic</text>
 <rect x="624" y="158" width="217" height="4" rx="2" fill="#fb923c"><animate attributeName="width" from="0" to="217" dur="1.2s" fill="freeze"/></rect></g>
 <g><rect x="885" y="24" width="285" height="152" rx="16" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
 <text x="909" y="88" font-size="54" font-weight="700" fill="#f0f6fc">30 s</text><text x="909" y="120" font-size="22" font-weight="600" fill="#34d399">install</text><text x="909" y="146" font-size="18" fill="#c9d1d9">done by Claude itself</text>

@@ -190,6 +190,27 @@ def find_push(cmd):
     return False, None
 
 
+FORCE_RE = re.compile(r"(^|\s)(-f|--force\S*|--mirror|--delete|-d|--prune)(\s|$)|\s\+\S")
+
+
+def only_sauvegarde(cmd):
+    """Vrai si chaque git push de la commande va vers le remote sauvegarde, sans forcer
+    (l'utilisateur 11/12 : en privé, autorisé une fois pour toutes ; prod/origin/forcé restent demandés)."""
+    found = False
+    for seg in re.split(r"&&|\|\||[;&|\n]", cmd):
+        if QUOTE_START_RE.match(seg):
+            continue
+        m = PUSH_RE.search(seg)
+        if not m:
+            continue
+        found = True
+        rest = seg[m.end():]
+        args = [a for a in rest.split() if not a.startswith("-")]
+        if not args or args[0] != "sauvegarde" or FORCE_RE.search(rest):
+            return False
+    return found
+
+
 def ask_push(cmd, cwd):
     _, d = find_push(cmd)
     d = d or cwd
@@ -221,7 +242,7 @@ def run():
     elif tool in SHELL_TOOLS:
         cmd = str(ti.get("command", ""))
         if not DANGER_RE.search(cmd):
-            if find_push(cmd)[0]:
+            if find_push(cmd)[0] and not only_sauvegarde(cmd):
                 ask_push(cmd, cwd)
             return
         case = 2

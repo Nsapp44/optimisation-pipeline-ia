@@ -21,6 +21,7 @@ Install: copy this file to the root of your project (or to `~/.codex/AGENTS.md` 
 8. An answer without any modified file is a failure (for implementation tasks).
 9. Keep a state file (`SUIVI.md` / `STATE.md`) rewritten, not appended, after each step: current state, what did not
    work, exact next step.
+10. Finish the queue: while the state file lists requests still to do, do not end a turn on an announcement or "I am waiting"; keep going, or stop with one `FIN : <reason>` line (queue empty, agent running, blocking question, real blocker).
 
 ## Scheduled routines
 

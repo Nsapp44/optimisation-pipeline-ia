@@ -47,4 +47,5 @@
 <circle class="mv" r="6" fill="#34d399" opacity="0"><animateMotion dur="5s" begin="3.2s" repeatCount="indefinite" path="M680 244 C740 244 740 250 800 250" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="3.2s" repeatCount="indefinite"/></circle>
 <circle class="mv" r="6" fill="#34d399" opacity="0"><animateMotion dur="5s" begin="3.7s" repeatCount="indefinite" path="M680 324 C740 324 740 250 800 250" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="3.7s" repeatCount="indefinite"/></circle>
 </g>
+<text x="600" y="388" text-anchor="middle" font-size="14" fill="#9aa5b1">nuit_continue hook: the queue is finished, day and night · one worktree per project</text>
 </svg>

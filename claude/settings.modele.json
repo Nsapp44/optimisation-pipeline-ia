@@ -21,12 +21,26 @@
       { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/suivi_taille.py\"", "timeout": 5 },
       { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/boucle_compact.py\"", "timeout": 5 },
       { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/journal_messages.py\"", "timeout": 5 },
-      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/anciennes_a_supprimer.py\"", "timeout": 5 } ] } ],
+      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/anciennes_a_supprimer.py\"", "timeout": 5 },
+      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/nuit_continue.py\"", "timeout": 5 },
+      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/rappel_valide.py\"", "timeout": 5 } ] } ],
     "SessionStart": [ { "hooks": [
-      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/rangement_fille.py\"", "timeout": 5 } ] } ],
+      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/rangement_fille.py\"", "timeout": 5 },
+      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/etat_git.py\"", "timeout": 10 } ] },
+      { "matcher": "compact", "hooks": [
+      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/journal_messages.py\"", "timeout": 5 } ] } ],
     "PreCompact": [ { "hooks": [
       { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/memoire_methodes.py\"", "timeout": 5 } ] } ],
-    "PreToolUse": [ { "matcher": "Write|Edit|MultiEdit|Bash|PowerShell", "hooks": [
-      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/protege_fichiers.py\"", "timeout": 5 } ] } ]
+    "PreToolUse": [
+      { "matcher": "Write|Edit|MultiEdit|Bash|PowerShell", "hooks": [
+        { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/protege_fichiers.py\"", "timeout": 5 } ] },
+      { "matcher": "Bash|PowerShell|mcp__ccd_session_mgmt__delete_session|mcp__ccd_session_mgmt__archive_session|mcp__ccd_host__clean_up_worktrees|mcp__ccd_host__discard_kept_worktree", "hooks": [
+        { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/garde_worktree.py\"", "timeout": 30 } ] },
+      { "matcher": "Agent", "hooks": [
+        { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/rappel_parallele.py\"", "timeout": 10 } ] } ],
+    "Stop": [ { "hooks": [
+      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/fini_sans_rapport.py\"", "timeout": 5 },
+      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/git_fin_tour.py\"", "timeout": 8 },
+      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/nuit_continue.py\"", "timeout": 5 } ] } ]
   }
 }
