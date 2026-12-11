@@ -1,35 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="350" viewBox="0 0 1100 350" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="392" viewBox="0 0 1200 392" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-labelledby="t d">
 <title id="t">Claude cost per setup on the hard task (ENH-004)</title>
-<desc id="d">Bars of Claude spend in dollars and failing tests, baseline 7. Sonnet alone 2.01 dollars and 19 failing. Sonnet with agents 2.57 and 14. Opus alone 4.04 and 21. Opus with agents 3.44 and 9.</desc>
-<style>@media (prefers-reduced-motion:reduce){.mv{display:none}}</style>
-<rect width="1100" height="350" rx="20" fill="#0d1117"/>
-<rect x="1" y="1" width="1098" height="348" rx="19" fill="none" stroke="#30363d" stroke-width="2"/>
-<text x="36" y="48" font-size="22" font-weight="700" fill="#f0f6fc">Claude spend on one hard task</text>
-<text x="36" y="72" font-size="17" fill="#c9d1d9">Real FastAPI codebase, ENH-004. Bar = Claude cost in dollars. Right = failing tests (baseline before the change: 7).</text>
-
-<g font-size="16" fill="#e6edf3">
-<text x="36" y="125">Sonnet alone</text>
-<text x="36" y="182">Sonnet + agents</text>
-<text x="36" y="239">Opus alone</text>
-<text x="36" y="296">Opus + agents</text>
+<desc id="d">Bar chart of Claude spend in dollars and failing tests, baseline 7. Sonnet alone 2.01 dollars and 19 failing. Sonnet with agents 2.57 and 14. Opus alone 4.04 and 21. Opus with agents 3.44 and 9.</desc>
+<style>.a{animation-duration:10s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.3,.7,.2,1);animation-fill-mode:both}.lin{animation-timing-function:linear}.fb{transform-box:fill-box;transform-origin:center}.fl{transform-box:fill-box;transform-origin:left center}@keyframes au1{0%,100%{transform:translate(0,0)}50%{transform:translate(70px,34px)}}@keyframes au2{0%,100%{transform:translate(0,0)}50%{transform:translate(-80px,-26px)}}@keyframes gf{0%{opacity:0}3%{opacity:1}92%{opacity:1}97%{opacity:0}100%{opacity:0}}@keyframes b0{0%{transform:scaleX(0)}4%{transform:scaleX(0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}20%{transform:none}97.5%{transform:none}100%{transform:scaleX(0)}}@keyframes v0{0%{opacity:0}17%{opacity:0}21%{opacity:1}97.5%{opacity:1}100%{opacity:0}}@keyframes p0{0%{opacity:0;transform:scale(.7)}22%{opacity:0;transform:scale(.7)}23.8%{opacity:1;transform:scale(1.12)}25%{opacity:1;transform:none}97.5%{opacity:1;transform:none}100%{opacity:0;transform:scale(.7)}}@keyframes b1{0%{transform:scaleX(0)}8%{transform:scaleX(0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}24%{transform:none}97.5%{transform:none}100%{transform:scaleX(0)}}@keyframes v1{0%{opacity:0}21%{opacity:0}25%{opacity:1}97.5%{opacity:1}100%{opacity:0}}@keyframes p1{0%{opacity:0;transform:scale(.7)}26%{opacity:0;transform:scale(.7)}27.8%{opacity:1;transform:scale(1.12)}29%{opacity:1;transform:none}97.5%{opacity:1;transform:none}100%{opacity:0;transform:scale(.7)}}@keyframes b2{0%{transform:scaleX(0)}12%{transform:scaleX(0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}28%{transform:none}97.5%{transform:none}100%{transform:scaleX(0)}}@keyframes v2{0%{opacity:0}25%{opacity:0}29%{opacity:1}97.5%{opacity:1}100%{opacity:0}}@keyframes p2{0%{opacity:0;transform:scale(.7)}30%{opacity:0;transform:scale(.7)}31.8%{opacity:1;transform:scale(1.12)}33%{opacity:1;transform:none}97.5%{opacity:1;transform:none}100%{opacity:0;transform:scale(.7)}}@keyframes b3{0%{transform:scaleX(0)}16%{transform:scaleX(0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}32%{transform:none}97.5%{transform:none}100%{transform:scaleX(0)}}@keyframes v3{0%{opacity:0}29%{opacity:0}33%{opacity:1}97.5%{opacity:1}100%{opacity:0}}@keyframes p3{0%{opacity:0;transform:scale(.7)}34%{opacity:0;transform:scale(.7)}35.8%{opacity:1;transform:scale(1.12)}37%{opacity:1;transform:none}97.5%{opacity:1;transform:none}100%{opacity:0;transform:scale(.7)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e1422"/><stop offset="1" stop-color="#080b12"/></linearGradient>
+<radialGradient id="gv"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".30"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+<radialGradient id="gc"><stop offset="0" stop-color="#22d3ee" stop-opacity=".17"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".07"/><stop offset="1" stop-color="#ffffff" stop-opacity=".10"/></linearGradient>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#ffffff" fill-opacity=".055"/></pattern>
+<clipPath id="card"><rect width="1200" height="392" rx="22"/></clipPath>
+</defs>
+<rect width="1200" height="392" rx="22" fill="url(#bg)"/>
+<g clip-path="url(#card)" aria-hidden="true"><circle class="a" style="animation-name:au1" cx="120" cy="0" r="408" fill="url(#gv)"/><circle class="a" style="animation-name:au2" cx="1104" cy="392" r="408" fill="url(#gc)"/><rect width="1200" height="392" fill="url(#dots)"/></g>
+<rect x=".75" y=".75" width="1198.5" height="390.5" rx="21.25" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
+<text x="40" y="58" font-size="25" font-weight="700" fill="#f2f5fa">Claude spend on one hard task</text>
+<text x="40" y="88" font-size="17" font-weight="400" fill="#c5cedb">Real FastAPI codebase, task ENH-004. Bar = Claude cost in dollars.</text>
+<text x="40" y="112" font-size="17" font-weight="400" fill="#c5cedb">Right: failing tests after the change (baseline before it: 7).</text>
+<path d="M250 140 V348" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
+<text x="250" y="372" font-size="15" font-weight="400" fill="#97a3b6" text-anchor="middle">0 $</text>
+<path d="M410 140 V348" stroke="#fff" stroke-opacity=".07" stroke-width="1"/>
+<text x="410" y="372" font-size="15" font-weight="400" fill="#97a3b6" text-anchor="middle">1 $</text>
+<path d="M570 140 V348" stroke="#fff" stroke-opacity=".07" stroke-width="1"/>
+<text x="570" y="372" font-size="15" font-weight="400" fill="#97a3b6" text-anchor="middle">2 $</text>
+<path d="M730 140 V348" stroke="#fff" stroke-opacity=".07" stroke-width="1"/>
+<text x="730" y="372" font-size="15" font-weight="400" fill="#97a3b6" text-anchor="middle">3 $</text>
+<path d="M890 140 V348" stroke="#fff" stroke-opacity=".07" stroke-width="1"/>
+<text x="890" y="372" font-size="15" font-weight="400" fill="#97a3b6" text-anchor="middle">4 $</text>
+<text x="1100" y="136" font-size="15" font-weight="500" fill="#97a3b6" text-anchor="middle">failing tests</text>
+<text x="40" y="174" font-size="17" font-weight="500" fill="#f2f5fa">Sonnet alone</text>
+<text x="40" y="224" font-size="17" font-weight="500" fill="#f2f5fa">Sonnet + agents</text>
+<text x="40" y="274" font-size="17" font-weight="500" fill="#f2f5fa">Opus alone</text>
+<text x="40" y="324" font-size="17" font-weight="500" fill="#f2f5fa">Opus + agents</text>
+<g class="a" style="animation-name:gf"><rect class="a fl" style="animation-name:b0" x="251" y="154" width="321.6" height="28" rx="4" fill="#8b5cf6" fill-opacity="0.55"/>
+<g class="a" style="animation-name:v0"><text x="583.6" y="174" font-size="17" font-weight="700" fill="#f2f5fa">2.01 $</text>
 </g>
-<line x1="250" y1="95" x2="250" y2="330" stroke="#484f58" stroke-width="2"/>
-
-<rect x="252" y="104" width="289" height="30" rx="6" fill="#8b5cf6"><animate attributeName="width" from="0" to="289" dur="1.15s" fill="freeze"/></rect>
-<rect x="252" y="161" width="370" height="30" rx="6" fill="#8b5cf6"><animate attributeName="width" from="0" to="370" dur="1.30s" fill="freeze"/></rect>
-<rect x="252" y="218" width="581" height="30" rx="6" fill="#a78bfa"><animate attributeName="width" from="0" to="581" dur="1.45s" fill="freeze"/></rect>
-<rect x="252" y="275" width="495" height="30" rx="6" fill="#a78bfa"><animate attributeName="width" from="0" to="495" dur="1.60s" fill="freeze"/></rect>
-
-<g font-size="16" font-weight="700" fill="#f0f6fc">
-<text x="552" y="125">2.01 $</text>
-<text x="633" y="182">2.57 $</text>
-<text x="844" y="239">4.04 $</text>
-<text x="758" y="296">3.44 $</text>
+<g class="a fb" style="animation-name:p0"><rect x="1040" y="153" width="120" height="30" rx="15" fill="#f87171" fill-opacity=".13" stroke="#f87171" stroke-opacity=".75"/><text x="1100" y="173.5" font-size="15" font-weight="600" fill="#fecaca" text-anchor="middle">19 failing</text>
 </g>
-<g font-size="15" font-weight="600">
-<rect x="960" y="104" width="104" height="30" rx="15" fill="#3b0d14" stroke="#f87171"/><text x="1012" y="125" text-anchor="middle" fill="#fecaca">19 failing</text>
-<rect x="960" y="161" width="104" height="30" rx="15" fill="#3b0d14" stroke="#f87171"/><text x="1012" y="182" text-anchor="middle" fill="#fecaca">14 failing</text>
-<rect x="960" y="218" width="104" height="30" rx="15" fill="#3b0d14" stroke="#f87171"/><text x="1012" y="239" text-anchor="middle" fill="#fecaca">21 failing</text>
-<rect x="960" y="275" width="104" height="30" rx="15" fill="#3b2a0d" stroke="#fbbf24"/><text x="1012" y="296" text-anchor="middle" fill="#fde68a">9 failing</text>
+<rect class="a fl" style="animation-name:b1" x="251" y="204" width="411.2" height="28" rx="4" fill="#8b5cf6" fill-opacity="1"/>
+<g class="a" style="animation-name:v1"><text x="673.2" y="224" font-size="17" font-weight="700" fill="#f2f5fa">2.57 $</text>
+</g>
+<g class="a fb" style="animation-name:p1"><rect x="1040" y="203" width="120" height="30" rx="15" fill="#f87171" fill-opacity=".13" stroke="#f87171" stroke-opacity=".75"/><text x="1100" y="223.5" font-size="15" font-weight="600" fill="#fecaca" text-anchor="middle">14 failing</text>
+</g>
+<rect class="a fl" style="animation-name:b2" x="251" y="254" width="646.4" height="28" rx="4" fill="#ea580c" fill-opacity="0.55"/>
+<g class="a" style="animation-name:v2"><text x="908.4" y="274" font-size="17" font-weight="700" fill="#f2f5fa">4.04 $</text>
+</g>
+<g class="a fb" style="animation-name:p2"><rect x="1040" y="253" width="120" height="30" rx="15" fill="#f87171" fill-opacity=".13" stroke="#f87171" stroke-opacity=".75"/><text x="1100" y="273.5" font-size="15" font-weight="600" fill="#fecaca" text-anchor="middle">21 failing</text>
+</g>
+<rect class="a fl" style="animation-name:b3" x="251" y="304" width="550.4" height="28" rx="4" fill="#ea580c" fill-opacity="1"/>
+<g class="a" style="animation-name:v3"><text x="812.4" y="324" font-size="17" font-weight="700" fill="#f2f5fa">3.44 $</text>
+</g>
+<g class="a fb" style="animation-name:p3"><rect x="1040" y="303" width="120" height="30" rx="15" fill="#fbbf24" fill-opacity=".13" stroke="#fbbf24" stroke-opacity=".75"/><text x="1100" y="323.5" font-size="15" font-weight="600" fill="#fde68a" text-anchor="middle">9 failing</text>
+</g>
 </g>
 </svg>

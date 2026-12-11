@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/hero.svg?v=3" alt="Optimisation Pipeline IA. One human plus Claude Code: tidy, traceable, nothing lost. Animated git graph: a project branch gets three commits, waits for your OK, then merges into master.">
+<img src="assets/hero.svg?v=4" alt="Optimisation Pipeline IA. One human plus Claude Code: tidy, traceable, nothing lost. Animated git graph: a project branch gets three commits, waits for your OK, then merges into master.">
 
 <br>
 
@@ -38,7 +38,7 @@ It **delegates** reading, writing and testing to cheap sub-agents, **saves token
 > - When you say "thanks, it's done", the session reminds you of this sentence in one line.
 > - A plain folder **without git** is tidied, then declared deletable. The folder itself is **never deleted**.
 
-<p align="center"><img src="assets/stats.svg?v=2" alt="What is inside: 15 agents, 50 skills, 16 hook scripts, 30 second install"></p>
+<p align="center"><img src="assets/stats.svg?v=4" alt="What is inside: 15 agents, 50 skills, 16 hook scripts, 30 second install"></p>
 
 ## Install in 30 seconds
 
@@ -72,7 +72,7 @@ The claim is simple: **a human and Claude Code can work fast and stay clean at t
 
 ## Tidy by construction
 
-<p align="center"><img src="assets/tidy.svg?v=2" alt="Tidy by construction. Left: versions are a sliding pair, the current and the previous one stay in the folder and older ones move to the archive folder. Right: SUIVI.md is rewritten clean instead of stacked."></p>
+<p align="center"><img src="assets/tidy.svg?v=4" alt="Tidy by construction. Left: versions are a sliding pair, the current and the previous one stay in the folder and older ones move to the archive folder. Right: SUIVI.md is rewritten clean instead of stacked."></p>
 
 Tidiness is a job given to an agent, not a good intention.
 
@@ -130,11 +130,11 @@ Details in [the gate](#from-mockup-to-merge) below.
 
 ## The cycle
 
-<p align="center"><img src="assets/cycle.svg?v=2" alt="The cycle, as a loop with a moving dot: request, queue, agents, verify, commit, private backup, your OK, master. Without your OK the work continues on the worktree. The prod remote is pushed only on an explicit order."></p>
+<p align="center"><img src="assets/cycle.svg?v=4" alt="The cycle, as a loop with a moving dot: request, queue, agents, verify, commit, private backup, your OK, master. Without your OK the work continues on the worktree. The prod remote is pushed only on an explicit order."></p>
 
 ## A day without losing anything
 
-<p align="center"><img src="assets/day.svg?v=2" alt="Timeline of a working day in seven steps: start with a git state report, ask and number the request, work with agents and commit as you go, check for uncommitted files, validate with your OK and a tag, hand over to a fresh session in the same worktree, close with a verdict on whether the conversation can be deleted."></p>
+<p align="center"><img src="assets/day.svg?v=4" alt="Timeline of a working day in seven steps: start with a git state report, ask and number the request, work with agents and commit as you go, check for uncommitted files, validate with your OK and a tag, hand over to a fresh session in the same worktree, close with a verdict on whether the conversation can be deleted."></p>
 
 ## From mockup to merge
 
@@ -215,7 +215,7 @@ It keeps the open items plus the last two done ones; anything you have already s
 
 ## How delegation works
 
-<p align="center"><img src="assets/flow.svg?v=3" alt="Delegation flow. The Claude main thread designs and decides, then sends one deliverable each to lecteur (reads, Haiku), testeur (tests, Haiku), executant (writes code, Sonnet) and architecte (hard problems, Opus). Everything goes through one verification, then done with proof."></p>
+<p align="center"><img src="assets/flow.svg?v=4" alt="Delegation flow. The Claude main thread designs and decides, then sends one deliverable each to lecteur (reads, Haiku), testeur (tests, Haiku), executant (writes code, Sonnet) and architecte (hard problems, Opus). Everything goes through one verification, then done with proof."></p>
 
 The main thread never does the heavy reading or writing itself. It designs, hands out bounded tasks, and verifies once at the end. Rules that came out of the measurements:
 
@@ -228,7 +228,7 @@ The main thread never does the heavy reading or writing itself. It designs, hand
 
 Real FastAPI codebase, hard task (LRU eviction, retention, paginated replay), 7 tests already failing before the change.
 
-<p align="center"><img src="assets/savings.svg?v=3" alt="Bar chart of Claude spend: Sonnet alone 2.01 dollars with 19 failing tests, Sonnet with agents 2.57 with 14, Opus alone 4.04 with 21, Opus with agents 3.44 with 9."></p>
+<p align="center"><img src="assets/savings.svg?v=4" alt="Bar chart of Claude spend: Sonnet alone 2.01 dollars with 19 failing tests, Sonnet with agents 2.57 with 14, Opus alone 4.04 with 21, Opus with agents 3.44 with 9."></p>
 
 | Lever | Measured | Source |
 |---|---|---|

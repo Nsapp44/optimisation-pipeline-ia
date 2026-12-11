@@ -1,51 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="464" viewBox="0 0 1200 464" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-labelledby="t d">
 <title id="t">Delegation flow</title>
-<desc id="d">The main Claude thread designs and decides. It sends bounded tasks to four sub-agents: lecteur reads (Haiku), testeur runs tests (Haiku), executant writes code (Sonnet), architecte solves hard problems (Opus). All results go through one verification by the main thread, then done.</desc>
-<style>@media (prefers-reduced-motion:reduce){.mv{display:none}}</style>
-<rect width="1200" height="400" rx="20" fill="#0d1117"/>
-<rect x="1" y="1" width="1198" height="398" rx="19" fill="none" stroke="#30363d" stroke-width="2"/>
-
-<text x="40" y="44" font-size="16" font-weight="600" letter-spacing="2" fill="#22d3ee">1 · DESIGN</text>
-<text x="420" y="44" font-size="16" font-weight="600" letter-spacing="2" fill="#a78bfa">2 · DELEGATE (one deliverable each)</text>
-<text x="800" y="44" font-size="16" font-weight="600" letter-spacing="2" fill="#34d399">3 · VERIFY ONCE</text>
-
-<g fill="none" stroke="#6e7681" stroke-width="2">
-<path d="M260 250 C340 250 340 84 420 84"/><path d="M260 250 C340 250 340 164 420 164"/><path d="M260 250 L420 244"/><path d="M260 250 C340 250 340 324 420 324"/>
-<path d="M680 84 C740 84 740 250 800 250"/><path d="M680 164 C740 164 740 250 800 250"/><path d="M680 244 C740 244 740 250 800 250"/><path d="M680 324 C740 324 740 250 800 250"/>
-<path d="M970 250 L1060 250"/>
-</g>
-
-<rect x="30" y="170" width="230" height="160" rx="18" fill="#2e1065" stroke="#8b5cf6" stroke-width="2"/>
-<text x="145" y="226" font-size="22" font-weight="700" text-anchor="middle" fill="#ffffff">Main thread</text>
-<text x="145" y="254" font-size="16" text-anchor="middle" fill="#ddd6fe">Claude Code (Sonnet)</text>
-<text x="145" y="284" font-size="16" text-anchor="middle" fill="#c4b5fd">designs · decides · verifies</text>
-
-<g font-size="19" font-weight="700" fill="#ffffff">
-<rect x="420" y="52" width="260" height="64" rx="14" fill="#0e3a47" stroke="#22d3ee" stroke-width="1.5"/><text x="438" y="80">lecteur</text><text x="438" y="102" font-size="16" font-weight="400" fill="#a5f3fc">reads &amp; explores · Haiku</text>
-<rect x="420" y="132" width="260" height="64" rx="14" fill="#0e3a47" stroke="#22d3ee" stroke-width="1.5"/><text x="438" y="160">testeur</text><text x="438" y="182" font-size="16" font-weight="400" fill="#a5f3fc">runs tests &amp; builds · Haiku</text>
-<rect x="420" y="212" width="260" height="64" rx="14" fill="#2b1d5c" stroke="#a78bfa" stroke-width="1.5"/><text x="438" y="240">executant</text><text x="438" y="262" font-size="16" font-weight="400" fill="#ddd6fe">writes designed code · Sonnet</text>
-<rect x="420" y="292" width="260" height="64" rx="14" fill="#4a1d0a" stroke="#fb923c" stroke-width="1.5"/><text x="438" y="320">architecte</text><text x="438" y="342" font-size="16" font-weight="400" fill="#fed7aa">stuck or contradictory · Opus</text>
-</g>
-
-<rect x="800" y="190" width="170" height="120" rx="18" fill="#052e22" stroke="#34d399" stroke-width="2"/>
-<text x="885" y="238" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">One check</text>
-<text x="885" y="264" font-size="16" text-anchor="middle" fill="#a7f3d0">full tests · read the diff</text>
-<text x="885" y="284" font-size="16" text-anchor="middle" fill="#a7f3d0">no workaround</text>
-
-<circle cx="1110" cy="250" r="44" fill="none" stroke="#34d399" stroke-width="2"><animate attributeName="r" from="44" to="66" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.7" to="0" dur="3s" repeatCount="indefinite"/></circle>
-<circle cx="1110" cy="250" r="44" fill="#059669"/>
-<path d="M1090 251 L1105 266 L1132 236" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1110" y="322" font-size="16" font-weight="600" text-anchor="middle" fill="#a7f3d0">Done, with proof</text>
-
-<g aria-hidden="true">
-<circle class="mv" r="6" fill="#22d3ee" opacity="0"><animateMotion dur="5s" begin="0s" repeatCount="indefinite" path="M260 250 C340 250 340 84 420 84" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="0s" repeatCount="indefinite"/></circle>
-<circle class="mv" r="6" fill="#22d3ee" opacity="0"><animateMotion dur="5s" begin="0.5s" repeatCount="indefinite" path="M260 250 C340 250 340 164 420 164" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="0.5s" repeatCount="indefinite"/></circle>
-<circle class="mv" r="6" fill="#a78bfa" opacity="0"><animateMotion dur="5s" begin="1s" repeatCount="indefinite" path="M260 250 C340 250 340 244 420 244" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="1s" repeatCount="indefinite"/></circle>
-<circle class="mv" r="6" fill="#fb923c" opacity="0"><animateMotion dur="5s" begin="1.5s" repeatCount="indefinite" path="M260 250 C340 250 340 324 420 324" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="1.5s" repeatCount="indefinite"/></circle>
-<circle class="mv" r="6" fill="#34d399" opacity="0"><animateMotion dur="5s" begin="2.2s" repeatCount="indefinite" path="M680 84 C740 84 740 250 800 250" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="2.2s" repeatCount="indefinite"/></circle>
-<circle class="mv" r="6" fill="#34d399" opacity="0"><animateMotion dur="5s" begin="2.7s" repeatCount="indefinite" path="M680 164 C740 164 740 250 800 250" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="2.7s" repeatCount="indefinite"/></circle>
-<circle class="mv" r="6" fill="#34d399" opacity="0"><animateMotion dur="5s" begin="3.2s" repeatCount="indefinite" path="M680 244 C740 244 740 250 800 250" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="3.2s" repeatCount="indefinite"/></circle>
-<circle class="mv" r="6" fill="#34d399" opacity="0"><animateMotion dur="5s" begin="3.7s" repeatCount="indefinite" path="M680 324 C740 324 740 250 800 250" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.42;.5;1" dur="5s" begin="3.7s" repeatCount="indefinite"/></circle>
-</g>
-<text x="600" y="388" text-anchor="middle" font-size="14" fill="#9aa5b1">finir_la_file hook: the queue is finished, day and night · one worktree per project</text>
+<desc id="d">The main Claude thread designs and decides. It sends bounded tasks, one deliverable each, to four sub-agents: lecteur reads (Haiku), testeur runs tests (Haiku), executant writes code (Sonnet), architecte solves hard problems (Opus). All results go through one verification by the main thread, then done, with proof.</desc>
+<style>.a{animation-duration:10s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.3,.7,.2,1);animation-fill-mode:both}.lin{animation-timing-function:linear}.fb{transform-box:fill-box;transform-origin:center}.fl{transform-box:fill-box;transform-origin:left center}@keyframes au1{0%,100%{transform:translate(0,0)}50%{transform:translate(70px,34px)}}@keyframes au2{0%,100%{transform:translate(0,0)}50%{transform:translate(-80px,-26px)}}@keyframes gf{0%{opacity:0}3%{opacity:1}92%{opacity:1}97%{opacity:0}100%{opacity:0}}@keyframes o0{0%{stroke-dashoffset:0.16px}3%{stroke-dashoffset:0.16px;animation-timing-function:cubic-bezier(.45,0,.3,1)}15%{stroke-dashoffset:-1px}100%{stroke-dashoffset:-1px}}@keyframes b0{0%{stroke-dashoffset:0.16px}45%{stroke-dashoffset:0.16px;animation-timing-function:cubic-bezier(.45,0,.3,1)}57%{stroke-dashoffset:-1px}100%{stroke-dashoffset:-1px}}@keyframes ag0{0%{opacity:0}14%{opacity:0}18%{opacity:1}43%{opacity:.55}48%{opacity:0}100%{opacity:0}}@keyframes o1{0%{stroke-dashoffset:0.16px}6%{stroke-dashoffset:0.16px;animation-timing-function:cubic-bezier(.45,0,.3,1)}18%{stroke-dashoffset:-1px}100%{stroke-dashoffset:-1px}}@keyframes b1{0%{stroke-dashoffset:0.16px}48%{stroke-dashoffset:0.16px;animation-timing-function:cubic-bezier(.45,0,.3,1)}60%{stroke-dashoffset:-1px}100%{stroke-dashoffset:-1px}}@keyframes ag1{0%{opacity:0}17%{opacity:0}21%{opacity:1}46%{opacity:.55}51%{opacity:0}100%{opacity:0}}@keyframes o2{0%{stroke-dashoffset:0.16px}9%{stroke-dashoffset:0.16px;animation-timing-function:cubic-bezier(.45,0,.3,1)}21%{stroke-dashoffset:-1px}100%{stroke-dashoffset:-1px}}@keyframes b2{0%{stroke-dashoffset:0.16px}51%{stroke-dashoffset:0.16px;animation-timing-function:cubic-bezier(.45,0,.3,1)}63%{stroke-dashoffset:-1px}100%{stroke-dashoffset:-1px}}@keyframes ag2{0%{opacity:0}20%{opacity:0}24%{opacity:1}49%{opacity:.55}54%{opacity:0}100%{opacity:0}}@keyframes o3{0%{stroke-dashoffset:0.16px}12%{stroke-dashoffset:0.16px;animation-timing-function:cubic-bezier(.45,0,.3,1)}24%{stroke-dashoffset:-1px}100%{stroke-dashoffset:-1px}}@keyframes b3{0%{stroke-dashoffset:0.16px}54%{stroke-dashoffset:0.16px;animation-timing-function:cubic-bezier(.45,0,.3,1)}66%{stroke-dashoffset:-1px}100%{stroke-dashoffset:-1px}}@keyframes ag3{0%{opacity:0}23%{opacity:0}27%{opacity:1}52%{opacity:.55}57%{opacity:0}100%{opacity:0}}@keyframes dn{0%{stroke-dashoffset:0.5px}76%{stroke-dashoffset:0.5px;animation-timing-function:cubic-bezier(.45,0,.3,1)}83%{stroke-dashoffset:-1px}100%{stroke-dashoffset:-1px}}@keyframes mt{0%{opacity:.2}3%{opacity:1}14%{opacity:0}94%{opacity:0}100%{opacity:.2}}@keyframes vf{0%{opacity:0}56%{opacity:0}62%{opacity:1}76%{opacity:.7}84%{opacity:0}100%{opacity:0}}@keyframes dr{0%{transform:scale(1);opacity:0}82%{transform:scale(1);opacity:0}83%{transform:scale(1);opacity:.8}97%{transform:scale(1.4);opacity:0}100%{transform:scale(1.4);opacity:0}}@keyframes dp{0%{transform:none}82%{transform:none}85%{transform:scale(1.12)}90%{transform:none}100%{transform:none}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e1422"/><stop offset="1" stop-color="#080b12"/></linearGradient>
+<radialGradient id="gv"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".30"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+<radialGradient id="gc"><stop offset="0" stop-color="#22d3ee" stop-opacity=".17"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".07"/><stop offset="1" stop-color="#ffffff" stop-opacity=".10"/></linearGradient>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#ffffff" fill-opacity=".055"/></pattern>
+<clipPath id="card"><rect width="1200" height="464" rx="22"/></clipPath>
+</defs>
+<rect width="1200" height="464" rx="22" fill="url(#bg)"/>
+<g clip-path="url(#card)" aria-hidden="true"><circle class="a" style="animation-name:au1" cx="120" cy="0" r="408" fill="url(#gv)"/><circle class="a" style="animation-name:au2" cx="1104" cy="464" r="408" fill="url(#gc)"/><rect width="1200" height="464" fill="url(#dots)"/></g>
+<rect x=".75" y=".75" width="1198.5" height="462.5" rx="21.25" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
+<text x="40" y="46" font-size="16" font-weight="650" fill="#22d3ee" letter-spacing="2">1 · DESIGN</text>
+<text x="440" y="46" font-size="16" font-weight="650" fill="#a78bfa" letter-spacing="2">2 · DELEGATE</text>
+<text x="830" y="46" font-size="16" font-weight="650" fill="#34d399" letter-spacing="2">3 · VERIFY ONCE</text>
+<g fill="none" stroke="#3a4559" stroke-width="2"><path d="M270 214 C355 214 355 94 440 94"/><path d="M710 94 C770 94 770 214 830 214"/><path d="M270 214 C355 214 355 174 440 174"/><path d="M710 174 C770 174 770 214 830 214"/><path d="M270 214 C355 214 355 254 440 254"/><path d="M710 254 C770 254 770 214 830 214"/><path d="M270 214 C355 214 355 334 440 334"/><path d="M710 334 C770 334 770 214 830 214"/><path d="M1040 214 H1079"/></g>
+<g class="a" style="animation-name:o0" fill="none" stroke-linecap="round" stroke="#22d3ee" stroke-dasharray="0.16 2" stroke-dashoffset="0.16"><path pathLength="1" d="M270 214 C355 214 355 94 440 94" stroke-width="9.600000000000001" opacity=".22"/><path pathLength="1" d="M270 214 C355 214 355 94 440 94" stroke-width="3"/></g>
+<g class="a" style="animation-name:b0" fill="none" stroke-linecap="round" stroke="#34d399" stroke-dasharray="0.16 2" stroke-dashoffset="0.16"><path pathLength="1" d="M710 94 C770 94 770 214 830 214" stroke-width="9.600000000000001" opacity=".22"/><path pathLength="1" d="M710 94 C770 94 770 214 830 214" stroke-width="3"/></g>
+<g class="a" style="animation-name:o1" fill="none" stroke-linecap="round" stroke="#22d3ee" stroke-dasharray="0.16 2" stroke-dashoffset="0.16"><path pathLength="1" d="M270 214 C355 214 355 174 440 174" stroke-width="9.600000000000001" opacity=".22"/><path pathLength="1" d="M270 214 C355 214 355 174 440 174" stroke-width="3"/></g>
+<g class="a" style="animation-name:b1" fill="none" stroke-linecap="round" stroke="#34d399" stroke-dasharray="0.16 2" stroke-dashoffset="0.16"><path pathLength="1" d="M710 174 C770 174 770 214 830 214" stroke-width="9.600000000000001" opacity=".22"/><path pathLength="1" d="M710 174 C770 174 770 214 830 214" stroke-width="3"/></g>
+<g class="a" style="animation-name:o2" fill="none" stroke-linecap="round" stroke="#a78bfa" stroke-dasharray="0.16 2" stroke-dashoffset="0.16"><path pathLength="1" d="M270 214 C355 214 355 254 440 254" stroke-width="9.600000000000001" opacity=".22"/><path pathLength="1" d="M270 214 C355 214 355 254 440 254" stroke-width="3"/></g>
+<g class="a" style="animation-name:b2" fill="none" stroke-linecap="round" stroke="#34d399" stroke-dasharray="0.16 2" stroke-dashoffset="0.16"><path pathLength="1" d="M710 254 C770 254 770 214 830 214" stroke-width="9.600000000000001" opacity=".22"/><path pathLength="1" d="M710 254 C770 254 770 214 830 214" stroke-width="3"/></g>
+<g class="a" style="animation-name:o3" fill="none" stroke-linecap="round" stroke="#fb923c" stroke-dasharray="0.16 2" stroke-dashoffset="0.16"><path pathLength="1" d="M270 214 C355 214 355 334 440 334" stroke-width="9.600000000000001" opacity=".22"/><path pathLength="1" d="M270 214 C355 214 355 334 440 334" stroke-width="3"/></g>
+<g class="a" style="animation-name:b3" fill="none" stroke-linecap="round" stroke="#34d399" stroke-dasharray="0.16 2" stroke-dashoffset="0.16"><path pathLength="1" d="M710 334 C770 334 770 214 830 214" stroke-width="9.600000000000001" opacity=".22"/><path pathLength="1" d="M710 334 C770 334 770 214 830 214" stroke-width="3"/></g>
+<g class="a" style="animation-name:dn" fill="none" stroke-linecap="round" stroke="#34d399" stroke-dasharray="0.5 2" stroke-dashoffset="0.5"><path pathLength="1" d="M1040 214 H1079" stroke-width="9.600000000000001" opacity=".22"/><path pathLength="1" d="M1040 214 H1079" stroke-width="3"/></g>
+<rect x="40" y="134" width="230" height="160" rx="18" fill="#1d1242" stroke="#8b5cf6" stroke-width="2"/>
+<rect class="a" style="animation-name:mt" x="40" y="134" width="230" height="160" rx="18" fill="#a78bfa" fill-opacity=".16" stroke="#a78bfa" stroke-width="2.5" opacity="0"/>
+<text x="155" y="192" font-size="23" font-weight="700" fill="#ffffff" text-anchor="middle">Main thread</text>
+<text x="155" y="222" font-size="16" font-weight="400" fill="#ddd6fe" text-anchor="middle">Claude Code (Sonnet)</text>
+<text x="155" y="254" font-size="16" font-weight="400" fill="#c4b5fd" text-anchor="middle">designs · decides · verifies</text>
+<rect x="440" y="62" width="270" height="64" rx="15" fill="#131a27" stroke="#22d3ee" stroke-width="1.6"/>
+<rect x="440" y="62" width="270" height="64" rx="15" fill="#22d3ee" fill-opacity=".07"/>
+<rect class="a" style="animation-name:ag0" x="440" y="62" width="270" height="64" rx="15" fill="#22d3ee" fill-opacity=".16" stroke="#22d3ee" stroke-width="2.5" opacity="0"/>
+<text x="460" y="90" font-size="18" font-weight="700" fill="#f2f5fa" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace">lecteur</text>
+<text x="460" y="113" font-size="16" font-weight="400" fill="#c5cedb">reads &amp; explores</text>
+<rect x="618" y="72" width="78" height="26" rx="13" fill="#22d3ee" fill-opacity=".16" stroke="#22d3ee" stroke-opacity=".6"/>
+<text x="657" y="90.5" font-size="15" font-weight="600" fill="#f2f5fa" text-anchor="middle">Haiku</text>
+<rect x="440" y="142" width="270" height="64" rx="15" fill="#131a27" stroke="#22d3ee" stroke-width="1.6"/>
+<rect x="440" y="142" width="270" height="64" rx="15" fill="#22d3ee" fill-opacity=".07"/>
+<rect class="a" style="animation-name:ag1" x="440" y="142" width="270" height="64" rx="15" fill="#22d3ee" fill-opacity=".16" stroke="#22d3ee" stroke-width="2.5" opacity="0"/>
+<text x="460" y="170" font-size="18" font-weight="700" fill="#f2f5fa" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace">testeur</text>
+<text x="460" y="193" font-size="16" font-weight="400" fill="#c5cedb">runs tests &amp; builds</text>
+<rect x="618" y="152" width="78" height="26" rx="13" fill="#22d3ee" fill-opacity=".16" stroke="#22d3ee" stroke-opacity=".6"/>
+<text x="657" y="170.5" font-size="15" font-weight="600" fill="#f2f5fa" text-anchor="middle">Haiku</text>
+<rect x="440" y="222" width="270" height="64" rx="15" fill="#131a27" stroke="#a78bfa" stroke-width="1.6"/>
+<rect x="440" y="222" width="270" height="64" rx="15" fill="#a78bfa" fill-opacity=".07"/>
+<rect class="a" style="animation-name:ag2" x="440" y="222" width="270" height="64" rx="15" fill="#a78bfa" fill-opacity=".16" stroke="#a78bfa" stroke-width="2.5" opacity="0"/>
+<text x="460" y="250" font-size="18" font-weight="700" fill="#f2f5fa" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace">executant</text>
+<text x="460" y="273" font-size="16" font-weight="400" fill="#c5cedb">writes designed code</text>
+<rect x="618" y="232" width="78" height="26" rx="13" fill="#a78bfa" fill-opacity=".16" stroke="#a78bfa" stroke-opacity=".6"/>
+<text x="657" y="250.5" font-size="15" font-weight="600" fill="#f2f5fa" text-anchor="middle">Sonnet</text>
+<rect x="440" y="302" width="270" height="64" rx="15" fill="#131a27" stroke="#fb923c" stroke-width="1.6"/>
+<rect x="440" y="302" width="270" height="64" rx="15" fill="#fb923c" fill-opacity=".07"/>
+<rect class="a" style="animation-name:ag3" x="440" y="302" width="270" height="64" rx="15" fill="#fb923c" fill-opacity=".16" stroke="#fb923c" stroke-width="2.5" opacity="0"/>
+<text x="460" y="330" font-size="18" font-weight="700" fill="#f2f5fa" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace">architecte</text>
+<text x="460" y="353" font-size="16" font-weight="400" fill="#c5cedb">stuck or contradictory</text>
+<rect x="618" y="312" width="78" height="26" rx="13" fill="#fb923c" fill-opacity=".16" stroke="#fb923c" stroke-opacity=".6"/>
+<text x="657" y="330.5" font-size="15" font-weight="600" fill="#f2f5fa" text-anchor="middle">Opus</text>
+<text x="575" y="396" font-size="16" font-weight="500" fill="#c4b5fd" text-anchor="middle">one deliverable each</text>
+<rect x="830" y="154" width="210" height="120" rx="18" fill="#062119" stroke="#34d399" stroke-width="2"/>
+<rect class="a" style="animation-name:vf" x="830" y="154" width="210" height="120" rx="18" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-width="2.5" opacity="0"/>
+<text x="935" y="200" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">One check</text>
+<text x="935" y="228" font-size="16" font-weight="400" fill="#a7f3d0" text-anchor="middle">full tests · read the diff</text>
+<text x="935" y="252" font-size="16" font-weight="400" fill="#a7f3d0" text-anchor="middle">no workaround</text>
+<circle class="a fb" style="animation-name:dr" cx="1112" cy="214" r="31" fill="none" stroke="#34d399" stroke-width="2" opacity="0"/>
+<g class="a fb" style="animation-name:dp"><circle cx="1112" cy="214" r="31" fill="#059669" stroke="#6ee7b7" stroke-width="1.5"/><path d="M1097 215 L1107 225 L1128 204" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1110" y="276" font-size="16" font-weight="600" fill="#a7f3d0" text-anchor="middle">Done, with proof</text>
+<path d="M40 414 H1160" stroke="#fff" stroke-opacity=".08"/>
+<text x="600" y="443" font-size="15" font-weight="400" fill="#97a3b6" text-anchor="middle">finir_la_file hook: the queue is finished, day and night · one worktree per project</text>
 </svg>
