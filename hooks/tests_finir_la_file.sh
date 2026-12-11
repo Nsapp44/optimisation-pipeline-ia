@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Tests de nuit_continue.py (dossier temporaire via NUIT_DIR, le vrai dossier n'est pas touche).
+# Tests de finir_la_file.py (dossier temporaire via NUIT_DIR, le vrai dossier n'est pas touche).
 PY="C:/Python314/python.exe"
-S="C:/Users/Nolann/.claude/hooks/nuit_continue.py"
+S="$(cd "$(dirname "$0")" && pwd)/finir_la_file.py"
 export NUIT_DIR="$(mktemp -d)"
 NDIR_PY="$(cygpath -m "$NUIT_DIR" 2>/dev/null || echo "$NUIT_DIR")"
 export NUIT_DIR="$NDIR_PY"

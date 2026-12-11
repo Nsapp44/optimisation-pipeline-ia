@@ -22,7 +22,7 @@
       { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/boucle_compact.py\"", "timeout": 5 },
       { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/journal_messages.py\"", "timeout": 5 },
       { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/anciennes_a_supprimer.py\"", "timeout": 5 },
-      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/nuit_continue.py\"", "timeout": 5 },
+      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/finir_la_file.py\"", "timeout": 5 },
       { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/rappel_valide.py\"", "timeout": 5 } ] } ],
     "SessionStart": [ { "hooks": [
       { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/rangement_fille.py\"", "timeout": 5 },
@@ -41,6 +41,6 @@
     "Stop": [ { "hooks": [
       { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/fini_sans_rapport.py\"", "timeout": 5 },
       { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/git_fin_tour.py\"", "timeout": 8 },
-      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/nuit_continue.py\"", "timeout": 5 } ] } ]
+      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/finir_la_file.py\"", "timeout": 5 } ] } ]
   }
 }

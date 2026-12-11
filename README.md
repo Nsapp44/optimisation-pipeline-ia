@@ -104,7 +104,7 @@ Nothing is left uncommitted, nothing is merged behind your back, nothing leaves 
 ## Lucid and agile
 
 - **A numbered queue.** Each request is added to `SUIVI.md` *before* it is handled. A burst of five messages loses none of them, and the first line of the answer says what was understood.
-- **Finish the queue, day and night.** The `nuit_continue` hook keeps Claude working through the queue instead of ending a turn on "I will wait". It may stop only with a `FIN : <reason>` line (queue empty, agent running in the background, blocking question, real blocker, quota nearly spent), and gives up after 4 retries per session.
+- **Finish the queue, day and night.** The `finir_la_file` hook keeps Claude working through the queue instead of ending a turn on "I will wait". It may stop only with a `FIN : <reason>` line (queue empty, agent running in the background, blocking question, real blocker, quota nearly spent), and gives up after 4 retries per session.
 - **A recap block** ("Où on en est", see [below](#where-am-i-recap-block)): done, running, to do, waiting for you. Never twice the same in a row.
 - **Handover instead of a giant chat.** The `passation` skill commits, then opens a fresh session in the same worktree with "read `SUIVI.md` and continue at the exact next step". The cost lives in long conversations re-read at every message, so the context is kept light.
 - **The right model for the job.** Haiku reads and tests, Sonnet writes, Opus is called on hard points. The main thread designs, decides and verifies.
@@ -320,7 +320,7 @@ Licences and origins of the copied skills: [`skills/ORIGINE_plugins_anthropic.md
 | **`git_fin_tour`** | Stop | Lists the files this session modified and did not commit (one non-blocking reminder) |
 | **`garde_worktree`** | PreToolUse | Refuses to delete a worktree or branch that still holds unmerged work |
 | **`rappel_parallele`** | PreToolUse (Agent) | Non-blocking: nudges to launch independent queue items in parallel |
-| **`nuit_continue`** | Stop + UserPromptSubmit | Always on: while the queue holds work, a turn cannot end on an announcement; Claude stops only with a `FIN : <reason>` line (4 retries max) |
+| **`finir_la_file`** | Stop + UserPromptSubmit | Always on: while the queue holds work, a turn cannot end on an announcement; Claude stops only with a `FIN : <reason>` line (4 retries max) |
 
 ## Honest limits
 
