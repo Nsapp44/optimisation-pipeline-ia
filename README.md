@@ -72,7 +72,7 @@ The claim is simple: **a human and Claude Code can work fast and stay clean at t
 
 ## Tidy by construction
 
-<p align="center"><img src="assets/tidy.svg?v=4" alt="Tidy by construction. Left: versions are a sliding pair, the current and the previous one stay in the folder and older ones move to the archive folder. Right: SUIVI.md is rewritten clean instead of stacked."></p>
+<p align="center"><img src="assets/tidy.svg?v=5" alt="Tidy by construction. Left: versions are a sliding pair, the current and the previous one stay in the folder and older ones move to the archive folder. Right: SUIVI.md is rewritten clean instead of stacked."></p>
 
 Tidiness is a job given to an agent, not a good intention.
 
