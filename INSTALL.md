@@ -12,8 +12,8 @@ Notation: `REPO` = the current working directory (this clone). `CFG` = the Claud
 ## What this repository installs
 
 - `agents/*.md`: sub-agent definitions (apprentissage, architecte, chasseur-erreurs, chef-de-produit, chercheur-web, executant, executant-ui, fabricant-skills, lecteur, rangeur, securite-web, seo, testeur, vectoriseur-svg, veilleur).
-- `skills/*/`: 49 skills (design, engineering, SEO, GSAP, passation, publier-repo, menage-claude-md, verif-ecran, qt-ui-design, installateur-msi, maquette-canevas, and the optional Codex ones codex-gpt / prompts-chatgpt-images).
-- `hooks/*.py`: eight small Python hooks (below).
+- `skills/*/`: 50 skills (design, engineering, SEO, GSAP, passation, publier-repo, menage-claude-md, verif-ecran, qt-ui-design, installateur-msi, maquette-canevas, and the optional Codex ones codex-gpt / prompts-chatgpt-images).
+- `hooks/*.py`: 15 small Python hook scripts; the settings template registers the core ones (below), the others are optional.
 - `claude/settings.modele.json`: a settings template that registers the hooks, plus some PROPOSED preferences.
 - `claude/CLAUDE.md`: an optional global instruction file (written by the repository author; the texts are partly in French).
 

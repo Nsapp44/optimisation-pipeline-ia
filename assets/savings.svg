@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="350" viewBox="0 0 1100 350" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
 <title id="t">Claude cost per setup on the hard task (ENH-004)</title>
-<desc id="d">Bars of Claude spend in dollars and failing tests, baseline 7. Sonnet alone 2.01 dollars and 19 failing. Sonnet with agents 2.57 and 14. Opus alone 4.04 and 21. Opus with agents 3.44 and 9. Codex alone 0 dollars and 14. Codex implements plus one Claude verification 0.53 dollars and 7, equal to the baseline.</desc>
+<desc id="d">Bars of Claude spend in dollars and failing tests, baseline 7. Sonnet alone 2.01 dollars and 19 failing. Sonnet with agents 2.57 and 14. Opus alone 4.04 and 21. Opus with agents 3.44 and 9.</desc>
 <style>@media (prefers-reduced-motion:reduce){.mv{display:none}}</style>
-<rect width="1100" height="440" rx="20" fill="#0d1117"/>
-<rect x="1" y="1" width="1098" height="438" rx="19" fill="none" stroke="#30363d" stroke-width="2"/>
+<rect width="1100" height="350" rx="20" fill="#0d1117"/>
+<rect x="1" y="1" width="1098" height="348" rx="19" fill="none" stroke="#30363d" stroke-width="2"/>
 <text x="36" y="48" font-size="22" font-weight="700" fill="#f0f6fc">Claude spend on one hard task</text>
 <text x="36" y="72" font-size="17" fill="#c9d1d9">Real FastAPI codebase, ENH-004. Bar = Claude cost in dollars. Right = failing tests (baseline before the change: 7).</text>
 
@@ -12,32 +12,24 @@
 <text x="36" y="182">Sonnet + agents</text>
 <text x="36" y="239">Opus alone</text>
 <text x="36" y="296">Opus + agents</text>
-<text x="36" y="353">Codex alone</text>
-<text x="36" y="410" font-weight="700" fill="#6ee7b7">Codex + 1 Claude check</text>
 </g>
-<line x1="250" y1="95" x2="250" y2="425" stroke="#484f58" stroke-width="2"/>
+<line x1="250" y1="95" x2="250" y2="330" stroke="#484f58" stroke-width="2"/>
 
 <rect x="252" y="104" width="289" height="30" rx="6" fill="#8b5cf6"><animate attributeName="width" from="0" to="289" dur="1.15s" fill="freeze"/></rect>
 <rect x="252" y="161" width="370" height="30" rx="6" fill="#8b5cf6"><animate attributeName="width" from="0" to="370" dur="1.30s" fill="freeze"/></rect>
 <rect x="252" y="218" width="581" height="30" rx="6" fill="#a78bfa"><animate attributeName="width" from="0" to="581" dur="1.45s" fill="freeze"/></rect>
 <rect x="252" y="275" width="495" height="30" rx="6" fill="#a78bfa"><animate attributeName="width" from="0" to="495" dur="1.60s" fill="freeze"/></rect>
-<rect x="252" y="332" width="4" height="30" rx="2" fill="#fb923c"><animate attributeName="width" from="0" to="4" dur="1.75s" fill="freeze"/></rect>
-<rect x="252" y="389" width="76" height="30" rx="6" fill="#34d399"><animate attributeName="width" from="0" to="76" dur="1.90s" fill="freeze"/></rect>
 
 <g font-size="16" font-weight="700" fill="#f0f6fc">
 <text x="552" y="125">2.01 $</text>
 <text x="633" y="182">2.57 $</text>
 <text x="844" y="239">4.04 $</text>
 <text x="758" y="296">3.44 $</text>
-<text x="268" y="353">0 $ (OpenAI side not counted)</text>
-<text x="340" y="410" fill="#6ee7b7">0.53 $</text>
 </g>
 <g font-size="15" font-weight="600">
 <rect x="960" y="104" width="104" height="30" rx="15" fill="#3b0d14" stroke="#f87171"/><text x="1012" y="125" text-anchor="middle" fill="#fecaca">19 failing</text>
 <rect x="960" y="161" width="104" height="30" rx="15" fill="#3b0d14" stroke="#f87171"/><text x="1012" y="182" text-anchor="middle" fill="#fecaca">14 failing</text>
 <rect x="960" y="218" width="104" height="30" rx="15" fill="#3b0d14" stroke="#f87171"/><text x="1012" y="239" text-anchor="middle" fill="#fecaca">21 failing</text>
 <rect x="960" y="275" width="104" height="30" rx="15" fill="#3b2a0d" stroke="#fbbf24"/><text x="1012" y="296" text-anchor="middle" fill="#fde68a">9 failing</text>
-<rect x="960" y="332" width="104" height="30" rx="15" fill="#3b0d14" stroke="#f87171"/><text x="1012" y="353" text-anchor="middle" fill="#fecaca">14 failing</text>
-<rect x="960" y="389" width="104" height="30" rx="15" fill="#052e22" stroke="#34d399"/><text x="1012" y="410" text-anchor="middle" fill="#a7f3d0">7 = baseline</text>
 </g>
 </svg>

@@ -31,7 +31,7 @@ Install: copy this file to the root of your project (or to `~/.codex/AGENTS.md` 
 - First mockup or major redesign of a screen: do it with the strongest model at high effort. A weaker model must not
   start it: it writes the brief in the state file and stops. If a mockup was made on a weaker model anyway, say so at
   the top of the report and propose a stronger-model pass before coding.
-- Visual work (mockups, UI, CSS) defaults to the strongest Claude model (medium effort + ultracode, never max): it is cheaper in quota and reliable. Codex only takes it when the user explicitly asks, and then through `cx.sh visuel` (top model, high effort, write access), never the cheap `executant` and never the read-only `architecte`.
+- Visual work (mockups, UI, CSS) defaults to the strongest Claude model (medium effort + ultracode, never max): it is cheaper in quota and reliable.
 - Light change on a validated mockup: the mid model does it, then the hard role (`architecte`) reviews the captures.
   The report always shows: before/after captures side by side, one line per change, the reviewer's verdict (2-3 lines),
   remaining gaps. Without these, it is not "done".
@@ -43,27 +43,19 @@ Install: copy this file to the root of your project (or to `~/.codex/AGENTS.md` 
   boundary while the context is small.
 
 ## Agent roles
-- Light (Haiku / Codex `lecteur`): search, list, count, read many files, run a command and report its output.
-- Mid (Sonnet / Codex `executant`): write already-designed code, targeted fixes, tests.
-- Hard (Opus `architecte` / Codex `enqueteur`): design, hard bugs, contradictions. Use sparingly.
+- Light (Haiku): search, list, count, read many files, run a command and report its output.
+- Mid (Sonnet): write already-designed code, targeted fixes, tests.
+- Hard (Opus `architecte`): design, hard bugs, contradictions. Use sparingly.
 - The main thread designs, decides and verifies; it does not do bulk reading, writing or testing itself
   (3+ files or ~300 lines to read, code > ~30 lines, long test runs -> delegate).
 - An agent that hits the same error 2-3 times stops and reports what it tried; it never loops.
 - Call the hard role when: a test still fails after 2 fixes; you are about to write a workaround; two tests contradict;
   your report would contain "serious doubts" / "not verified"; no progress after 2 checkpoints.
 
-## Recipe: Codex implements, Claude verifies once
-Only if `codex` is installed, logged in and has quota; otherwise use the Claude-only pipeline.
-1. Codex implements ONCE (`codex/cx.sh executant "<brief>" <dir>`). Linear chain: no back-and-forth.
-2. Claude verifies ONCE: run the tests, read the diff, accept only what is proven. Never accept Codex output as is.
-3. The brief must give the direct test command; say "adapt existing tests that the plan contradicts to the new
-   contract, without weakening them, and list them"; say "an answer without any modified file is a failure".
-4. Hard multi-file bug hunts: `cx.sh enqueteur`, then one Claude verification.
-
-## Optional Codex: Claude-only mode / Claude + Codex mode
+## Optional Codex (images only)
 Codex is an OPTION. No step of this pipeline may depend on it.
 - **Claude-only mode (default)**: everything runs with Claude Code and its sub-agents (`agents/`). Images and other Codex-only recipes are skipped or done by Claude; say so in the report.
-- **Claude + Codex mode**: only when Codex is connected AND the user asks for it (or a skill explicitly says "if Codex is available"). Then use `codex/cx.sh <role> "<brief>" <dir>` and have Claude verify once.
+- **Codex for images**: only when Codex is connected AND the user asks for an image (skill `codex-gpt`). Code, tests and design stay with Claude.
 - **Check if Codex is connected** (any failure = Claude-only mode, never an error):
   1. `command -v codex` (Windows: `Get-Command codex`) finds the executable;
   2. `codex login status` says you are logged in;
