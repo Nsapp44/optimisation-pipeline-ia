@@ -23,7 +23,9 @@
 **[Cycle](#the-cycle)** ·
 **[Cleanup tip](#delete-a-conversation-without-leaving-a-stray-worktree)** ·
 **[Savings](#measured-savings)** ·
-**[Contents](#whats-inside)** ·
+**[Agents](#agents)** ·
+**[Skills](#skills)** ·
+**[Hooks](#hooks)** ·
 **[Limits](#honest-limits)**
 
 </div>
@@ -69,6 +71,186 @@ The claim is simple: **a human and Claude Code can work fast and stay clean at t
 | **Closing a chat** | Hope nothing was left | A verdict: **"supprimable : oui"** or the exact list of what remains |
 | **A failing test** | Quietly worked around | Stays red; goes to `architecte` (Opus) or to you |
 | **Cost** | A generic agent for everything | Cheap agents for cheap jobs: a generic agent measured 5x more expensive |
+
+## How the pipeline works: agents, skills, hooks
+
+The logic is a division of labour. The **main thread designs, decides and verifies**. **Agents** do the reading, writing, testing and judging. **Skills** carry the know-how, loaded only when the task needs it. **Hooks** enforce the rules automatically, so they hold even when nobody remembers them. Agents, skills and hooks are written in French; Claude reads them fine.
+
+> [!NOTE]
+> **Non-exhaustive list: this is a snapshot and changes as the pipeline evolves. Check the `agents/`, `skills/` and `hooks/` folders for the current state.** Counts at the time of writing, test script excluded: 15 agents, 50 skills, 16 hook scripts.
+
+## Agents
+
+Sub-agents live in [`agents/`](agents/), one Markdown file each; the front matter sets the model, the allowed tools and the skills preloaded. **Model rule:** Haiku for mechanical work (reading, listing, running a command and reporting), Sonnet for execution, Opus for judgement and design. `fabricant-skills` is set to `fable`, the name of a top-tier model; this repository does not go further than the file does (the settings template also names it as `advisorModel`). The main thread never does a delegable job itself: code or docs over about 30 lines go to an agent, 3 files or more to read go to `lecteur`, web research goes to `chercheur-web`, a test run goes to `testeur`.
+
+Some agents preload skills that are **not published** in this repository (`rendu-360-maquettes`, `blender-lumiere-fidelite`, `blender-analyse-lumieres`, `tiktok-compte`, `montage-histoires`); they belong to private projects and can be dropped from the agent's front matter.
+
+**Judgement and design (Opus)**
+
+| Agent | Model | What it does and when it is called |
+|---|---|---|
+| `architecte` | Opus | The hard-problem agent. Called without waiting to feel stuck: a test still red after two fixes, a workaround about to be written, two tests (or a test and the docs) contradicting each other, a report containing "serious doubts" or "not verified". Also designs a module or an architecture choice, and gives the hard judgement when no `advisor` is available. Guides; another agent applies. |
+| `chef-de-produit` | Opus | Product development (shape, engraving, colours, which version is valid) when the conversation is on Sonnet: from the second rejection on the same subject, at each version change, when `DERNIERE_VERSION.md` contradicts itself. It **decides** (what changes, which version is authoritative, which questions go to the user) and keeps `SUIVI.md`, `DERNIERE_VERSION.md` and the queue; it does not execute. |
+
+**Execution (Sonnet)**
+
+| Agent | Model | What it does and when it is called |
+|---|---|---|
+| `executant` | Sonnet | Writes or fixes the code of a part that is already designed (class, function, test or doc block over about 30 lines) from a precise brief: file, signatures, behaviour, constraints. Minimal diff, no refactor outside the brief. The main thread reads the diff before saying "done". |
+| `executant-ui` | Sonnet | Same, for interface code (web pages, CSS, components, Qt / PySide6 screens, visible texts). Has the design skills preloaded (`web-design-guidelines`, `design-critique`, `ux-copy`, `accessibility-review`, `qt-ui-design`, `verif-ecran`, GSAP skills) and applies them. |
+| `vectoriseur-svg` | Sonnet | Produces, fixes or checks a laser-engraving SVG (or a colour front plus diff map) against the validated reference version. Does not draw shapes, call GPT or choose the design. |
+
+**Reading and research**
+
+| Agent | Model | What it does and when it is called |
+|---|---|---|
+| `lecteur` | Haiku | Read-only. Mandatory from 3 files or about 300 lines, and for any folder exploration: state of a project, where some code lives, summarising documentation. Returns a short summary. |
+| `chercheur-web` | Sonnet | All web research (search and fetch): projects, libraries, licences, comparisons, recent facts. The main thread never searches the web itself. Returns a short summary with URLs. |
+| `veilleur` | Sonnet | Discovery phase of a project with constraints (physical product or a mockup that fakes it). One mode per call: framing (need to sub-functions and constraints), survey (one sub-function to a file of options as facts), sorting (a matrix recomputed from the files, no web). |
+
+**Control (on request, read-only except `testeur`'s commands)**
+
+| Agent | Model | What it does and when it is called |
+|---|---|---|
+| `testeur` | Haiku | Runs the test suite, a lint, a build, captures or any command with a lot of output, and reports the result. Never edits a file. Commands over 2 minutes run in the background. |
+| `chasseur-erreurs` | Sonnet | Hunts silent errors in Python/Qt or JS code: swallowed exceptions, fallbacks that hide a failure. Never automatic. |
+| `securite-web` | Sonnet | Before putting a game or site online: secrets, XSS and injections, CSP, security headers, debug mode. |
+| `seo` | Sonnet | As soon as SEO comes up: robots, sitemap, canonical, titles and meta, JSON-LD, internal and broken links, speed, share pages, visibility in AI answers. Has the SEO skills preloaded. |
+
+**Housekeeping and meta**
+
+| Agent | Model | What it does and when it is called |
+|---|---|---|
+| `rangeur` | Sonnet | Called at the end of a batch, never at every gesture. Sorts a project by kind of content, renames versions with date and time, keeps one `DERNIERE_VERSION.md` per folder, archives old versions in `_archive/`, keeps the `LISEZ-MOI.md` and `INDEX.md` files. Cleanup mode (on request) lists, then deletes the useless after announcing it. Does not touch the code. |
+| `fabricant-skills` | fable | Creates or refactors a skill (or an agent file) following the house rules: a short `SKILL.md` that points to technical docs read on demand, exact name, LF line endings, wiring into the agents, auto-load test. Does not design the business content without a brief and never touches other skills. |
+
+**Last resort**
+
+| Agent | Model | What it does and when it is called |
+|---|---|---|
+| `apprentissage` | Opus | Called only when blocked (two passes without measured improvement). A test agent for a hard pass, working as a loop: read, understand, research, apply, test, research, retest, with a journal written at each cycle. Never blind trials; needs a measurable goal, the docs already available and a ceiling. |
+
+## Skills
+
+Skills live in [`skills/`](skills/), one folder each with a `SKILL.md` whose description tells Claude when to load it. Heavy details sit in side files read on demand, so a skill costs almost nothing until it is used. Licences and origins of the copied skills: [`skills/ORIGINE_plugins_anthropic.md`](skills/ORIGINE_plugins_anthropic.md).
+
+> [!NOTE]
+> **Non-exhaustive list: this is a snapshot and changes as the pipeline evolves. Check the `skills/` folder for the current state.**
+
+Two look-alike names to keep apart: the **agent** `architecte` (an Opus agent that judges hard problems) is not the **skill** `architecture` (a method for writing an architecture decision record); the **agent** `veilleur` (does the survey work) is not the **skill** `veille-existant` (the method and the rules of the survey).
+
+**Design and UI**
+
+| Skill | What it does |
+|---|---|
+| `accessibility-review` | Audits a screen or page against WCAG 2.2 AA: contrast, keyboard, touch targets, screen reader. |
+| `design-critique` | Gives structured feedback on a mockup or interface: hierarchy, usability, consistency. |
+| `design-handoff` | Produces the developer sheet of a validated mockup (dimensions, tokens, states, animations) before any code. |
+| `design-system` | Audits, documents or extends the design system: brand rules, components, colours, variables. |
+| `web-design-guidelines` | Reviews web interface code (page, CSS, component) against interface best practices; loaded before any screen change. |
+| `ux-copy` | Writes or reviews interface text: buttons, error messages, empty states, confirmations. |
+| `verif-ecran` | Checks a screen before "done": captures a Qt app or a web page (mobile, tablet, desktop), compares with the mockup, checks Windows dark mode. |
+| `qt-ui-design` | Designs or audits a desktop Qt / PySide6 interface: screens, navigation, layout. |
+| `maquette-canevas` | Makes, checks or publishes a clickable mockup of screens (a claude.ai canvas) before coding an app or screen; not a physical 3D mockup. |
+| `ideation` | Guides ideation when something fuzzy has to be created (pattern, logo, mood, layout): restate, look for references, 2-3 options in a pop-up, trials, choice, before drawing or delegating. |
+
+**Images, 3D and product animation**
+
+| Skill | What it does |
+|---|---|
+| `prompts-chatgpt-images` | Writes or corrects image prompts (cross-sections, orthographic views, plan boards) for ChatGPT or Nano Banana before modelling a product. |
+| `codex-gpt` | Talks to GPT through Codex (optional): any image, GIF or MP4, a second opinion on CAD, lighting tests. If GPT does not answer or the quota is spent, the session says so instead of working around it. Works only if you have Codex. |
+| `blender-anim-web` | Builds a scroll-driven product animation (animated product or landing page) from a Blender draft: an image sequence plus GSAP ScrollTrigger layers. |
+
+**GSAP animation**
+
+| Skill | What it does |
+|---|---|
+| `gsap-core` | Simple GSAP animations: tweens, from/fromTo, easing, stagger, basic JS animation, `prefers-reduced-motion`. |
+| `gsap-timeline` | Chains several animations: timelines, positioning, nesting. |
+| `gsap-scrolltrigger` | Scroll-driven animation: triggers, parallax, pinned sections, scrub. |
+| `gsap-plugins` | Registering and using GSAP plugins: Flip, Draggable, DrawSVG, MorphSVG, SplitText, ScrollToPlugin, ScrollSmoother, CustomEase. |
+| `gsap-utils` | The `gsap.utils` helpers: clamp, mapRange, snap, wrap, random, toArray. |
+| `gsap-performance` | Fixes a janky GSAP animation: fps, transforms, `will-change`, 60 fps. |
+| `gsap-react` | GSAP in React or Next.js: the `useGSAP` hook, refs, cleanup on unmount. |
+| `gsap-frameworks` | GSAP in Vue, Nuxt or Svelte: lifecycle and cleanup on unmount. |
+
+**SEO and web content**
+
+| Skill | What it does |
+|---|---|
+| `seo-audit` | Full SEO audit of a site (indexing, content, technical, keywords) with prioritised fixes. |
+| `technical-seo` | Technical SEO: indexing, `robots.txt`, sitemap, speed, Core Web Vitals. |
+| `on-page-seo` | Optimises one page: title, meta description, target keyword, search intent. |
+| `schema-markup` | Generates or fixes JSON-LD (schema.org) for rich results. |
+| `internal-linking` | Improves internal linking between pages and finds orphan pages. |
+| `broken-links` | Finds and fixes broken links and 404s in a site or repository. |
+| `ai-visibility` | SEO for AI answers (GEO / AEO): visibility of a brand in ChatGPT, Claude, Perplexity. |
+| `keyword-clustering` | Groups a keyword list into topical clusters mapped to pages. |
+| `content-brief` | Writes a detailed brief for an article or page: outline, keywords, writer instructions. |
+| `content-strategy` | Defines a content strategy and editorial plan: calendar, gaps, themes. |
+| `content-translation` | Translates and adapts a site or text into another language: localisation, hreflang, multilingual SEO. |
+
+**Git, pipeline, delivery and ops**
+
+| Skill | What it does |
+|---|---|
+| `git-propre` | The "nothing is left lying around in git" check. Run by the main thread, never by an agent, right after `rangeur` and before any handover: commits on the project worktree, merges into local `master` only on your OK, pushes the private backup, then a script states the result; a non-zero code blocks the handover. 18 tests replay the cases. |
+| `passation` | Handover to a fresh conversation: checks `SUIVI.md` is clean, opens a new session with the right model and effort and the brief "read `SUIVI.md` and continue", then deletes the old one on your OK. |
+| `menage-claude-md` | Shrinks a project `CLAUDE.md` under about 15 KB without losing anything, by moving detail to `docs/`; run when the size hook warns. |
+| `publier-repo` | Prepares and publishes a public GitHub repository: README, anonymisation, secret scan before any public push. |
+| `deploy-checklist` | Pre-production check: CI, migrations, rollback. |
+| `installateur-msi` | Builds a Windows `.msi` installer (WiX) for a Python or PyInstaller app. |
+| `incident-response` | Handles a production incident: triage, communication, post-mortem. |
+| `standup` | Writes a progress update (yesterday, today, blockers) from recent activity. |
+
+**Engineering**
+
+| Skill | What it does |
+|---|---|
+| `architecture` | Writes an architecture decision record (ADR) with trade-offs, or evaluates a design. |
+| `system-design` | Designs a system or service before coding: API, data model, split into parts. |
+| `code-review` | Reviews changes before merge or release: security, performance, correctness. |
+| `debug` | Diagnoses and fixes a bug from an error message or abnormal behaviour. |
+| `tech-debt` | Spots, classifies and prioritises technical debt. |
+| `testing-strategy` | Defines a test strategy and plan: unit, integration, E2E, coverage. |
+| `documentation` | Writes or updates technical documentation: README, `docs/`, install guide, runbook. |
+
+**Research and product**
+
+| Skill | What it does |
+|---|---|
+| `user-research` | Prepares a user study: interview guide, usability test, questionnaire. |
+| `research-synthesis` | Turns interviews, surveys, tickets and reviews into themes and priorities. |
+| `veille-existant` | Wide survey of what already exists, per sub-function, before proposing or designing anything for a project with constraints (parts, licences, buy or build): a table of options, a recomputable matrix, the decision in a pop-up. The `veilleur` agent does the legwork. |
+
+## Hooks
+
+Hooks live in [`hooks/`](hooks/) and are registered in [`claude/settings.modele.json`](claude/settings.modele.json). They are plain Python scripts that read the event as JSON on stdin; they cost no tokens when they have nothing to say, and each one is optional. `hooks/tests_finir_la_file.sh` is a test script, not a hook.
+
+> [!NOTE]
+> **Non-exhaustive list: this is a snapshot and changes as the pipeline evolves. Check the `hooks/` folder and the settings template for the current state.**
+
+**Four hooks can block:** `garde_worktree` (denies deleting a worktree or branch that holds unmerged work, and asks before a push to prod or a force push), `protege_fichiers` (denies `.env` writes, asks before recursive deletes), `finir_la_file` and `fini_sans_rapport` (both at the Stop event, they refuse to let a turn end). All the others only remind, inject context or log, and never block.
+
+| Hook | Event | What it does |
+|---|---|---|
+| `anciennes_a_supprimer` | UserPromptSubmit | Reminds you to delete the old conversations listed in the "conversations to delete" section of `SUIVI.md`. Silent when the list is empty. |
+| `boucle_compact` | UserPromptSubmit | Detects a compaction loop (2 or more compactions in 15 minutes) and asks Claude to propose a clean handover instead. Never blocks. |
+| `claude_md_taille` | UserPromptSubmit | Tells Claude when the project `CLAUDE.md` is over about 15 KB (the cleanup then follows `menage-claude-md`). |
+| `conso_5h` | statusLine | Not an event hook: the status line. Writes the 5-hour and 7-day usage to a JSON file and prints a short line in the status bar. No network, no tokens. |
+| `etat_git` | SessionStart | Injects a short git state: branch, worktree, uncommitted files, whether the branch is online. Empty outside a repository. |
+| `finir_la_file` | UserPromptSubmit + Stop | Always on. At Stop, **blocks** a turn that ends on an announcement while the queue still holds work; Claude may stop only with a `FIN : <reason>` line or a pending question. 4 retries max per session; the counter resets at each user message. |
+| `fini_sans_rapport` | Stop | **Blocks** a "done" on an interface task that has no comparison proof (a recent report or diff image, or a validated version in `DERNIERE_VERSION.md`). It reads `hooks/chantiers_ui.txt`, a list of code folders paired with their `DERNIERE_VERSION.md`; that file is **not part of this repository**, so create your own (or set `CHANTIERS_UI_TXT`) for the hook to have any effect. Escape hatch: say "vérification non faite". |
+| `garde_worktree` | PreToolUse (Bash, PowerShell, session and worktree tools) | **Blocks** deleting a worktree or branch that still holds unmerged work, and the session delete or archive tools in that case; pushes to prod and force pushes are refused or asked. Pushing the private backup is free. |
+| `git_fin_tour` | Stop | At the end of a turn, lists the files this session modified and did not commit. One non-blocking reminder. |
+| `journal_messages` | UserPromptSubmit + SessionStart (compact) | Logs every user message verbatim to disk (zero tokens) and replays the last 40 after a compaction, so no request is lost. |
+| `memoire_methodes` | PreCompact | Adds an instruction to the compaction summary so that the project's reference scripts and exact commands, and the path of `SUIVI.md`, survive. |
+| `protege_fichiers` | PreToolUse (Write, Edit, Bash, PowerShell) | **Blocks** writes to `.env` files (`.env.example` and `.env.sample` are allowed) and asks before a recursive delete. |
+| `rangement_fille` | SessionStart | Housekeeping for a session opened by a handover: acts only if a recent (under 15 minutes), unused handover marker exists. Otherwise silent. |
+| `rappel_parallele` | PreToolUse (Agent) | Reminder only: when `SUIVI.md` has two or more pending queue items, nudges to launch the independent ones in parallel, or to write "sequential: same file X". |
+| `rappel_valide` | UserPromptSubmit | When your message looks like an OK on a deliverable, reminds the session to call `rangeur` in the same turn. |
+| `suivi_taille` | UserPromptSubmit | Warns once per conversation when `SUIVI.md` is over 8 KB. |
 
 ## Tidy by construction
 
@@ -264,63 +446,6 @@ An agent is not free: it recreates ~20-30 k of cache at start-up, so it pays off
 - **Guard rails.** Hooks cap `SUIVI.md` and `CLAUDE.md` size, break compaction loops, protect `.env` files and recursive deletes, and refuse to lose work left in an unmerged worktree. Pushing stays on your explicit order.
 
 Rules in full: [`claude/CLAUDE.md`](claude/CLAUDE.md).
-
-## What's inside
-
-Agents, skills and hooks are written in French; Claude reads them fine.
-
-### Agents (`agents/`)
-
-| Agent | Job | Model |
-|---|---|---|
-| `lecteur` | Read-only: 3+ files or ~300 lines, folder exploration | Haiku |
-| `testeur` | Runs tests, lint, builds, captures; reports; never edits | Haiku |
-| `chercheur-web` | All web research | Sonnet |
-| `executant` | Writes code already designed, minimal diff | Sonnet |
-| `executant-ui` | Writes web / Qt interface code, design skills preloaded | Sonnet |
-| `chasseur-erreurs`, `securite-web`, `seo` | On request: silent errors, secrets and XSS, technical SEO (read-only) | Sonnet |
-| `architecte` | The hard-problem agent: stuck test, tempting workaround, contradictions | Opus |
-| `rangeur` | Records validated work: version line, local commit, tag, tidy-up mode | Sonnet |
-
-The folder also holds helpers for product work, skill authoring and research ([`agents/`](agents/)).
-
-### Skills (`skills/`)
-
-<details>
-<summary><b>Skills, grouped</b></summary>
-
-| Group | Examples |
-|---|---|
-| Session and git | `passation`, **`git-propre`**, `menage-claude-md`, `publier-repo` |
-| Images (optional Codex) | `codex-gpt`, `prompts-chatgpt-images` |
-| Design and UX | `web-design-guidelines`, `design-critique`, `design-system`, `design-handoff`, `ux-copy`, `accessibility-review`, `qt-ui-design`, `verif-ecran` |
-| Motion | `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-performance`, `gsap-react`, `gsap-plugins`, `blender-anim-web` |
-| Engineering | `architecture`, `system-design`, `code-review`, `debug`, `testing-strategy`, `tech-debt`, `deploy-checklist`, `incident-response`, `documentation` |
-| SEO and content | `seo-audit`, `on-page-seo`, `technical-seo`, `schema-markup`, `keyword-clustering`, `content-brief`, `content-strategy` |
-| Research | `research-synthesis`, `user-research`, `ideation`, `veille-existant` |
-
-Licences and origins of the copied skills: [`skills/ORIGINE_plugins_anthropic.md`](skills/ORIGINE_plugins_anthropic.md).
-
-</details>
-
-### Hooks (`hooks/`)
-
-| Hook | Event | Job |
-|---|---|---|
-| `boucle_compact` | UserPromptSubmit | Detects a compaction loop, asks for a clean handover |
-| `journal_messages` | UserPromptSubmit + SessionStart(compact) | Logs every user message verbatim to disk (zero tokens) and replays the last 40 after a compaction, so no request is lost |
-| `claude_md_taille` | UserPromptSubmit | Warns when a project `CLAUDE.md` is too big |
-| `suivi_taille` | UserPromptSubmit | Warns once per conversation when `SUIVI.md` is too big |
-| `protege_fichiers` | PreToolUse | Refuses `.env` writes, asks before recursive deletes |
-| `conso_5h` | Status line | Writes 5-hour / 7-day usage to a JSON file |
-| `anciennes_a_supprimer`, `memoire_methodes`, `rangement_fille` | UserPromptSubmit, PreCompact, SessionStart | Reminders and handover housekeeping (silent when there is nothing to do) |
-| **`etat_git`** | SessionStart | Injects a short git state: branch, worktree, uncommitted files, whether it is online |
-| **`rappel_valide`** | UserPromptSubmit | When you validate a deliverable, reminds the session to call `rangeur` in the same turn |
-| **`fini_sans_rapport`** | Stop | Blocks a "done" on an interface task that has no comparison proof (report or diff image) |
-| **`git_fin_tour`** | Stop | Lists the files this session modified and did not commit (one non-blocking reminder) |
-| **`garde_worktree`** | PreToolUse | Refuses to delete a worktree or branch that still holds unmerged work |
-| **`rappel_parallele`** | PreToolUse (Agent) | Non-blocking: nudges to launch independent queue items in parallel |
-| **`finir_la_file`** | Stop + UserPromptSubmit | Always on: while the queue holds work, a turn cannot end on an announcement; Claude stops only with a `FIN : <reason>` line (4 retries max) |
 
 ## Honest limits
 
