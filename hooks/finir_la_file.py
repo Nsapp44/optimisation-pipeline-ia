@@ -20,7 +20,7 @@ FLAG = os.path.join(NUIT, "actif.json")
 MAX = 4
 REASON = ("Finir la file (jour et nuit) : tant qu'il reste du travail dans la file de SUIVI.md, "
           "enchaîne le point suivant (questions non bloquantes : section Questions en attente, "
-          "option la plus sûre, on continue). Arrêt légitime seulement si : file vide, agent ou "
+          "option la plus sûre, on continue). Arrêt légitime seulement si : file vide (pose alors un pop-up « qu'est-ce qu'on fait maintenant ? »), agent ou "
           "tâche de fond en cours SEULEMENT si plus aucune tâche indépendante dans la file (sinon enchaîne-les pendant qu'il tourne ; sa fin te relance), question bloquante posée par pop-up "
           "AskUserQuestion, blocage réel qui exige l'utilisateur, ou quota presque épuisé. Dans ce cas "
           "écris une ligne qui commence par « FIN : » avec la raison, puis finis le tour.")
