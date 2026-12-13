@@ -5,7 +5,7 @@ description: "Faire, vérifier ou publier une maquette d'ÉCRANS cliquable (cane
 
 # Maquette d'écrans sur un canevas claude.ai (méthode Approtatio v9)
 
-But : valider **avant le code** des écrans cliquables que l'utilisateur parcourt sur un canevas privé. Une référence (« comme Projet-R ») ne remplace pas la maquette. Textes : `ux-copy` ; relecture : `design-critique`, `accessibility-review` ; écrans Qt : `qt-ui-design`. Captures et tests d'une maquette dans un **agent** (plus de 2-3 captures). Le dossier d'exemple d'origine (`projet-a_appro\maquette\`) n'existe plus sur ce PC : reprendre la structure ci-dessous.
+But : valider **avant le code** des écrans cliquables que l'utilisateur parcourt sur un canevas privé. Une référence (« comme un-projet ») ne remplace pas la maquette. Textes : `ux-copy` ; relecture : `design-critique`, `accessibility-review` ; écrans Qt : `qt-ui-design`. Captures et tests d'une maquette dans un **agent** (plus de 2-3 captures). Le dossier d'exemple d'origine (`aptatio_appro\maquette\`) n'existe plus sur ce PC : reprendre la structure ci-dessous.
 
 ## 0. Qui fait la maquette
 - **Première maquette ou changement majeur = Opus ultracode** (conversation Opus choisie au démarrage). Sur Sonnet : dire « maquette = Opus ultracode », écrire le brief dans `SUIVI.md` et s'arrêter ; si une maquette a quand même été faite sur Sonnet, le dire en tête du rapport et proposer une passe Opus avant de coder.

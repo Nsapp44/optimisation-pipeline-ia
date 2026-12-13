@@ -1,11 +1,11 @@
 # Codex comme exécutant / relecteur (pipeline 30 % Claude / 70 % Codex) — décidé 11/10/2026, changé le 11/10 au soir (Claude à 84 % de sa jauge)
 
 À lire quand on confie du code, de la lecture, une recherche ou une revue à Codex (pas pour le dialogue image/CAO : voir SKILL.md).
-Source de vérité des mesures : `SUIVI.md`, `docs\mesures.md`. Détail ancien : `docs\codex_a_reinjecter.md`.
+Source de vérité des mesures : `C:\bo-test\SUIVI.md`, `docs\mesures.md`. Détail ancien : `docs\codex_a_reinjecter.md`.
 
 ## Principes
 - **Décision l'utilisateur 16/10 (bancs T8/T9, 2 runs)** : par défaut Sonnet seul (meilleur rapport qualité/jauge). Codex seulement pour
-  (a) analyse difficile (Projet-N 4,17 contre 3,0) et (b) code borné contrôlé par un correcteur automatique : dans ces cas PAS de
+  (a) analyse difficile (projet-A 4,17 contre 3,0) et (b) code borné contrôlé par un correcteur automatique : dans ces cas PAS de
   « vérif Claude » derrière (le correcteur tranche), c'est ce qui rend la chaîne chère en jauge (+10 pts). Sans OpenAI (compte
   du travail) : Sonnet seul ; `architecte` seulement aux déclencheurs (test rouge après 2 corrections, contradiction, bug profond).
   Plan de l'architecte : uniquement des commandes que la session peut lancer (pytest), avec plan de repli ; si une commande est
@@ -29,7 +29,7 @@ Source de vérité des mesures : `SUIVI.md`, `docs\mesures.md`. Détail ancien :
 - **CHAÎNE LINÉAIRE (décidée et mesurée le 12/10, remplace les allers-retours qui « rendent fous » les deux)** : Codex fait UNE
   passe (analyse, relecture ou code), puis Claude vérifie/complète UNE fois, sans renvoi. Claude relit les lignes citées, ne
   rejette un constat qu'en le démontrant faux (pas sur un coup d'œil : D2 a perdu un point ainsi), liste ce qu'il n'a pas relu.
-  Mesures Projet-N : Claude seul 3/5 ; allers-retours 2,5/5 ; chaîne astra medium 4/5 (+15 pts jauge 5 h) ; astra high 5/5 (+30 pts).
+  Mesures projet-A : Claude seul 3/5 ; allers-retours 2,5/5 ; chaîne astra medium 4/5 (+15 pts jauge 5 h) ; astra high 5/5 (+30 pts).
 - **Vérification après Codex (mesuré E2 : 1,53 $ au lieu de ~0,3 $)** : Claude vérifie lui-même, en lisant les lignes citées. Pas de
   `lecteur` ni d'`architecte` ensuite, sauf contradiction entre constats ou test échoué. Avant de rejeter un constat de timeout,
   vérifier l'option réellement activée (timeout configuré ≠ appliqué : ex. `throwOnRequestTimeout` absent dans `s3.ts:12`).
@@ -40,7 +40,7 @@ Source de vérité des mesures : `SUIVI.md`, `docs\mesures.md`. Détail ancien :
 - **Pas satisfait** : Claude ne renvoie pas à Codex en boucle. Il corrige seul ; si bloqué → `architecte` Claude (Opus) ; sur le
   compte avec advisor → advisor d'abord. Un renvoi à Codex seulement exceptionnel (un seul).
 
-## Rôles = nos agents : `codex/cx.sh <rôle> "<consigne>" [dossier]`
+## Rôles = nos agents : `C:\bo-test\outils\cx.sh <rôle> "<consigne>" [dossier]`
 | Rôle | Réglage |
 |---|---|
 | lecteur | gpt-6-luna low, read-only |

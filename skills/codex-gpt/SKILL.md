@@ -32,7 +32,7 @@ Seul contournement = `--dangerously-bypass-approvals-and-sandbox` (accès total 
 ## Solution : le script injecte le contexte (zéro token de ma conversation)
 Dans le dossier du projet, créer `_codex\` avec :
 - `base_fiche.txt` : fiche des cotes faisant foi + interdits + style (en anglais), réutilisée à CHAQUE appel ;
-- `appel.ps1` (modèle : `<dossier-projet>/_codex\appel.ps1`, à copier) : concatène fiche + `.md` choisis + tâche, joint
+- `appel.ps1` (modèle : `<projet>\_codex\appel.ps1`, à copier) : concatène fiche + `.md` choisis + tâche, joint
   les images, lance Codex, affiche la réponse en UTF-8 et copie le PNG généré dans `ref\gpt_<Nom>.png`.
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File _codex\appel.ps1 -Tache _codex\tache_x.txt -Docs DESIGN.md,SUIVI.md `
@@ -124,9 +124,9 @@ Même prompt (chat noir dans un hublot de machine à laver), un appel à la fois
 - Images : même qualité visuelle perçue entre modèles (pas de différence nette sur une scène simple). GIF/MP4 : l'animation est une suite d'images génératives (chat qui se redresse, cligne), pas de vrai mouvement fluide ; basse résolution.
 - Choix (19/11 : dernières versions) : image/planche/lumière = 6.2-astra ou 6.2-sol ; GIF/MP4 = 6.2-astra (le plus rapide des deux qui ont réussi). Quota non mesuré.
 - `-Fiche` ne prend qu'un chemin relatif à `_codex\` : pour une fiche ailleurs, `..\..\` jusqu'au dossier voulu.
- - Essais : `<dossier-projet>`.
+ - Essais : `~\Desktop\Projet\Opti\laverie\video_horreur\gpt_test\`.
 
-## Leçons projet-L du 19/11/2026 (GIF hublot, test Astra)
+## Leçons laverie du 19/11/2026 (GIF hublot, test Astra)
 - **GIF dans un décor** : demander 8 images, boucle (dernière pose proche de la première), fond = l'intérieur du hublot ; Astra rend un vrai GIF (≈ 437 px) ; Terra rend seulement une planche. Le montrer à l'utilisateur avant toute intégration (flipbook Blender seulement après son accord) ; pas de chat 3D.
 - **Appels SÉQUENTIELS** : deux `appel.ps1 -Image` en parallèle = le script copie le mauvais PNG (même dossier `generated_images`). Un `Start-Process` + `Wait-Process` par appel (voir `_codex/lot_machine_studio.ps1`).
 - **Conso** : ~14-20 k tokens GPT par appel (fiche + images), non confirmé par un compteur ; à remonter à Pipeline Audit. Relever le quota avant/après un lot.

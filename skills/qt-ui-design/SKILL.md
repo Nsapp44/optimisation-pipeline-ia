@@ -13,7 +13,7 @@ metadata:
   changelog: "Initial release"
 ---
 # Qt UI Design
-Écrans PySide6 / Qt Widgets de la suite projet-a : lire aussi `LECONS.md`.
+Écrans PySide6 / Qt Widgets de la suite un-projet-O : lire aussi `LECONS_PROJET.md`.
 
 Before producing UI output, confirm you know: target platform, screen geometry, design system, content priority, viewing distance, locale, and input methods. Run the seven items below as a check against the conversation and the project state; ask only the items that are genuinely missing. When the user cannot answer an item, choose a sensible Qt default and name it in your response so the user can correct it.
 
@@ -203,7 +203,7 @@ Apply section 4 of REFERENCE_QML_IA_MCU.md constraints first if the target is em
 - WCAG 2.2: https://www.w3.org/TR/WCAG22/
 - Modular Scale calculator: https://www.modularscale.com/
 - Apple Human Interface Guidelines: https://developer.apple.com/design/human-interface-guidelines
-- Microsoft Fluent 2 Design Principles: https://fluent2.microsoft.design/design-principles
+- Microsoft Fluent 2 Design Principles: https://fluent2.utilisateursoft.design/design-principles
 - Google Material Design 3 Foundations: https://m3.material.io/foundations
 - Qt QLocale (localisation API): https://doc.qt.io/qt-6/qlocale.html
 - Qt LayoutMirroring (RTL): https://doc.qt.io/qt-6/qml-qtquick-layoutmirroring.html

@@ -8,7 +8,7 @@ description: "Faire une animation produit au scroll (page produit ou landing ani
 # Brouillon Blender → animation web au scroll (méthode validée par l'utilisateur)
 
 Idée : un modèle 3D **brouillon mais à l'échelle** donne vite le rendu et cale l'animation au pixel près. l'utilisateur refait un modèle propre plus tard ; le code web, lui, ne change pas, seules les images changent.
-Exemple complet : `PROJET-SHOP\maquette-v14-encours\_outils\puzzle3d\` (prep_texture.py → puzzle3d.py → render_seq.py → finish_seq.py) et le mode `puzzle2` de `shoppreview\anim-scroll.js`.
+Exemple complet : `SITE-SHOP\maquette-v14-encours\_outils\puzzle3d\` (prep_texture.py → puzzle3d.py → render_seq.py → finish_seq.py) et le mode `puzzle2` de `shoppreview\anim-scroll.js`.
 
 ## 0. Design d'abord (règle de l'utilisateur : « faut design avec »)
 GSAP tout seul ne suffit pas. Avant d'écrire une ligne :

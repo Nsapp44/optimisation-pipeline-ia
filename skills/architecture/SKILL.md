@@ -17,7 +17,7 @@ Create an Architecture Decision Record (ADR) or evaluate a system design.
 ## Modes
 
 **Create an ADR**: "Should we use Kafka or SQS for our event bus?"
-**Evaluate a design**: "Review this microservices proposal"
+**Evaluate a design**: "Review this utilisateurservices proposal"
 **System design**: "Design the notification system for our app"
 
 See the **system-design** skill for detailed frameworks on requirements gathering, scalability analysis, and trade-off evaluation.

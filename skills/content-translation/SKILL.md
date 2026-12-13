@@ -135,7 +135,7 @@ When translating content:
 [Generated hreflang link tags]
 
 ### Localization Notes
-- [Cultural adprojet-ans made]
+- [Cultural adaptations made]
 - [Terms kept untranslated and why]
 - [Market-specific adjustments]
 ```

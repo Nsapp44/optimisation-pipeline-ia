@@ -1,4 +1,4 @@
-# qt-ui-design : blocs hors périmètre projet-a (QML, IA, embarqué/MCU)
+# qt-ui-design : blocs hors périmètre un-projet-O (QML, IA, embarqué/MCU)
 
 Extraits de SKILL.md le 2026-11-12 (texte inchangé). À lire seulement pour un projet QML, une fonction IA ou une cible MCU.
 
