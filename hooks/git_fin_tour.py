@@ -118,11 +118,7 @@ def main():
                 continue
             full = os.path.join(root, rel.replace("/", os.sep))
             garde = norm(full) in mine
-            if not garde and debut is not None:
-                try:
-                    garde = os.path.getmtime(full) >= debut
-                except OSError:
-                    garde = False
+            # 13/12 : plus d'heuristique mtime (elle accusait les fichiers des autres sessions)
             if garde:
                 pending.append(rel)
         if not pending:

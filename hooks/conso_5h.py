@@ -1,7 +1,7 @@
-"""Status line Claude Code : relève la conso 5 h / 7 j pour Projet-B.
+"""Status line Claude Code : relève la conso 5 h / 7 j pour un panneau d'affichage.
 
 Claude Code envoie sur stdin un JSON contenant rate_limits (abonnés Pro/Max).
-On l'écrit dans ~/.claude/bureau_conso.json (lu par le panneau mural) et on
+On l'écrit dans ~/.claude/bureau_conso.json (lu par le panneau d'affichage) et on
 affiche une ligne courte dans la barre d'état. Aucun réseau, aucun jeton.
 """
 

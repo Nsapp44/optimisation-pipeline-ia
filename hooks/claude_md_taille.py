@@ -11,7 +11,16 @@ try:
 except Exception:
     sys.exit(0)
 
+# CLAUDE.md global : relu par toutes les conversations. Le menage se fait dans PIPELINE seulement.
+LIMITE_GLOBALE = 18_000
+DEPOT_PIPELINE = "pipeline"  # nom du dossier du dépôt pipeline : à adapter
 cwd = data.get("cwd") or os.getcwd()
+glob = os.path.join(os.path.expanduser("~"), ".claude", "CLAUDE.md")
+if DEPOT_PIPELINE in cwd and os.path.isfile(glob) and os.path.getsize(glob) > LIMITE_GLOBALE:
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": (
+        f"CLAUDE.md global trop gros : {os.path.getsize(glob) // 1000} Ko (limite {LIMITE_GLOBALE // 1000} Ko). "
+        "A alleger ici (PIPELINE) en fin de tache, avec copie d'avant et ligne au registre.")}}))
+    sys.exit(0)
 for nom in ("CLAUDE.md", os.path.join(".claude", "CLAUDE.md")):
     chemin = os.path.join(cwd, nom)
     if os.path.isfile(chemin):

@@ -22,7 +22,7 @@ C'est le fil principal qui fait le git, pas un agent. Même ordre en fin de tâc
 
 ## 3. Constater
 ```
-C:/Python314/python.exe ~/.claude/skills/git-propre/git_propre.py "<dossier>" ["<mes fichiers>" ...]
+python ~/.claude/skills/git-propre/git_propre.py "<dossier>" ["<mes fichiers>" ...]
 ```
 - Aucun fichier = mode strict (dossier entièrement à soi).
 - Avec fichiers (ceux que CETTE session a écrits, guillemets s'il y a un espace) : seuls ces fichiers comptent ; l'avance de la branche courante est une info (« en attente d'OK de l'utilisateur », rouge en strict) ; le reste est listé « Pas à moi », sans rendre rouge.

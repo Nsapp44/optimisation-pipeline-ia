@@ -1,16 +1,18 @@
 # Codex comme exécutant / relecteur (pipeline 30 % Claude / 70 % Codex) — décidé 11/10/2026, changé le 11/10 au soir (Claude à 84 % de sa jauge)
 
 À lire quand on confie du code, de la lecture, une recherche ou une revue à Codex (pas pour le dialogue image/CAO : voir SKILL.md).
-Source de vérité des mesures : `C:\bo-test\SUIVI.md`, `docs\mesures.md`. Détail ancien : `docs\codex_a_reinjecter.md`.
+Source de vérité des mesures : le SUIVI du projet.
+
+> **Priorité (23/12/2026)** : `~/.claude/CLAUDE.md` gagne. Code = Sonnet seul d'abord, `architecte` après 2 échecs ; Codex sur du code, une relecture ou une enquête = **seulement sur demande de l'utilisateur** (16/11), sauf le **secours**, autorisé d'office (voir plus bas). Les parts Claude / Codex ci-dessous datent d'octobre : elles ne déclenchent rien seules.
 
 ## Principes
-- **Décision l'utilisateur 16/10 (bancs T8/T9, 2 runs)** : par défaut Sonnet seul (meilleur rapport qualité/jauge). Codex seulement pour
-  (a) analyse difficile (projet-A 4,17 contre 3,0) et (b) code borné contrôlé par un correcteur automatique : dans ces cas PAS de
-  « vérif Claude » derrière (le correcteur tranche), c'est ce qui rend la chaîne chère en jauge (+10 pts). Sans OpenAI (compte
-  du travail) : Sonnet seul ; `architecte` seulement aux déclencheurs (test rouge après 2 corrections, contradiction, bug profond).
+- **Décision l'utilisateur 16/10 (2 runs)** : par défaut Sonnet seul (meilleur rapport qualité/jauge). Codex seulement pour
+  (a) analyse difficile (4,17 contre 3,0) et (b) code borné contrôlé par un correcteur automatique : dans ces cas PAS de
+  « vérif Claude » derrière (le correcteur tranche), c'est ce qui rend la chaîne chère en jauge (+10 pts). Sans accès OpenAI :
+  Sonnet seul ; `architecte` seulement aux déclencheurs (test rouge après 2 corrections, contradiction, bug profond).
   Plan de l'architecte : uniquement des commandes que la session peut lancer (pytest), avec plan de repli ; si une commande est
-  refusée, Sonnet s'adapte au lieu de s'arrêter (h5 bras C = 0/5 deux fois pour ça).
-- **Mesure grandeur nature 17/10 (ENH-004, n = 1, voir `docs/mesures_grandeur_nature_2026-10-16.md`)** : chaîne « Codex implémente
+  refusée, Sonnet s'adapte au lieu de s'arrêter (0/5 deux fois pour ça).
+- **Mesure grandeur nature 17/10 (n = 1)** : chaîne « Codex implémente
   (`executant`) puis UNE vérification Claude Sonnet sans agents » = 0,53 $ Claude, 7 échecs (= seuil de base), contre 2-3,4 $ pour
   Sonnet seul / + agents / Opus. Condition mesurée : la consigne dit à Codex (et à la vérification) d'**ADAPTER au nouveau contrat
   les tests existants que le plan contredit, sans les affaiblir, et de les lister** (avec « laisse-les rouges » : 20 échecs, même
@@ -29,50 +31,55 @@ Source de vérité des mesures : `C:\bo-test\SUIVI.md`, `docs\mesures.md`. Déta
 - **CHAÎNE LINÉAIRE (décidée et mesurée le 12/10, remplace les allers-retours qui « rendent fous » les deux)** : Codex fait UNE
   passe (analyse, relecture ou code), puis Claude vérifie/complète UNE fois, sans renvoi. Claude relit les lignes citées, ne
   rejette un constat qu'en le démontrant faux (pas sur un coup d'œil : D2 a perdu un point ainsi), liste ce qu'il n'a pas relu.
-  Mesures projet-A : Claude seul 3/5 ; allers-retours 2,5/5 ; chaîne astra medium 4/5 (+15 pts jauge 5 h) ; astra high 5/5 (+30 pts).
+  Mesures sur un projet réel : Claude seul 3/5 ; allers-retours 2,5/5 ; chaîne astra medium 4/5 (+15 pts jauge 5 h) ; astra high 5/5 (+30 pts).
+  Mesures du 12/10 faites avec `gpt-6-astra`, pas refaites depuis avec les modèles actuels.
 - **Vérification après Codex (mesuré E2 : 1,53 $ au lieu de ~0,3 $)** : Claude vérifie lui-même, en lisant les lignes citées. Pas de
   `lecteur` ni d'`architecte` ensuite, sauf contradiction entre constats ou test échoué. Avant de rejeter un constat de timeout,
-  vérifier l'option réellement activée (timeout configuré ≠ appliqué : ex. `throwOnRequestTimeout` absent dans `s3.ts:12`).
-- **Analyse / enquête / audit de code** : `cx.sh analyste` (astra medium) par défaut ; `cx.sh enqueteur` (astra high) pour
-  l'enquête difficile ou à enjeu. **xhigh : jamais** (décision l'utilisateur 12/10, 2× le coût pour ~1 bug de plus). Pas de Codex `lecteur` pour
-  un gros audit de lecture : Claude direct (agent à partir de ~3 fichiers).
-- **Écriture de code** : `executant` sol low écrit (tâches bornées contrôlées par tests ; low = medium sur 5 exercices du 13/10, non validé en général) ; `relecteur`/astra relit ; Claude vérifie une fois.
-- **Pas satisfait** : Claude ne renvoie pas à Codex en boucle. Il corrige seul ; si bloqué → `architecte` Claude (Opus) ; sur le
-  compte avec advisor → advisor d'abord. Un renvoi à Codex seulement exceptionnel (un seul).
+  vérifier l'option réellement activée (timeout configuré ≠ appliqué : ex. `throwOnRequestTimeout` absent dans ``).
+- **Analyse / enquête / audit de code** (sur demande) : `cx.sh analyste` (6.2-sol medium). **xhigh : jamais** (12/10, 2× le coût pour
+  ~1 bug de plus). Pas de Codex `lecteur` pour un gros audit de lecture : Claude direct (agent à partir de ~3 fichiers).
+- **Écriture de code** : `executant` 6.2-sol low écrit (tâches bornées contrôlées par tests ; low = medium sur 5 exercices du 13/10, génération 6, non validé en général) ; `relecteur` (6.2-sol medium) relit ; Claude vérifie une fois.
+- **Pas satisfait** : Claude ne renvoie pas à Codex en boucle. Il corrige seul ; si bloqué → `architecte` Claude (Opus) ; sur un gros
+  chantier, même erreur 2 fois → agent Claude `relecteur` (Opus, lecture seule ; à ne pas confondre avec le rôle Codex
+  `relecteur` de `cx.sh`). Un renvoi à Codex seulement exceptionnel (un seul).
 
-## Rôles = nos agents : `C:\bo-test\outils\cx.sh <rôle> "<consigne>" [dossier]`
+## Rôles = nos agents : `<depot-pipeline>/outils/cx.sh <rôle> "<consigne>" [dossier]`
 | Rôle | Réglage |
 |---|---|
 | lecteur | gpt-6-luna low, read-only |
-| chercheur-web | luna low + `--search` |
+| chercheur | luna low + `--search` |
 | executant | gpt-6.2-sol low, workspace-write |
-| visuel | astra high, workspace-write : SEULEMENT sur demande de l'utilisateur (quota lourd), pour maquette / UI / CSS / logo / animation ; sinon Opus ultracode (cx.sh refuse `executant` si la consigne est visuelle) |
-| relecteur | sol medium, read-only |
-| architecte | astra high (avis dur, avec parcimonie : quota) |
-| analyste | astra medium read-only (enquête courante) |
-| enqueteur | astra high read-only (enquête difficile ; plafond, jamais xhigh) |
-Table provisoire (séries 4-6). Discipline de Codex installée dans `~/.codex/AGENTS.md` (copie : `docs\AGENTS_codex_brouillon.md`).
-Échelle d'un bug qui résiste : Sonnet medium (2 essais) → Codex astra high read-only (si dispo) → `architecte` Claude. Pas d'agent `debug`.
+| visuel | gpt-6.3-astra high, workspace-write : SEULEMENT sur demande de l'utilisateur (quota lourd), pour maquette / UI / CSS / logo / animation ; sinon Opus medium (cx.sh refuse `executant` si la consigne est visuelle) |
+| relecteur, analyste | gpt-6.2-sol medium, read-only |
+| chasseur-erreurs, securite-web, seo | gpt-6.2-sol medium, read-only (texte des agents Claude du même nom) |
+| secours | gpt-6.3-astra high, read-only, jamais xhigh (anciens noms `architecte` et `enqueteur` acceptés) |
+Code = 6.2-sol (23/12) ; passer à `gpt-6.3-sol` le jour où `~/.codex/models_cache.json` le liste. Discipline de Codex installée dans `~/.codex/AGENTS.md`.
+
+## Bug qui résiste : l'échelle, puis le secours
+1. Sonnet medium, 2 essais. 2. `architecte` Claude (Opus). 3. Toujours bloqué : **secours**, sans demander à l'utilisateur. Pas d'agent `debug`.
+
+`<depot-pipeline>/outils/cx.sh secours "<consigne>" <dossier>` : UNE passe, un avis en lecture seule. Consigne : but, fichiers, ce qui a été essayé, erreur exacte, ce qui sera vérifié, ce qu'est « fini ». En lecture seule, GPT lit les fichiers mais ne peut pas exécuter Git Bash : ses constats ne sont pas testés. Claude vérifie l'avis dans les lignes citées, puis corrige lui-même ; pas de renvoi en boucle. Testé le 23/12 : ~14 k tokens, moins de 2 min.
+Indisponible ou quota épuisé (code de sortie non nul) : **le dire à l'utilisateur et continuer sans lui**.
 
 ## Usage technique
-- 1 tâche = 1 session `codex exec`, `-m` explicite (défaut config = astra medium). `resume` seulement pour corriger la même tâche.
+- 1 tâche = 1 session `codex exec`, `-m` explicite (le défaut de `~/.codex/config.toml` change : gpt-6.1-sol medium au 23/12). `resume` seulement pour corriger la même tâche.
   Session longue → nouvelle session + court .md (consigne, état, défauts). Un livrable par session. Sous-agents Codex : désactivés.
 - Une seule chaîne de tests à la fois. Commande (Git Bash) :
   `codex exec --skip-git-repo-check -s workspace-write -c 'windows.sandbox="unelevated"' --json "<prompt>" < /dev/null`
   (`codex.cmd`, Node dans `C:/Program Files/nodejs`). Jamais d'identifiants.
 
 ## Tâches visuelles
-**Règle dure (18/10)** : le visuel consomme beaucoup de quota Codex ; **par défaut on ne l'envoie PAS à Codex : Opus ultracode
+**Règle dure (18/10)** : le visuel consomme beaucoup de quota Codex ; **par défaut on ne l'envoie PAS à Codex : Opus medium
 (moins cher, sûr)**. Seulement si l'utilisateur le demande explicitement : toute tâche visuelle (maquette, UI, CSS, logo, animation)
-va alors à `cx.sh visuel` (gpt-6-astra high, écriture), jamais à `executant` (sol low : v5b a fait glisser les chats). Brief dans un
-fichier avec les captures de référence ; `architecte` Codex = lecture seule, il ne peut rien modifier.
+va alors à `cx.sh visuel` (gpt-6.3-astra high, écriture), jamais à `executant` (sol low : un essai a fait glisser des éléments du visuel). Brief dans un
+fichier avec les captures de référence ; `secours` = lecture seule, il ne peut rien modifier.
 Codex en read-only écrit du code visuel sans le voir. Le brief donne : dimensions exactes, zone utile, polices, marges, palette
 (fixer fond ET texte, pas de carte dans une carte), noms exacts des états/props existants, états transitoires à tester, « rendre le
 fichier complet ». Boucle : Codex écrit → Claude applique + capture → défauts renvoyés à Codex. Tâche bornée (1 fichier) ≈ 4 min.
 Normaliser les CRLF en fin. Images : skill `prompts-chatgpt-images`, validation de l'utilisateur avant de figer.
 
 ## Quota (OpenAI Plus)
-- Fenêtres 5 h et hebdo partagées entre CLI, appli, Work, agents (le chat normal est à part). l'utilisateur utilise Codex aussi : mesurer en relatif.
+- Fenêtres 5 h et hebdo partagées entre CLI, appli, Work, agents (le chat normal est à part). L'utilisateur utilise Codex aussi : mesurer en relatif.
 - **Sonde fraîche** (`codex exec` d'une ligne) avant de lire une jauge (une sonde périmée a donné 99 % à tort). Budget +25 points
   depuis la jauge fraîche ; +10 à +12 pour un simple test. Équilibrer Claude/Codex si écart > 15 points.
 - **Calibrage** : en fin de session « hard », viser ~10 % restant côté OpenAI (ni 0 %, ni 50 %).

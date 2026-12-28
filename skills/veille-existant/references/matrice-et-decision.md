@@ -1,6 +1,6 @@
 # Matrice, tri, recalcul et décision
 
-Quand la lire : en mode tri de `veilleur`, ou à chaque fois que l'utilisateur ajoute, retire ou assouplit une contrainte.
+Quand la lire : au tri (fait par le fil principal), ou à chaque fois que l'utilisateur ajoute, retire ou assouplit une contrainte.
 
 ## Matrice (calculée depuis les fichiers d'options, sans web)
 - Lignes = TOUTES les options (y compris [FOLLE] et écartées) ; colonnes = contraintes ; case = ok / viole / ? (+ valeur courte : « Ø6 », « 12 € »).

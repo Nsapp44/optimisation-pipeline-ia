@@ -26,6 +26,10 @@ REASON = ("Chantier d'interface : pas de rapport de comparaison à la maquette "
           "cite DERNIERE_VERSION.md, liste les écarts (même vides).")
 FIN = " Sinon dis explicitement « vérification non faite » et pourquoi."
 IGNORE = {"node_modules", ".git"}
+EXT_VISUEL = (".html", ".css", ".qss", ".ui", ".png", ".svg", ".js", ".jsx", ".ts", ".tsx",
+              ".jpg", ".jpeg", ".blend", ".pptx", ".pdf", ".mp4")
+RE_UI_PY = re.compile(r"^[ \t]*(?:from[ \t]+|import[ \t]+(?:[\w.]+(?:[ \t]+as[ \t]+\w+)?[ \t]*,[ \t]*)*)"
+                      r"(?:PySide\d?|PyQt\d?|[Tt]kinter)\b", re.M)
 HOOKS = os.path.join(os.path.expanduser("~"), ".claude", "hooks")
 REASON_ECART = ("Chantier d'interface : rapport avec écart(s) non résolu(s) "
                 "(ligne ECART dans le rapport). Corrige les écarts ou relance la comparaison.")
@@ -65,6 +69,35 @@ def chantier_code(cwd):
     return None
 
 
+def _py_interface(path):
+    """Le .py importe-t-il PySide / PyQt / tkinter ? (64 Ko lus au plus ; illisible : oui)."""
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            return bool(RE_UI_PY.search(f.read(65536)))
+    except OSError:
+        return True
+
+
+def indice_visuel(d, dv):
+    """Un DERNIERE_VERSION.md seul (sans dossier maquette a cote) : y a-t-il du visuel ?"""
+    try:
+        with open(dv, encoding="utf-8", errors="replace") as f:
+            txt = norm(f.read())
+    except OSError:
+        return True
+    if any(m in txt for m in ("maquette", "ecran", "rendu", "visuel", "couleur")):
+        return True
+    for root, dirs, files in os.walk(d):
+        dirs[:] = [x for x in dirs if x not in IGNORE]
+        if any(x.lower().startswith("maquette") for x in dirs) or \
+                any(n.lower().endswith(EXT_VISUEL) for n in files) or \
+                any(n.lower().endswith(".py") and _py_interface(os.path.join(root, n)) for n in files):
+            return True
+        if root.count(os.sep) - d.count(os.sep) >= 3:
+            dirs[:] = []
+    return False
+
+
 def detecte(cwd):
     """Retourne (racines, derniere_version) ou None si pas un chantier d'interface."""
     cc = chantier_code(cwd)
@@ -83,6 +116,8 @@ def detecte(cwd):
         except OSError:
             pass
         if dv or racines:
+            if not racines and not indice_visuel(d, dv):
+                return None
             if dv:
                 racines.insert(0, d)
             return list(dict.fromkeys(racines)) or [d], dv

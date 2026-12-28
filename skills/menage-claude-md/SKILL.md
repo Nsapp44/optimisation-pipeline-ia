@@ -10,7 +10,7 @@ description: Réduire le CLAUDE.md d'un projet sous ~15 Ko sans rien perdre (dé
 But : CLAUDE.md ≤ 15 Ko (≈ 150 lignes de 100 caractères), relu à chaque message ; **rien de perdu**.
 
 1. Pas pendant qu'un workflow ou un agent écrit dans le fichier : attendre sa fin.
-2. Lancer l'agent **`architecte`** (le seul agent Opus) avec la recette ci-dessous (le tri demande du jugement : une décision
+2. Lancer l'agent **`architecte`** (Opus) avec la recette ci-dessous (le tri demande du jugement : une décision
    de l'utilisateur perdue coûte cher). Lui donner le chemin du CLAUDE.md et les docs existantes du projet.
 3. Relire son résultat (diff) moi-même, puis dire en une ligne à l'utilisateur : avant / après (Ko) et où est parti le reste.
 

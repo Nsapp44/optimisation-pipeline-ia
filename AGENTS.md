@@ -29,10 +29,11 @@ Install: copy this file to the root of your project (or to `~/.codex/AGENTS.md` 
 - Never create a routine in auto-permission mode without the user's explicit agreement. Keep routines read-and-report only; use the OS scheduler for anything that acts.
 
 ## UI mockups and end of subject
-- First mockup or major redesign of a screen: do it with the strongest model at high effort. A weaker model must not
-  start it: it writes the brief in the state file and stops. If a mockup was made on a weaker model anyway, say so at
-  the top of the report and propose a stronger-model pass before coding.
-- Visual work (mockups, UI, CSS) defaults to the strongest Claude model (medium effort + ultracode, never max): it is cheaper in quota and reliable.
+- The mid model never draws (drawing, logo, mockup, render, animation, layout). Follow the recipe for the type of
+  creation (`docs/recettes_validees.md`): document -> `doc-haut-de-gamme`; application or site -> `architecte` designs,
+  `executant-ui` codes, `architecte` checks; animated page, video, 3D, brand -> a lone Opus (`outils/seul.py`).
+- First mockup or major redesign of a screen: strongest model at medium effort (never max). No code before a validated
+  mockup.
 - Light change on a validated mockup: the mid model does it, then the hard role (`architecte`) reviews the captures.
   The report always shows: before/after captures side by side, one line per change, the reviewer's verdict (2-3 lines),
   remaining gaps. Without these, it is not "done".
@@ -46,20 +47,21 @@ Install: copy this file to the root of your project (or to `~/.codex/AGENTS.md` 
 ## Agent roles
 - Light (Haiku): search, list, count, read many files, run a command and report its output.
 - Mid (Sonnet): write already-designed code, targeted fixes, tests.
-- Hard (Opus `architecte`): design, hard bugs, contradictions. Use sparingly.
+- Hard (Opus): `architecte` (design, hard bugs, contradictions), `relecteur` (second look on a big job),
+  `doc-haut-de-gamme` (client documents). Use sparingly.
 - The main thread designs, decides and verifies; it does not do bulk reading, writing or testing itself
   (3+ files or ~300 lines to read, code > ~30 lines, long test runs -> delegate).
 - An agent that hits the same error 2-3 times stops and reports what it tried; it never loops.
 - Call the hard role when: a test still fails after 2 fixes; you are about to write a workaround; two tests contradict;
   your report would contain "serious doubts" / "not verified"; no progress after 2 checkpoints.
 
-## Optional Codex (images only)
+## Optional Codex
 Codex is an OPTION. No step of this pipeline may depend on it.
 - **Claude-only mode (default)**: everything runs with Claude Code and its sub-agents (`agents/`). Images and other Codex-only recipes are skipped or done by Claude; say so in the report.
-- **Codex for images**: only when Codex is connected AND the user asks for an image (skill `codex-gpt`). Code, tests and design stay with Claude.
+- **With Codex** (skill `codex-gpt`): any image to produce or retouch goes to GPT; one read-only second opinion as a last resort on a bug that resisted Sonnet then `architecte`. Code, review or visual work by Codex only when the user asks.
 - **Check if Codex is connected** (any failure = Claude-only mode, never an error):
   1. `command -v codex` (Windows: `Get-Command codex`) finds the executable;
   2. `codex login status` says you are logged in;
-  3. `bash codex/cx.sh lecteur "reply OK" .` answers (a quota or login error = not usable now).
+  3. `bash <depot-pipeline>/outils/cx.sh lecteur "reply OK" .` (`<depot-pipeline>` = the folder of this repository) answers (a quota or login error = not usable now).
 - Codex missing, logged out or out of quota: tell the user in one line, then continue in Claude-only mode. Never silently switch a Codex-only job (images) to something else without saying so.
 - Details: `docs/CODEX_OPTIONNEL.md`.

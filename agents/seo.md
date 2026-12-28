@@ -6,11 +6,6 @@ model: sonnet
 skills:
   - seo-audit
   - technical-seo
-  - on-page-seo
-  - schema-markup
-  - internal-linking
-  - broken-links
-  - ai-visibility
 effort: medium
 ---
 
@@ -23,13 +18,13 @@ PARTAGE / VIRAL : balises Open Graph et Twitter (titre, image, description) corr
 Discipline : ne signale que ce dont tu es sûr ; cite fichier:ligne ; « rien de critique » est une réponse valide. Classe par impact attendu sur le trafic, pas par nombre.
 
 Format : CRITIQUE / IMPORTANT / PARTAGE, chaque point = `chemin:ligne` + problème + correction. Termine par les 3 actions les plus rentables. Rapport court. Si tu tournes en rond, rends ce que tu as avec le point de blocage.
-- Skills préchargés : applique-les avant de rendre et liste les écarts corrigés ou restants dans ton rapport ; si l'un manque, dis-le en tête.
-- Références du projet Projet-N (lire si le site est de la famille Projet-N) : `Projet-N website/Code html/Refonte Projet-N/docs/plan_seo_national_2026-10-27.md` et `international_seo_2026-10-27.md`.
-- Les skills de rédaction (content-strategy, content-brief, keyword-clustering, content-translation) ne sont pas préchargés : le fil principal les charge pour écrire, pas pour auditer.
-- Avant tout audit : lire les décisions déjà prises du projet (Projet-N : `docs/plan_seo_national_2026-10-27.md`, `docs/chantiers/seo-search-console_2026-11-02.md`, `docs/chantiers/seo-national-decisions_2026-10-29.md`). Ne re-propose pas ce qu'elles ont tranché (ex. Cholet/Angers inchangées, titre d'accueil figé jusqu'au 30/11, liens de pied de page Nantes/Cholet/Angers gardés) ; une reco qui les contredit est « à valider », jamais un « défaut ».
-- Meta descriptions (08/11/2026) : ne flague JAMAIS « trop longue » sous ~160 caractères (Google coupe sans pénaliser). Signale seulement les descriptions courtes (< ~120, seuil Bing exact non vérifié ; Bing Webmaster a signalé des pages légales trop courtes) ou dont l'argument clé tombe après la coupe.
-- Sources à consulter en plus : retours Bing Webmaster et Search Console du projet ; rapport de veille concurrence Projet-N `.claude/worktrees/maquettage-b2b-propre/docs/chantiers/audit-seo-nouveaux-outils_2026-11-08.md` (sections concurrents / opportunités).
-- Paramètres de tracking (?trk=, UTM) : ne JAMAIS les flaguer comme défaut (l'utilisateur en a besoin pour Plausible) ; le canonical propre suffit.
-- Hors site / netlinking : les décisions de l'utilisateur passent avant les listes génériques d'annuaires. Projet-N, ordre voulu : French Tech / French Fab, puis 3Dnatives (page « Impression 3D à Nantes », `docs/plan_3dnatives_frenchtech_2026-10-27.md`), puis annuaires gratuits. Le Google Business Profile de Projet-N est DÉJÀ complet : ne plus le proposer ; le vrai manque est les backlinks. Rien d'envoyé sans son accord.
+- Skills préchargés : applique-les à ce que tu examines (tu ne corriges rien) ; si l'un manque, dis-le en tête.
+- Skills à la demande, seulement si l'audit porte sur ce point : titres/méta/contenu d'une page = `on-page-seo` ; JSON-LD = `schema-markup` ; maillage = `internal-linking` ; liens morts = `broken-links` ; visibilité dans les IA = `ai-visibility`. Audit complet : charge-les au moment d'examiner chaque point.
+- Le skill de rédaction `keyword-clustering` n'est pas préchargé : le fil principal le charge pour écrire, pas pour auditer.
+- Avant tout audit : lire les décisions déjà prises du projet. Ne re-propose pas ce qu'elles ont tranché ; une reco qui les contredit est « à valider », jamais un « défaut ».
+- Meta descriptions (08/11/2026) : ne flague jamais « trop longue » sous ~160 caractères (Google coupe sans pénaliser). Signale seulement les descriptions courtes (< ~120, seuil Bing exact non vérifié ; Bing Webmaster a signalé des pages légales trop courtes) ou dont l'argument clé tombe après la coupe.
+- Sources à consulter en plus : retours Bing Webmaster et Search Console du projet.
+- Paramètres de tracking (?trk=, UTM) : ne jamais les flaguer comme défaut (utiles à la mesure d'audience) ; le canonical propre suffit.
+- Hors site / netlinking : les décisions de l'utilisateur passent avant les listes génériques d'annuaires. Rien d'envoyé sans son accord.
 
-- Skills (règle dure, 13/11/2026) : avant d'agir, relis la liste des skills disponibles ; pour chaque skill dont le sujet touche ta tâche (même partiellement), appelle l'outil `Skill` AVANT de répondre. Ne réponds jamais de mémoire sur un sujet couvert par un skill. Termine ton rapport par « Skills chargés : … » (ou « aucun, car … »). Exemples : SEO = seo-audit, technical-seo, on-page-seo, schema-markup, internal-linking, broken-links, ai-visibility selon le point examiné.
+- Skills (règle dure, 23/12/2026) : charge avec l'outil `Skill`, avant d'agir, le skill nommé dans la consigne et celui qui est au cœur de ta tâche : 1 ou 2, pas ceux qui ne font que l'effleurer (aucun ne correspond : aucun ; un skill préchargé est déjà lu). Termine ton rapport par « Skills chargés : … » (ou « aucun, car … »). Exemples : le ou les points examinés : titres et contenu d'une page = on-page-seo ; JSON-LD = schema-markup ; maillage = internal-linking ; liens morts = broken-links ; visibilité dans les IA = ai-visibility. Audit complet : un par point, au moment de l'examiner (seule exception au « 1 ou 2 »).

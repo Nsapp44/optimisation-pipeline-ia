@@ -12,6 +12,7 @@ Obligatoire avant « fini » sur tout écran, page ou composant modifié. Lire s
 | Appli / maquette Qt (PySide6) : capturer, mode sombre, mesurer | `qt.md` | scripts de capture du projet |
 | Comparer un rendu à la maquette validée (web ou Qt) | `pixel.md` | `verif_pixel.py`, `capture_pw.cjs` |
 | Page web : mobile / tablette / desktop | `responsive.md` | navigateur intégré |
+| Web : couleurs écrites en dur au lieu des variables du kit | (aucun) | `python ~/.claude/skills/verif-ecran/couleurs_hors_variables.py <dossier source> [--tolere "#fff"] [--js]` |
 
 ## Règles communes
 

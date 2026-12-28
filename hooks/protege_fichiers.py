@@ -1,8 +1,8 @@
 """Hook PreToolUse : garde-fou sans coût de contexte.
 
 - refuse l'écriture / édition d'un fichier .env (sauf .env.example / .env.sample) ;
-- demande confirmation avant une suppression récursive (rm -r, Remove-Item -Recurse, rmdir /s, del /s).
-Entrée : JSON sur stdin. Sortie : JSON permissionDecision (deny / ask) ou rien (laisser passer).
+- refuse net, sans attendre un clic, une suppression récursive (rm -r, Remove-Item -Recurse, rmdir /s, del /s).
+Entrée : JSON sur stdin. Sortie : JSON permissionDecision (deny) ou rien (laisser passer).
 """
 import json
 import os
@@ -50,7 +50,8 @@ def main():
         if ECRIT_ENV.search(cmd):
             decision("deny", "Écriture dans un fichier .env bloquée par le garde-fou (secrets). À faire par l'utilisateur.")
         if RM_RECURSIF.search(cmd):
-            decision("ask", "Suppression récursive détectée : confirmer avant d'exécuter.")
+            decision("deny", "Suppression de dossier refusée par le garde-fou (accord de l'utilisateur, 24/12/2026) : ne pas la refaire autrement. "
+                     "Laisser le dossier, l'ajouter à la liste à supprimer du SUIVI, continuer le travail. L'utilisateur la lance lui-même.")
 
 
 main()

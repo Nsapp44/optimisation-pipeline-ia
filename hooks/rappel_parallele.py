@@ -29,8 +29,9 @@ def main():
     if data.get("tool_name") not in (None, "", "Agent", "Task"):
         return
     cwd = data.get("cwd") or os.getcwd()
-    suivi = os.path.join(cwd, "SUIVI.md")
-    if not os.path.isfile(suivi):
+    from suivi_courant import suivi_courant
+    suivi = suivi_courant(cwd)
+    if not suivi:
         return
     n = compte(suivi)
     if n >= 2:

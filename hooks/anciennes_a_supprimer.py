@@ -7,16 +7,15 @@ import os
 import re
 import sys
 
+from suivi_courant import suivi_courant
+
 try:
     data = json.load(sys.stdin)
 except Exception:
     sys.exit(0)
 
 cwd = data.get("cwd") or os.getcwd()
-for nom in ("SUIVI.md", os.path.join("docs", "SUIVI.md")):
-    chemin = os.path.join(cwd, nom)
-    if not os.path.isfile(chemin):
-        continue
+for chemin in filter(None, [suivi_courant(cwd)]):
     try:
         texte = open(chemin, encoding="utf-8", errors="replace").read()
     except OSError:
@@ -31,7 +30,7 @@ for nom in ("SUIVI.md", os.path.join("docs", "SUIVI.md")):
         ids += re.findall(r"local_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", ligne)
     ids = sorted(set(ids))
     if ids:
-        msg = ("SUIVI.md > Conversations a supprimer : " + ", ".join(ids) +
+        msg = (os.path.basename(chemin) + " > Conversations a supprimer : " + ", ".join(ids) +
                ". Si la ligne du SUIVI dit bien a supprimer (sinon ne touche a rien), supprime-les maintenant (UNE carte `delete_session`, ids complets ; 'not found' = deja faite ; "
                "'still working' = reessaie au tour suivant), sauf si l'utilisateur a dit de n'y pas toucher. Puis vide la ligne du SUIVI.")
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": msg}}))

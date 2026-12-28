@@ -26,4 +26,4 @@ Acheter / détourner d'un autre domaine / fabriquer / se passer de la fonction /
 ## Qualité
 - 5-8 pistes minimum par sous-fonction quand elles existent ; moins = justifier.
 - Pas de doublon déguisé : même produit chez 3 vendeurs = une option, 3 liens.
-- Les pièces retenues alimentent la nomenclature « acheté / fabriqué » du SUIVI ; pour la CAO, leurs cotes réelles font autorité (`cao-depuis-image`, phase A-ter).
+- Les pièces retenues alimentent la nomenclature « acheté / fabriqué » du SUIVI ; pour la CAO, leurs cotes réelles font autorité.

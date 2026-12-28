@@ -195,7 +195,7 @@ FORCE_RE = re.compile(r"(^|\s)(-f|--force\S*|--mirror|--delete|-d|--prune)(\s|$)
 
 def only_sauvegarde(cmd):
     """Vrai si chaque git push de la commande va vers le remote sauvegarde, sans forcer
-    (l'utilisateur 11/12 : en privé, autorisé une fois pour toutes ; prod/origin/forcé restent demandés)."""
+    (11/12 : en privé, autorisé une fois pour toutes ; prod/origin/forcé restent demandés)."""
     found = False
     for seg in re.split(r"&&|\|\||[;&|\n]", cmd):
         if QUOTE_START_RE.match(seg):

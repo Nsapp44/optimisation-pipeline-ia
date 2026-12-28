@@ -5,11 +5,11 @@ description: "À appeler DÈS que l'utilisateur annonce un projet à faire avec 
 
 # Veille de l'existant (idéation large, puis tri par contraintes)
 
-l'utilisateur veut des propositions TRÈS LARGES, jamais 2-3 trucs. On cherche tout ce qui existe et tout ce qu'on peut faire, PUIS on tranche selon ses contraintes (il en ajoute, en retire, « finalement on peut utiliser ça »).
+L'utilisateur veut des propositions TRÈS LARGES, jamais 2-3 trucs. On cherche tout ce qui existe et tout ce qu'on peut faire, PUIS on tranche selon ses contraintes (il en ajoute, en retire, « finalement on peut utiliser ça »).
 
 ## Règles dures
 1. Reformule le projet et chaque contrainte en UNE ligne. Liste les **sous-fonctions** à sourcer (ex. entraîner, alimenter, percevoir, fixer), y compris celles qu'il n'a pas citées.
-2. Veille avant toute proposition. Le fil principal découpe en sous-fonctions, lance les agents `veilleur` EN PARALLÈLE (un appel = UNE sous-fonction, mode veille ; modes cadrage et tri aussi), ouvre le pop-up et tient le SUIVI : un sous-agent ne lance pas d'agents et n'ouvre pas de pop-up. `chercheur-web` reste pour les recherches ponctuelles. 15 recherches mini par lot. Le fil principal ne fait pas de recherche web lui-même.
+2. Veille avant toute proposition. Le fil principal découpe en sous-fonctions, lance des `chercheur-web` EN PARALLÈLE (un appel = UNE sous-fonction ; consigne « mode veille » : `references/lots-et-sources.md`), écrit leurs tableaux dans le dossier de veille, fait lui-même le cadrage et le tri, ouvre le pop-up et tient le SUIVI. `chercheur-web` n'a ni lecture ni écriture de fichiers : tout ce qu'il doit savoir est dans la consigne, et son message final est le tableau. 5 à 8 recherches par lot, davantage seulement si ça ne converge pas. Le fil principal ne fait pas de recherche web lui-même.
 3. Rendu : tableau large par sous-fonction, 5-8 pistes minimum quand elles existent, folles/hors contraintes incluses mais marquées comme telles. Chercher aussi les APPROCHES alternatives (fabriquer, détourner, autre principe), pas seulement des produits.
 4. Matrice options x contraintes ; quand l'utilisateur change les contraintes, recalcule SANS refaire la recherche. Garde les écartées et la raison.
 5. Décision : pop-up `AskUserQuestion`, recommandation en premier. Décision + écartées vont dans le SUIVI du chantier (nomenclature acheté / fabriqué).
@@ -18,12 +18,11 @@ l'utilisateur veut des propositions TRÈS LARGES, jamais 2-3 trucs. On cherche t
 ## Lire selon la tâche
 | Si la tâche touche… | Lis (chemin absolu) |
 |---|---|
-| Cadrage (bête à cornes, fonctions), brief aux `veilleur` : lots, sources (GitHub, GitLab, PyPI/npm, boutiques, CAO, annuaires de skills), formulation | `~/.claude/skills/veille-existant/references/lots-et-sources.md` |
+| Cadrage (bête à cornes, fonctions), consigne « mode veille » aux `chercheur-web` : lots, sources (GitHub, GitLab, PyPI/npm, boutiques, CAO, annuaires de skills), formulation | `~/.claude/skills/veille-existant/references/lots-et-sources.md` |
 | Colonnes du tableau d'options, marquage folle / NON VÉRIFIÉ, licences | `~/.claude/skills/veille-existant/references/tableau-options.md` |
 | Matrice options x contraintes, recalcul, options écartées, pop-up, SUIVI | `~/.claude/skills/veille-existant/references/matrice-et-decision.md` |
 
 ## Frontière avec l'existant
 - `ideation` : intention FLOUE et visuelle (motif, logo, ambiance), 2-3 pistes à regarder. Ici : projet avec contraintes, inventaire exhaustif de l'existant.
-- `research-synthesis` : synthétise des retours d'utilisateurs. Ici : sourcer produits, fichiers, méthodes.
-- `cao-depuis-image` (phase A-ter, jouée seulement si le périmètre choisi est (c) intégration complète, voir son `references/perimetre.md`) : renvoie ici pour la méthode de sourcing ; elle garde ses cotes et sa suite CAO.
-- Modélisation = Opus (`modeleur-*`, `architecte`) ; les agents Sonnet de veille ne modélisent pas.
+- Synthèse de retours d'utilisateurs : pas ici. Ici : sourcer produits, fichiers, méthodes.
+- Modélisation = Opus seul lancé par le fil principal (`<depot-pipeline>/outils/seul.py`) pour Blender, `architecte` pour la CAO ; les agents Sonnet de veille ne modélisent pas.

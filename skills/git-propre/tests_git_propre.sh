@@ -2,7 +2,7 @@
 # tests_git_propre.sh : rejoue tous les cas de git_propre.py sur des dépôts jetables.
 # Usage (Git Bash) : bash ~/.claude/skills/git-propre/tests_git_propre.sh
 # Code de sortie : 0 = tous les cas passent ; 1 = au moins un échec.
-PY="${PY:-C:/Python314/python.exe}"
+PY="${PY:-python}"
 D="$(cd "$(dirname "$0")" && pwd)"; D="$(cygpath -m "$D" 2>/dev/null || echo "$D")"
 S="$D/git_propre.py"
 T="$(mktemp -d)/git_propre_tests"

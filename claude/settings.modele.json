@@ -1,46 +1,181 @@
 {
   "model": "sonnet",
-  "advisorModel": "fable",
-  "autoCompactWindow": 160000,
-  "workflowSizeGuideline": "small",
   "modelSettings": {
-    "claude-opus-5-6":   { "effortLevel": "medium" },
-    "claude-sonnet-5-6": { "effortLevel": "medium" }
+    "claude-opus-5-6": {
+      "effortLevel": "medium"
+    },
+    "claude-sonnet-5-6": {
+      "effortLevel": "medium"
+    }
   },
-  "env": { "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1", "BASH_MAX_OUTPUT_LENGTH": "15000" },
+  "autoCompactWindow": 200000,
+  "subagentPromptCacheTtl": "1h",
+  "enableWorkflows": true,
+  "workflowSizeGuideline": "small",
+  "env": {
+    "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1",
+    "BASH_MAX_OUTPUT_LENGTH": "15000"
+  },
   "permissions": {
-    "allow": ["Bash(git add:*)","Bash(git commit:*)","Bash(git push sauvegarde:*)"],
-    "ask": ["Bash(git push prod:*)","Bash(git push origin:*)","Bash(git push --force:*)","Bash(git push -f:*)"],
-    "deny": ["CronCreate","CronDelete","CronList","RemoteTrigger","PushNotification",
-    "NotebookEdit","EnterWorktree","ExitWorktree",
-    "Agent(general-purpose)","Agent(claude)","Agent(Plan)"] },
-  "statusLine": { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/conso_5h.py\"" },
+    "deny": [
+      "CronCreate",
+      "CronDelete",
+      "CronList",
+      "RemoteTrigger",
+      "PushNotification",
+      "NotebookEdit",
+      "EnterWorktree",
+      "ExitWorktree",
+      "Agent(general-purpose)",
+      "Agent(claude)",
+      "Agent(Plan)"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "\"<python.exe>\" \"<…>/.claude/hooks/conso_5h.py\""
+  },
   "hooks": {
-    "UserPromptSubmit": [ { "hooks": [
-      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/claude_md_taille.py\"", "timeout": 5 },
-      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/suivi_taille.py\"", "timeout": 5 },
-      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/boucle_compact.py\"", "timeout": 5 },
-      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/journal_messages.py\"", "timeout": 5 },
-      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/anciennes_a_supprimer.py\"", "timeout": 5 },
-      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/finir_la_file.py\"", "timeout": 5 },
-      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/rappel_valide.py\"", "timeout": 5 } ] } ],
-    "SessionStart": [ { "hooks": [
-      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/rangement_fille.py\"", "timeout": 5 },
-      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/etat_git.py\"", "timeout": 10 } ] },
-      { "matcher": "compact", "hooks": [
-      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/journal_messages.py\"", "timeout": 5 } ] } ],
-    "PreCompact": [ { "hooks": [
-      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/memoire_methodes.py\"", "timeout": 5 } ] } ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"<python.exe>\" \"<…>/.claude/hooks/claude_md_taille.py\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "\"<python.exe>\" \"<…>/.claude/hooks/suivi_taille.py\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "\"<python.exe>\" \"<…>/.claude/hooks/boucle_compact.py\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "\"<python.exe>\" \"<…>/.claude/hooks/anciennes_a_supprimer.py\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "\"<python.exe>\" \"<…>/.claude/hooks/finir_la_file.py\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "\"<python.exe>\" \"<…>/.claude/hooks/journal_messages.py\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "\"<python.exe>\" \"<…>/.claude/hooks/rappel_valide.py\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "\"<python.exe>\" \"<…>/.claude/hooks/rappel_visuel.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"<python.exe>\" \"<…>/.claude/hooks/rangement_fille.py\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "\"<python.exe>\" \"<…>/.claude/hooks/etat_git.py\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"<python.exe>\" \"<…>/.claude/hooks/journal_messages.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
-      { "matcher": "Write|Edit|MultiEdit|Bash|PowerShell", "hooks": [
-        { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/protege_fichiers.py\"", "timeout": 5 } ] },
-      { "matcher": "Bash|PowerShell|mcp__ccd_session_mgmt__delete_session|mcp__ccd_session_mgmt__archive_session|mcp__ccd_host__clean_up_worktrees|mcp__ccd_host__discard_kept_worktree", "hooks": [
-        { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/garde_worktree.py\"", "timeout": 30 } ] },
-      { "matcher": "Agent", "hooks": [
-        { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/rappel_parallele.py\"", "timeout": 10 } ] } ],
-    "Stop": [ { "hooks": [
-      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/fini_sans_rapport.py\"", "timeout": 5 },
-      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/git_fin_tour.py\"", "timeout": 8 },
-      { "type": "command", "command": "\"<python>\" \"<home>/.claude/hooks/finir_la_file.py\"", "timeout": 5 } ] } ]
+      {
+        "matcher": "Bash|PowerShell|mcp__ccd_session_mgmt__delete_session|mcp__ccd_session_mgmt__archive_session|mcp__ccd_host__clean_up_worktrees|mcp__ccd_host__discard_kept_worktree",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"<python.exe>\" \"<…>/.claude/hooks/garde_worktree.py\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"<python.exe>\" \"<…>/.claude/hooks/rappel_parallele.py\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"<python.exe>\" \"<…>/.claude/hooks/protege_fichiers.py\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "\"<python.exe>\" \"<…>/.claude/hooks/garde_creation.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"<python.exe>\" \"<…>/.claude/hooks/fini_sans_rapport.py\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "\"<python.exe>\" \"<…>/.claude/hooks/git_fin_tour.py\"",
+            "timeout": 8
+          },
+          {
+            "type": "command",
+            "command": "\"<python.exe>\" \"<…>/.claude/hooks/finir_la_file.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"<python.exe>\" \"<…>/.claude/hooks/memoire_methodes.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
   }
 }

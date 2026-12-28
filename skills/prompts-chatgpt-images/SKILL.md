@@ -6,7 +6,6 @@ description: "Écrire ou corriger des prompts d'images (coupes, vues orthographi
 # Prompts d'images (ChatGPT / Nano Banana) pour un produit à modéliser
 
 But : obtenir des images **lisibles comme des plans** (coupe, vues orthographiques), cohérentes, pour modéliser ensuite.
-Projet d'origine : Di'lib'kette (son `DESIGN.md` n'est plus sur ce PC).
 
 ## Premier envoi (demande « écris-moi les prompts »)
 - La réponse contient **UN seul prompt, la coupe de profil**, en anglais. Ne nomme ni ne résume aucune autre vue : écris

@@ -49,6 +49,6 @@ print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "a
     "pour tenir sous le seuil). Compacter encore ne sert a rien. Ne pose AUCUNE question : reecris SUIVI.md "
     "propre si ce n'est pas fait, puis, SI ce tour vient d'un message ecrit par l'utilisateur, FAIS la passation toi-meme (skill `passation`, mode autonome, sans pop-up) et continue "
     "dans la nouvelle conversation (une ligne a l'utilisateur apres coup). SI le tour vient d'une notification d'agent, d'un hook, d'une autre session "
-    "ou d'un reveil, l'app refuse start_session : ne le tente pas, fais le commit local de SUIVI.md et dis seulement "
-    "'passation prete, reponds-moi un mot pour que je la lance', PUIS CONTINUE le travail (l'utilisateur peut etre absent, ex. nuit entiere : la compaction et SUIVI.md suffisent, ne t'arrete pas).")}}))
+    "ou d'un reveil, l'app refuse start_session : ne le tente pas en user_asked, fais le commit local de SUIVI.md et propose UNE carte "
+    "(initiation own_initiative, skill `passation` section 5), PUIS CONTINUE le travail (l'utilisateur peut etre absent, ex. nuit entiere : la compaction et SUIVI.md suffisent, ne t'arrete pas).")}}))
 sys.exit(0)
