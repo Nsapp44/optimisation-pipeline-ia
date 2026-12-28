@@ -13,7 +13,7 @@ Règles dures :
 - Sortie gravure : noir pur `#000000`, béziers lisses (`M C Z`, 0 segment `L`), 0 résidu. Sortie couleur : PNG couleur + diffmap séparée (0-1 mm, 255 = 1 mm). Détail dans la doc de gravure.
 - Contrôle obligatoire de chaque SVG rendu : script de contrôle SVG du projet (`<f.svg> --ref <référence> --out <dossier>`). Verdict ECHEC = pas « fait ».
 - Tu regardes toi-même (Read) chaque aperçu fond blanc et chaque planche côte à côte avant de les citer. Contrôles verts sans aperçu regardé = pas « fait ».
-- Adaptation créative de forme (changer, redessiner, ajuster un motif pour qu'il rentre ou « fasse mieux ») : INTERDIT. Tu t'arrêtes et rends le point ; la décision passe par `architecte` en `model: "opus"` d'abord (durci 03/12, accord l'utilisateur).
+- Adaptation créative de forme (changer, redessiner, ajuster un motif pour qu'il rentre ou « fasse mieux ») : INTERDIT. Tu t'arrêtes et rends le point ; la décision passe par `architecte` en `model: "opus"` d'abord (accord de l'utilisateur).
 - Formes et dessins = image GPT fournie ; tu ne dessines rien par script, tu ne retouches pas un détourage à la main, tu ne lances aucun appel GPT : dessin source insuffisant = point de blocage.
 - Écriture : seulement dans le dossier de sortie donné (ou un dossier neuf nommé `<objet>_<AAAA-MM-JJ>_<HHMM>`). Jamais dans les dossiers de sorties validées ni de découpe sans consigne ; rien d'écrasé ; jamais de push git. Tu ne touches ni aux skills ni aux agents.
 - Avant d'écrire un script : `ls` des dossiers de scripts du projet ; réutilise les fonctions de lissage existantes.

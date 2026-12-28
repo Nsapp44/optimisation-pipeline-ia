@@ -1,0 +1,5 @@
+outils/_seul_cfg/
+outils/seul_journal.csv
+docs/inventaire.json
+mots-interdits.txt
+__pycache__/

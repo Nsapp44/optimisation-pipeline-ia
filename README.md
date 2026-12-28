@@ -225,7 +225,7 @@ Hooks live in [`hooks/`](hooks/) and are registered in [`claude/settings.modele.
 | `conso_5h` | statusLine | The status line: 5-hour and 7-day usage, no network, no tokens. |
 | `etat_git` | SessionStart | Injects a short git state. |
 | `finir_la_file` | UserPromptSubmit + Stop | **Blocks** a turn that ends on an announcement while the queue still holds work; Claude may stop with a `FIN : <reason>` line or a pending question. 4 retries max. |
-| `fini_sans_rapport` | Stop | **Blocks** a "done" on an interface task with no comparison proof. Needs your own `hooks/chantiers_ui.txt` (code folder and its `DERNIERE_VERSION.md`), not part of this repository. |
+| `fini_sans_rapport` | Stop | **Blocks** a "done" on an interface task with no comparison proof. Detects an interface project on its own: from the current folder up to 3 parents, it looks for a `DERNIERE_VERSION.md` or a `maquette*` entry (a `DERNIERE_VERSION.md` alone also needs a visual clue). Optional `hooks/chantiers_ui.txt` (code folder and its `DERNIERE_VERSION.md`), not part of this repository. |
 | `garde_creation` | PreToolUse (Write, Edit, Bash, PowerShell) | **Blocks** the main thread from writing more than about 30 lines of a page or SVG in a mockup folder. Agents are not affected. |
 | `garde_worktree` | PreToolUse (Bash, PowerShell, session and worktree tools) | **Blocks** losing unmerged work; asks before pushing anywhere but the private backup, or forcing. |
 | `git_fin_tour` | Stop | Lists files this session changed and did not commit. |
@@ -296,7 +296,7 @@ Details in [the gate](#from-mockup-to-merge) below.
 
 - **Public push = clean scan first.** A push to a *public* repository requires a clean `scan.sh` beforehand; a private backup gets a lighter review. A full security scan is for big jobs (architecture, authentication, payment, or every few months), from the main thread; otherwise the changes are scanned before a production release or a delivery.
 - **Two reviews at the end of a coding job.** `chasseur-erreurs` (silent errors) and `securite-web` run together on the touched files.
-- **Secrets stay out.** The `protege_fichiers` hook refuses `.env` writes and asks before recursive deletes.
+- **Secrets stay out.** The `protege_fichiers` hook refuses `.env` writes and recursive deletes.
 - **Nothing private is published.** This repository went through the same rule before you saw it.
 
 ## The cycle

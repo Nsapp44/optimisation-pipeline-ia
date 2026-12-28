@@ -15,9 +15,9 @@ Sonnet fait l'entretien, puis remplit ces sept lignes. Il TRIE, il n'interprète
 7. **Regarder** : « regarde ton résultat en images et corrige avant de rendre ».
 
 Produit réel en photo, vidéo ou 3D : « l'objet lui-même reste le vrai, attache et détails compris ; tout ce qui l'entoure (décor, formes, papier découpé, transitions) est libre ». Ne plus écrire « ses images restent intactes » : les pages faites avec cette phrase ont donné des blocs de couleur et de grosses lettres.
-Page animée : `--skills animation` possible (les 6 skills d'animation). Un vote pour, un contre : sans skill par défaut.
-3D Blender d'un objet : `--skills blender-methode-fidelite,blender-modelisation-bpy,blender-lumiere-fidelite,blender-textures-relief,blender-analyse-lumieres` conseillé (préféré à l'aveugle, un tirage).
-Durée et plafond : par défaut 40 min et 5 $. Vidéo ou 3D : `--duree 115 --budget 8` (une vidéo réussie a pris 64 min).
+Page animée : `--skills animation` possible (les 6 skills d'animation) ; sans skill par défaut.
+3D Blender d'un objet : `--skills blender-methode-fidelite,blender-modelisation-bpy,blender-lumiere-fidelite,blender-textures-relief,blender-analyse-lumieres` conseillé.
+Durée et plafond : par défaut 40 min et 5 $. Vidéo ou 3D : `--duree 115 --budget 8` (une vidéo peut dépasser une heure).
 
 Jamais dedans : méthode, étapes à suivre, conseil de style, solution imaginée par Sonnet, liste de skills. Une hypothèse de Sonnet s'écrit « pas sûr : … ».
 
@@ -25,4 +25,4 @@ Jamais dedans : méthode, étapes à suivre, conseil de style, solution imaginé
 **Après** : ses retours repartent mot pour mot vers le MÊME Opus (`outils/seul.py --reprendre`).
 **Passer la conversation sur Opus** (pour l'entretien et le tri ; la création part quand même par `seul.py`) : la forme n'est pas trouvée et il faut réagir plusieurs fois (maquette, marque, idée floue), ou deux retours de suite « ce n'est pas ça ».
 
-Mesuré (votes à l'aveugle) : une demande écrite par Sonnet tient la comparaison avec la demande d'origine. Sonnet rédige donc ; pas d'Opus rédacteur en plus.
+Sonnet rédige la demande ; pas d'Opus rédacteur en plus.

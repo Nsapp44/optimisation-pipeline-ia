@@ -5,7 +5,7 @@ Quand la lire : pour concevoir, coder ou relire n'importe quel bouton (y compris
 ## 0. Forme
 Silhouette, coupe, pièce qui bouge, témoin « par défaut », signature : lire `forme-bouton.md` (règles dures, avant tout état).
 
-## 0 bis. Typologie des gestes (règle l'utilisateur 06/12 : bien différencier choisir, agir…)
+## 0 bis. Typologie des gestes (bien différencier choisir, agir…)
 Chaque contrôle annonce son GESTE par sa forme, avant même qu'on lise le libellé. Ne jamais mélanger deux gestes dans une même forme.
 | Geste | Exemples | Forme | Couleur |
 |---|---|---|---|

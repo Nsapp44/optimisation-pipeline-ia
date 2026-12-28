@@ -1,6 +1,6 @@
-# Skill (BROUILLON, non installé) : animation 3D cinématique au scroll, depuis un seul prompt
+# Animation 3D cinématique au scroll, depuis un seul prompt
 
-But : repartir d'une conversation vide, un prompt, et obtenir le résultat en 1 à 3 passes automatiques (10 max), sans conversation de deux jours.
+But : repartir d'une conversation vide, un prompt, et obtenir le résultat par corrections automatiques.
 
 ## Prompt type (ce que l'utilisateur colle)
 « Scène cinématique au scroll : [objet], flottant sur fond de page, page HTML autonome, texte en colonne à gauche, matériaux réalistes CC0, références photo GPT. »
@@ -24,13 +24,10 @@ Règles de page : texte en colonne gauche 34 % (≥900 px), image à droite avec
 - Luminance cible ~0,55 (rendu un peu clair à 0,60-0,64).
 - Ne pas chercher une maquette dans des dossiers de clients privés : appliquer le principe décrit.
 
-## Boucle de passes automatiques
-Passe n : rendu test → portes → lire la planche (une seule fois) → corriger seulement les portes rouges et les écarts à la référence → rendu complet. Arrêt à portes vertes + planche conforme à la référence ; 10 passes max ; coût relevé par `get_usage` à chaque passe.
+## Boucle de correction automatique
+Rendu test → portes → lire la planche (une seule fois) → corriger seulement les portes rouges et les écarts à la référence → rendu complet. Arrêt à portes vertes + planche conforme à la référence ; coût relevé par `get_usage` à chaque tour.
 
-## Coût mesuré
-À viser : 1 conception (architecte) + 1 executant scène + 1 testeur par passe.
-
-## Leçons passe 2-3
+## Leçons de rendu et de page
 - **Fond exact** : le fond rendu doit valoir exactement la couleur de page (#faf6f0) ; appliquer le post (saturation, vignette) sur l'OBJET seulement (masque alpha), sinon rectangle visible. Seul un masque radial ne suffit pas.
 - **Fondu des bords dans le canvas** en plus du masque CSS (ici 12 % côtés, 14 % haut, 6 % bas) ; vérifier en gros plan (45 %), à 65 %, en haut de page et en mobile 375.
 - **Objets réels : photos mesurées d'abord**, jamais inventés (cotes, pince) ; l'utilisateur voit tout de suite la différence. Demander l'enregistrement des captures de référence dans le dossier d'essai dès le départ.

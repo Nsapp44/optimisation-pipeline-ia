@@ -3,7 +3,7 @@
 You are Claude Code. The user cloned this repository and opened you INSIDE the clone, then asked: "Read INSTALL.md and do it."
 Follow the numbered steps below, in order. Talk to the user in the language they use.
 
-Built for Windows with Python 3 and Git Bash; macOS/Linux are not tested, and `outils/seul.py` and `outils/inventaire.ps1` are Windows only. This procedure has been written for Claude Code to execute; test it on a throwaway profile first (CLAUDE_CONFIG_DIR=<empty dir>).
+Built for Windows with Python 3 and Git Bash; macOS/Linux are not tested, and `outils/seul.py` and `outils/inventaire.ps1` are Windows only. Some scripts target `~/.claude` hard-coded, even when `CLAUDE_CONFIG_DIR` is set (hooks such as `conso_5h`, `journal_messages`, `rangement_fille`, `finir_la_file`, `fini_sans_rapport`, `claude_md_taille`; `outils/seul.py`; `outils/inventaire.ps1`). This procedure has been written for Claude Code to execute; test it on a throwaway profile first (CLAUDE_CONFIG_DIR=<empty dir>).
 
 It has not been tested end to end. If a step does not behave as described, stop, tell the user what you saw, and do not improvise destructive workarounds.
 
@@ -77,7 +77,7 @@ Give the user a short summary (counts and the list of conflicts) before copying 
 2. Copy `REPO/agents/*.md` to `CFG/agents/`, each of the 42 `REPO/skills/<name>/` folders listed above (whole folder) to `CFG/skills/<name>/`, `REPO/hooks/*.py` to `CFG/hooks/`, and `REPO/docs/global/*.md` to `CFG/docs/`. Keep the files as they are (LF line endings, do not reformat).
 3. ADD and IDENTICAL items: copy / skip silently. For each CONFLICT: show the diff and propose three choices: keep the existing one, replace it (the old one is already in the backup), or install the repository version under another name (agents/skills: change the `name:` too, hooks: add a `_repo` suffix and register that name in step 4). Apply the user's choice per conflict.
 4. Do not copy `claude/`, `docs/*.md`, `outils/`, `assets/`, `AGENTS.md`, `NOTICE.md` or the root `CLAUDE.md` into `CFG`: they are used from the clone or are documentation.
-5. Fill in the placeholders, **in the copied files under `CFG` only** (never in `REPO`): replace `<depot-pipeline>` with the absolute path of `REPO`, and `<python.exe>` with the Python path of step 1. Then search the copied files for both strings to check none is left.
+5. Fill in the placeholders, **in the copied files under `CFG` only** (never in `REPO`): replace `<depot-pipeline>` with the absolute path of `REPO`, and `<python.exe>` with the Python path of step 1; use forward slashes in both paths (C:/...). Then search the copied files for both strings to check none is left.
 
 ## Step 4 - Register the hooks in settings.json
 
@@ -130,7 +130,7 @@ Tell the user:
 If you (the user) prefer to do it by hand, or the agent cannot:
 
 1. Copy `agents/*.md` into `~/.claude/agents/`, the 42 skill folders listed above into `~/.claude/skills/`, `hooks/*.py` into `~/.claude/hooks/`, and `docs/global/*.md` into `~/.claude/docs/`.
-2. In the copied files, replace `<depot-pipeline>` with the folder of this clone and `<python.exe>` with the absolute path of your Python.
+2. In the copied files, replace `<depot-pipeline>` with the folder of this clone and `<python.exe>` with the absolute path of your Python; use forward slashes in both paths (C:/...).
 3. Open `claude/settings.modele.json` and merge its `hooks` block into your `~/.claude/settings.json` by hand (keep your own hooks; add the entries under `UserPromptSubmit`, `SessionStart`, `PreCompact`, `PreToolUse` and `Stop`). Replace `<python.exe>` with your Python (e.g. `C:/Python312/python.exe`) and `<…>` with your home directory (forward slashes). The other keys (`model`, `modelSettings`, `permissions.deny`, `statusLine`, `env`...) are optional proposals: take only what you want.
 4. Check the JSON is valid (any JSON validator, or `python -c "import json;json.load(open('settings.json'))"`).
 5. Optionally append `claude/CLAUDE.md` to `~/.claude/CLAUDE.md` (with `<depot-pipeline>` replaced).

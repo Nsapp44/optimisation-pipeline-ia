@@ -4,7 +4,7 @@
 Preuves : rapport*.txt / ecart*.png de moins de 6 h (recherche profondeur 3, et dans _verif/
 profondeur 4) ; un rapport contenant une ligne ECART non resolue (hors « ECART : aucun ») ne compte
 pas ; DERNIERE_VERSION.md citant une version validee. verif_composants.py n'est plus appele
-(facultatif, decision l'utilisateur 10/12). Dossiers de code : hooks/chantiers_ui.txt (ou variable
+(facultatif). Dossiers de code : hooks/chantiers_ui.txt (ou variable
 CHANTIERS_UI_TXT), lignes « dossier_code | chemin/DERNIERE_VERSION.md ».
 Echappatoire : dire « vérification non faite ». Anti-boucle : stop_hook_active.
 Rappels NON bloquants (systemMessage, 11/12) : page citee finie sans _verif/<page>/rapport*.txt recent ;

@@ -37,7 +37,7 @@ Pieges (payes sur la machine) :
 - Pieces de revolution (anneau, levres) : motif en coordonnees CYLINDRIQUES (mat_metal_use centre/axe/rayon), jamais une
   projection plane (taches etirees sur les levres, m46 « la texture ne suit pas la forme »).
 - Deux matieres ne lisent jamais la meme carte sauf volonte explicite (mat_metal_depuis_cartes = « la meme rouille que la
-  tole », decision l'utilisateur m45).
+  tole », decision de l'utilisateur).
 - Coordonnees Objet = metres de l'objet : objet a l'echelle 1 (appliquer l'echelle), sinon les tailles de motif changent.
 - mat_verre_sale et mat_tambour_perfore lisent les coordonnees Generated (boite englobante) comme l'original : la taille des
   trous / taches depend de la taille de l'objet (valide pour un tambour de ~0,4 m).

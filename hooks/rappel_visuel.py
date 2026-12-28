@@ -25,7 +25,7 @@ RAPPEL = (
     "6) 3e rejet : passage Opus obligatoire, la session le DIT."
 )
 RAPPEL_DOC = (
-    " 7) DOCUMENT (règle l'utilisateur 16/12) : s'il s'agit d'une présentation/PPTX, d'un deck, d'une plaquette, "
+    " 7) DOCUMENT (règle de l'utilisateur) : s'il s'agit d'une présentation/PPTX, d'un deck, d'une plaquette, "
     "d'un catalogue ou d'un document client, passer par l'agent `doc-haut-de-gamme`, une phase par appel "
     "(propals, puis da-et-temoins, puis lots) ; aucun lot avant l'OK de l'utilisateur sur les pages témoins ; "
     "ne pas écrire soi-même un générateur pptxgenjs/python-pptx de slides de plus de ~30 lignes."

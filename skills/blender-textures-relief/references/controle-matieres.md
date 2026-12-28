@@ -13,7 +13,7 @@ Quand la lire : avant ou après une passe de porte 3, ou en choisissant un outil
 - Couche UV `UV_m` (projection cubique, en mètres) ajoutée en mémoire ; Mapping en vraie échelle (scale = 1 / période en m). Prérequis Cycles (nœuds Bevel/AO). [V]
 - Avant d'écrire un nouveau script de matière : `ls` du dossier, lire l'existant.
 
-## Outils (décision l'utilisateur 14/11/2026)
+## Outils (décision de l'utilisateur)
 | Outil | Licence | État | Usage |
 |---|---|---|---|
 | API Poly Haven + ambientCG (script `requests`, User-Agent générique) | assets CC0 | utilisé | textures et modèles ; type Decal d'ambientCG [NV] |

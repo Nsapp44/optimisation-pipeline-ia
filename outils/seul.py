@@ -98,9 +98,10 @@ def formes(chemin):
 
 def interdits(dossiers):
     # illisible = on s'arrete : jamais de lancement sans les interdits de l'utilisateur
-    perm = json.loads((SRC / "settings.json").read_text(encoding="utf-8-sig"))["permissions"]
-    regles = list(perm["deny"]) + list(perm.get("ask", []))
-    for r in perm["deny"]:
+    perm = json.loads((SRC / "settings.json").read_text(encoding="utf-8-sig")).get("permissions", {})
+    deny = list(perm.get("deny", []))
+    regles = deny + list(perm.get("ask", []))
+    for r in deny:
         if r.startswith("Read(") and r[6:7] == ":":
             regles.append("Read(%s)" % formes(r[5:-1])[1])
     regles += ["%s(git push:*)" % o for o in ("Bash", "PowerShell")]
