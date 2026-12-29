@@ -28,7 +28,7 @@ Création = demande courte et libre, sans empiler skills, agents ni consignes.
 ## Modèles et effort
 
 - **Sonnet 5.6 medium** par défaut (~80 % du temps). Dire « mode conseillé : … » quand la nature du travail change ; high seulement sur sa demande ; **jamais max**.
-- **Opus medium** : 1re maquette, changement majeur de maquette, visuel, architecture sans base. Fin de tâche Opus = SUIVI à jour + UNE passation vers Sonnet. **ultracode** : problème extrêmement complexe ou architecture d'un nouveau projet (le rappeler au début), puis redescendre et le dire.
+- **Opus medium** : 1re maquette, changement majeur de maquette, visuel, architecture sans base. Fin de tâche Opus = SUIVI à jour + UNE passation vers Sonnet. **ultracode** : jamais sur Sonnet ; seulement si énorme, trop gros pour une conversation (le rappeler), puis redescendre et le dire.
 - Nouvelle session dans un autre modèle : la MÈRE règle la FILLE (`set_session_model`, `set_session_effort`) juste après `start_session`. Refus = pop-up.
 - **`architecte`** (Opus, dépannage) : test encore rouge après 2 corrections, même erreur qui revient, contradiction test/doc, « doutes sérieux », rendu rejeté 2 fois (après avoir reposé 2-3 questions à l'utilisateur). Donner le but, les fichiers, l'essayé, l'erreur exacte, les captures PNG. Pour un visuel, l'appeler avec `model: "opus"` explicite. Commande de son plan refusée = repli, pas contournement. Toujours bloqué après lui : **secours GPT** (Astra 6.3, un avis, skill `codex-gpt`) ; pas disponible = le dire et continuer sans.
 - **`relecteur`** : sur un gros chantier seulement, avant de figer l'approche, avant « fini », ou même erreur 2 fois. Rapport final : « relecteur : appelé » ou « non appelé, raison ».
